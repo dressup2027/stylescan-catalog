@@ -1,7 +1,8 @@
 # Catalogo di StyleScan
 
 Questo repository contiene il catalogo che l'app StyleScan scarica a ogni avvio:
-stili di abbigliamento, brand, capi tipo e palette delle stagioni.
+stili di abbigliamento, brand, capi tipo e palette delle 12 stagioni dell'armocromia
+(più le 4 stagioni usate dalle versioni precedenti dell'app, che restano per compatibilità).
 Aggiornarlo qui cambia i consigli nell'app senza pubblicare una nuova versione.
 
 ## File

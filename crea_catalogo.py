@@ -256,7 +256,672 @@ ITEMS = [
 ]
 
 # ---------------------------------------------------------------- Stagioni (palette)
+# 12 stagioni (le chiavi spring/summer/autumn/winter restano per le versioni precedenti dell'app)
 SEASONS = {
+    "light_spring": {
+        "name": "Primavera chiara",
+        "summary": "Toni caldi, chiari e luminosi: delicati ma vivi.",
+        "best": [
+            {
+                "name": "Pesca",
+                "hex": "#FFB88C"
+            },
+            {
+                "name": "Corallo chiaro",
+                "hex": "#FF9A8A"
+            },
+            {
+                "name": "Giallo burro",
+                "hex": "#F6E3A1"
+            },
+            {
+                "name": "Verde menta",
+                "hex": "#A8D5A2"
+            },
+            {
+                "name": "Turchese chiaro",
+                "hex": "#7FD1C7"
+            },
+            {
+                "name": "Avorio",
+                "hex": "#FFF4DE"
+            },
+            {
+                "name": "Cammello chiaro",
+                "hex": "#D9B68C"
+            },
+            {
+                "name": "Azzurro acqua",
+                "hex": "#9FD3E6"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Nero pieno",
+                "hex": "#000000"
+            },
+            {
+                "name": "Bordeaux scuro",
+                "hex": "#4A1626"
+            },
+            {
+                "name": "Antracite",
+                "hex": "#3A3F4A"
+            }
+        ],
+        "metals": [
+            "gold",
+            "rose"
+        ]
+    },
+    "warm_spring": {
+        "name": "Primavera calda",
+        "summary": "Toni caldi e solari, dorati e freschi.",
+        "best": [
+            {
+                "name": "Corallo",
+                "hex": "#FF7F50"
+            },
+            {
+                "name": "Arancio pesca",
+                "hex": "#FF9966"
+            },
+            {
+                "name": "Giallo dorato",
+                "hex": "#F2B33D"
+            },
+            {
+                "name": "Verde mela",
+                "hex": "#8DB255"
+            },
+            {
+                "name": "Turchese",
+                "hex": "#3FB8AF"
+            },
+            {
+                "name": "Cammello",
+                "hex": "#C19A6B"
+            },
+            {
+                "name": "Crema",
+                "hex": "#F3E9D2"
+            },
+            {
+                "name": "Marrone dorato",
+                "hex": "#A0703A"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Nero pieno",
+                "hex": "#000000"
+            },
+            {
+                "name": "Grigio freddo",
+                "hex": "#8A93A0"
+            },
+            {
+                "name": "Fucsia",
+                "hex": "#D0126E"
+            }
+        ],
+        "metals": [
+            "gold"
+        ]
+    },
+    "bright_spring": {
+        "name": "Primavera brillante",
+        "summary": "Colori caldi e accesi, con contrasti netti.",
+        "best": [
+            {
+                "name": "Rosso papavero",
+                "hex": "#E8412C"
+            },
+            {
+                "name": "Corallo acceso",
+                "hex": "#FF5A5F"
+            },
+            {
+                "name": "Turchese brillante",
+                "hex": "#00B3A6"
+            },
+            {
+                "name": "Verde prato",
+                "hex": "#1FA35C"
+            },
+            {
+                "name": "Blu reale",
+                "hex": "#2D5DD7"
+            },
+            {
+                "name": "Giallo limone",
+                "hex": "#F7D417"
+            },
+            {
+                "name": "Bianco avorio",
+                "hex": "#FFF8E7"
+            },
+            {
+                "name": "Blu notte",
+                "hex": "#1F2E5A"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Beige spento",
+                "hex": "#C9BBA6"
+            },
+            {
+                "name": "Grigio polvere",
+                "hex": "#A7A29A"
+            },
+            {
+                "name": "Marrone opaco",
+                "hex": "#6B5B4B"
+            }
+        ],
+        "metals": [
+            "gold",
+            "rose"
+        ]
+    },
+    "light_summer": {
+        "name": "Estate chiara",
+        "summary": "Toni freddi, chiari e delicati, come i pastelli.",
+        "best": [
+            {
+                "name": "Azzurro polvere",
+                "hex": "#A7C7E7"
+            },
+            {
+                "name": "Lavanda",
+                "hex": "#C3B1E1"
+            },
+            {
+                "name": "Rosa confetto",
+                "hex": "#F4C2C2"
+            },
+            {
+                "name": "Salvia chiaro",
+                "hex": "#B7CDB5"
+            },
+            {
+                "name": "Grigio perla",
+                "hex": "#C9CED6"
+            },
+            {
+                "name": "Pervinca",
+                "hex": "#8FA3D9"
+            },
+            {
+                "name": "Bianco morbido",
+                "hex": "#F6F4F0"
+            },
+            {
+                "name": "Malva chiaro",
+                "hex": "#C9A7B9"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Arancio",
+                "hex": "#FF7A00"
+            },
+            {
+                "name": "Nero pieno",
+                "hex": "#000000"
+            },
+            {
+                "name": "Cioccolato",
+                "hex": "#4A2C21"
+            }
+        ],
+        "metals": [
+            "silver",
+            "rose"
+        ]
+    },
+    "cool_summer": {
+        "name": "Estate fredda",
+        "summary": "Toni freddi e rinfrescanti, di media intensità.",
+        "best": [
+            {
+                "name": "Fiordaliso",
+                "hex": "#6F8FD6"
+            },
+            {
+                "name": "Rosa fragola",
+                "hex": "#D36B8C"
+            },
+            {
+                "name": "Blu acciaio",
+                "hex": "#4F6D8F"
+            },
+            {
+                "name": "Grigio ardesia",
+                "hex": "#6E7B8B"
+            },
+            {
+                "name": "Prugna",
+                "hex": "#7A4E7E"
+            },
+            {
+                "name": "Verde acqua",
+                "hex": "#5FA8A0"
+            },
+            {
+                "name": "Lavanda",
+                "hex": "#A99BD1"
+            },
+            {
+                "name": "Blu navy morbido",
+                "hex": "#2E3F5E"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Arancio",
+                "hex": "#FF7A00"
+            },
+            {
+                "name": "Senape",
+                "hex": "#C9A227"
+            },
+            {
+                "name": "Cammello",
+                "hex": "#C19A6B"
+            }
+        ],
+        "metals": [
+            "silver"
+        ]
+    },
+    "soft_summer": {
+        "name": "Estate morbida",
+        "summary": "Toni freddi e polverosi, sfumati e armoniosi.",
+        "best": [
+            {
+                "name": "Rosa antico",
+                "hex": "#C48793"
+            },
+            {
+                "name": "Lavanda polvere",
+                "hex": "#ADA3C6"
+            },
+            {
+                "name": "Azzurro polvere",
+                "hex": "#8FB4D6"
+            },
+            {
+                "name": "Grigio perla",
+                "hex": "#B9BFC9"
+            },
+            {
+                "name": "Salvia",
+                "hex": "#8FA58F"
+            },
+            {
+                "name": "Blu morbido",
+                "hex": "#3E5577"
+            },
+            {
+                "name": "Malva",
+                "hex": "#9E7B8F"
+            },
+            {
+                "name": "Taupe freddo",
+                "hex": "#8B8580"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Arancio",
+                "hex": "#FF7A00"
+            },
+            {
+                "name": "Senape",
+                "hex": "#C9A227"
+            },
+            {
+                "name": "Ruggine",
+                "hex": "#A4532F"
+            }
+        ],
+        "metals": [
+            "silver",
+            "rose"
+        ]
+    },
+    "soft_autumn": {
+        "name": "Autunno morbido",
+        "summary": "Toni caldi e attenuati, naturali e sfumati.",
+        "best": [
+            {
+                "name": "Cammello",
+                "hex": "#C19A6B"
+            },
+            {
+                "name": "Oliva",
+                "hex": "#6B7A4B"
+            },
+            {
+                "name": "Salvia calda",
+                "hex": "#9CA77E"
+            },
+            {
+                "name": "Crema",
+                "hex": "#EFE6D6"
+            },
+            {
+                "name": "Petrolio morbido",
+                "hex": "#4E6E70"
+            },
+            {
+                "name": "Terracotta tenue",
+                "hex": "#B9785E"
+            },
+            {
+                "name": "Rosa cipria",
+                "hex": "#C99A8C"
+            },
+            {
+                "name": "Caffellatte",
+                "hex": "#8B6B4E"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Fucsia",
+                "hex": "#E0187E"
+            },
+            {
+                "name": "Azzurro ghiaccio",
+                "hex": "#BFE3F2"
+            },
+            {
+                "name": "Nero pieno",
+                "hex": "#000000"
+            }
+        ],
+        "metals": [
+            "gold"
+        ]
+    },
+    "warm_autumn": {
+        "name": "Autunno caldo",
+        "summary": "Toni caldi e ricchi, speziati e terrosi.",
+        "best": [
+            {
+                "name": "Ruggine",
+                "hex": "#A4532F"
+            },
+            {
+                "name": "Senape",
+                "hex": "#C9A227"
+            },
+            {
+                "name": "Oliva",
+                "hex": "#6B7A4B"
+            },
+            {
+                "name": "Cammello",
+                "hex": "#C19A6B"
+            },
+            {
+                "name": "Zucca",
+                "hex": "#D9772B"
+            },
+            {
+                "name": "Verde muschio",
+                "hex": "#5B6B2F"
+            },
+            {
+                "name": "Cioccolato",
+                "hex": "#5A3A22"
+            },
+            {
+                "name": "Crema calda",
+                "hex": "#F0E2C4"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Fucsia",
+                "hex": "#E0187E"
+            },
+            {
+                "name": "Azzurro ghiaccio",
+                "hex": "#BFE3F2"
+            },
+            {
+                "name": "Grigio freddo",
+                "hex": "#8A93A0"
+            }
+        ],
+        "metals": [
+            "gold"
+        ]
+    },
+    "deep_autumn": {
+        "name": "Autunno profondo",
+        "summary": "Toni caldi e scuri, intensi e avvolgenti.",
+        "best": [
+            {
+                "name": "Bordeaux",
+                "hex": "#6D2E3B"
+            },
+            {
+                "name": "Verde bosco",
+                "hex": "#2F4A35"
+            },
+            {
+                "name": "Cioccolato",
+                "hex": "#4A2C21"
+            },
+            {
+                "name": "Petrolio",
+                "hex": "#2F5560"
+            },
+            {
+                "name": "Ruggine",
+                "hex": "#A4532F"
+            },
+            {
+                "name": "Senape scuro",
+                "hex": "#B08A2E"
+            },
+            {
+                "name": "Melanzana",
+                "hex": "#5A2E4A"
+            },
+            {
+                "name": "Crema",
+                "hex": "#EFE6D6"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Rosa confetto",
+                "hex": "#F4C2C2"
+            },
+            {
+                "name": "Azzurro polvere",
+                "hex": "#A7C7E7"
+            },
+            {
+                "name": "Grigio chiaro",
+                "hex": "#C9CED6"
+            }
+        ],
+        "metals": [
+            "gold"
+        ]
+    },
+    "deep_winter": {
+        "name": "Inverno profondo",
+        "summary": "Toni freddi e scuri, con contrasti decisi.",
+        "best": [
+            {
+                "name": "Nero",
+                "hex": "#0A0A0A"
+            },
+            {
+                "name": "Bianco ottico",
+                "hex": "#FFFFFF"
+            },
+            {
+                "name": "Bordeaux freddo",
+                "hex": "#6A1B3A"
+            },
+            {
+                "name": "Verde smeraldo",
+                "hex": "#0B7A57"
+            },
+            {
+                "name": "Blu notte",
+                "hex": "#1B2A5C"
+            },
+            {
+                "name": "Prugna",
+                "hex": "#5B2B5E"
+            },
+            {
+                "name": "Rosso rubino",
+                "hex": "#9B1B30"
+            },
+            {
+                "name": "Antracite",
+                "hex": "#3A3F4A"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Beige",
+                "hex": "#D9C3A0"
+            },
+            {
+                "name": "Arancio spento",
+                "hex": "#E08A3C"
+            },
+            {
+                "name": "Pesca",
+                "hex": "#FFB88C"
+            }
+        ],
+        "metals": [
+            "silver"
+        ]
+    },
+    "cool_winter": {
+        "name": "Inverno freddo",
+        "summary": "Toni freddi e netti, gelidi e puliti.",
+        "best": [
+            {
+                "name": "Blu elettrico",
+                "hex": "#1F4FD8"
+            },
+            {
+                "name": "Fucsia",
+                "hex": "#D0126E"
+            },
+            {
+                "name": "Bianco ottico",
+                "hex": "#FFFFFF"
+            },
+            {
+                "name": "Nero",
+                "hex": "#0A0A0A"
+            },
+            {
+                "name": "Grigio ghiaccio",
+                "hex": "#DDE3EA"
+            },
+            {
+                "name": "Viola freddo",
+                "hex": "#5B3A8C"
+            },
+            {
+                "name": "Verde smeraldo",
+                "hex": "#0B7A57"
+            },
+            {
+                "name": "Blu navy",
+                "hex": "#1B2A5C"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Beige",
+                "hex": "#D9C3A0"
+            },
+            {
+                "name": "Arancio spento",
+                "hex": "#E08A3C"
+            },
+            {
+                "name": "Cammello",
+                "hex": "#C19A6B"
+            }
+        ],
+        "metals": [
+            "silver"
+        ]
+    },
+    "bright_winter": {
+        "name": "Inverno brillante",
+        "summary": "Colori freddi e accesi, puri e luminosi.",
+        "best": [
+            {
+                "name": "Fucsia",
+                "hex": "#E0187E"
+            },
+            {
+                "name": "Blu cobalto",
+                "hex": "#0047AB"
+            },
+            {
+                "name": "Verde smeraldo",
+                "hex": "#009B77"
+            },
+            {
+                "name": "Rosso ciliegia",
+                "hex": "#D2042D"
+            },
+            {
+                "name": "Bianco ottico",
+                "hex": "#FFFFFF"
+            },
+            {
+                "name": "Nero",
+                "hex": "#0A0A0A"
+            },
+            {
+                "name": "Giallo ghiaccio",
+                "hex": "#F4F27A"
+            },
+            {
+                "name": "Viola acceso",
+                "hex": "#7A2BD1"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Beige",
+                "hex": "#D9C3A0"
+            },
+            {
+                "name": "Marrone tenue",
+                "hex": "#8B6B4E"
+            },
+            {
+                "name": "Grigio polvere",
+                "hex": "#A7A29A"
+            }
+        ],
+        "metals": [
+            "silver"
+        ]
+    },
     "spring": {
         "name": "Primavera chiara",
         "summary": "Toni caldi e luminosi che accendono l'incarnato.",
@@ -449,6 +1114,98 @@ SEASONS = {
     }
 }
 
+# Illustrazione usata nell'app quando manca la foto del prodotto
+ART = {
+    "t_tee": "tshirt",
+    "t_tee_boxy": "tshirt",
+    "t_hoodie": "hoodie",
+    "t_sweat": "sweater",
+    "t_cashmere": "sweater",
+    "t_vneck": "vneck",
+    "t_knit_polo": "polo",
+    "t_oxford": "shirt",
+    "t_poplin": "shirt",
+    "t_turtleneck": "turtleneck",
+    "t_cardigan": "cardigan",
+    "t_fleece": "zip",
+    "t_track": "zip",
+    "t_rugby": "polo",
+    "t_football": "tshirt",
+    "t_flannel": "shirt",
+    "t_work_shirt": "shirt",
+    "t_avant_knit": "sweater",
+    "t_layered": "tshirt",
+    "t_ruffle": "blouse",
+    "t_lace": "blouse",
+    "t_brocade": "blouse",
+    "t_animal": "tshirt",
+    "j_maxi_coat": "coat",
+    "j_trench": "coat",
+    "j_blazer": "blazer",
+    "j_check_blazer": "blazer",
+    "j_puffer": "puffer",
+    "j_shell": "jacket",
+    "j_leather": "jacket",
+    "j_suede": "jacket",
+    "j_work": "jacket",
+    "j_denim": "jacket",
+    "j_varsity": "jacket",
+    "j_bomber": "jacket",
+    "j_quilted": "puffer",
+    "j_faux_fur": "coat",
+    "j_military": "blazer",
+    "j_corduroy": "jacket",
+    "j_knit_coat": "coat",
+    "j_sculpt": "coat",
+    "b_straight": "trousers",
+    "b_baggy": "wide",
+    "b_lowrise": "trousers",
+    "b_tailored": "trousers",
+    "b_wide": "wide",
+    "b_chino": "trousers",
+    "b_cargo": "cargo",
+    "b_carpenter": "cargo",
+    "b_sweatpants": "joggers",
+    "b_trek": "cargo",
+    "b_leather": "trousers",
+    "b_avant": "wide",
+    "b_corduroy": "trousers",
+    "b_check": "trousers",
+    "b_midi": "skirt",
+    "b_pleated": "skirt_pleated",
+    "b_maxi_ruffle": "skirt",
+    "b_mini": "skirt_mini",
+    "b_culottes": "wide",
+    "b_bloomers": "wide",
+    "s_leather_sneakers": "sneaker",
+    "s_retro_runner": "sneaker",
+    "s_skate": "sneaker",
+    "s_chunky": "sneaker",
+    "s_trail": "sneaker",
+    "s_loafers": "loafer",
+    "s_chelsea": "boot",
+    "s_combat": "boot",
+    "s_work_boots": "boot",
+    "s_derby": "loafer",
+    "s_suede_boots": "boot",
+    "s_avant": "boot",
+    "s_knee_boots": "tallboot",
+    "s_ballet": "flat",
+    "s_pumps": "pump",
+    "s_wedge": "pump",
+    "s_suede_shoes": "loafer",
+    "g_hoops": "hoops",
+    "g_chain": "necklace",
+    "g_pendant": "pendant",
+    "g_cuff": "bracelet",
+    "g_signet": "ring",
+    "g_pearl_studs": "pearls",
+    "g_pearl_necklace": "pearls",
+    "g_tennis": "bracelet",
+    "g_stack": "ring",
+    "g_chunky": "necklace"
+}
+
 STORES = {
     "Zara": {"home": "https://www.zara.com/it/it/", "search": "https://www.zara.com/it/it/search?searchTerm={q}"},
     "H&M": {"home": "https://www2.hm.com/it_it/index.html", "search": "https://www2.hm.com/it_it/search-results.html?q={q}"},
@@ -477,6 +1234,7 @@ def build():
         if fits: it["fits"] = fits
         if colors: it["colors"] = [{"name": n, "hex": h} for n, h in colors]
         if trend: it["trend"] = True
+        it["art"] = ART[iid]
         items.append(it)
     ids = [i["id"] for i in items]
     assert len(ids) == len(set(ids)), "id duplicati"

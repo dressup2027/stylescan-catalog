@@ -18,6 +18,7 @@ if not DEFAULT.exists():
 PATH = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
 TARGETS = ("top", "jacket", "bottom", "shoes", "jewelry")
 METAL = {"gold": "Oro giallo", "silver": "Argento", "rose": "Oro rosa"}
+MAX_PER = 15  # come PicksView.maxPerCategory
 
 
 def lab(hexstr):
@@ -80,8 +81,12 @@ def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
             return sorted(res, key=lambda x: (x[0], x[1]))
 
         chosen, used = [], collections.defaultdict(set)
-        passes = [(scored(matched), False), (scored(matched), True), (scored(matched), True), (scored(others), False)]
+        # come StyleStore.swift: capi diversi dello stile, poi gli stessi in altri colori, poi altri capi
+        sm, so = scored(matched), scored(others)
+        passes = [(sm, False)] + [(sm, True)] * 8 + [(so, False)] + [(so, True)] * 2
         for lst, repeat in passes:
+            if len(chosen) >= per:
+                break
             for _, _, i, opts in lst:
                 if len(chosen) >= per:
                     break
@@ -172,13 +177,15 @@ def main():
             errors.append(f"capo {i['id']}: categoria non valida")
         if set(i.get("styles", [])) - style_ids:
             errors.append(f"capo {i['id']}: stili inesistenti")
-    for season in ("spring", "summer", "autumn", "winter"):
+    for season in ("light_spring", "warm_spring", "bright_spring", "light_summer", "cool_summer", "soft_summer",
+                   "soft_autumn", "warm_autumn", "deep_autumn", "deep_winter", "cool_winter", "bright_winter",
+                   "spring", "summer", "autumn", "winter"):
         if season not in cat["seasons"]:
             errors.append(f"manca la stagione {season}")
     if "web" not in cat["stores"]:
         errors.append("manca il negozio 'web' per la ricerca online")
 
-    thin, runs = [], 0
+    thin, runs, many = [], 0, collections.defaultdict(list)
     if not errors:
         for season in cat["seasons"]:
             for user in ("women", "men", "all"):
@@ -186,13 +193,17 @@ def main():
                     for budget in (1, 2, 3, 4):
                         for shape in ("balanced", "broad_shoulders", "wide_hips", "unknown"):
                             runs += 1
-                            res = recommend(cat, season, shape, user, styles, budget, [])
+                            res = recommend(cat, season, shape, user, styles, budget, [], per=MAX_PER)
                             for tgt, prods in res.items():
+                                many[tgt].append(len(prods))
                                 if len(prods) < 2:
                                     thin.append(f"{season}/{user}/{styles or 'tutti'}/budget {budget}/{shape}: {tgt} ha {len(prods)} capi")
         errors += thin[:20]
 
     print(f"{len(cat['styles'])} stili, {len(cat['brands'])} brand, {len(cat['items'])} capi tipo; {runs} combinazioni simulate")
+    if many:
+        print("Capi per categoria con 'Mostra altri' (minimo / media, massimo " + str(MAX_PER) + "): "
+              + ", ".join(f"{t} {min(v)}/{sum(v)/len(v):.1f}" for t, v in many.items()))
     if errors:
         print(f"PROBLEMI ({len(errors)}):")
         for e in errors:

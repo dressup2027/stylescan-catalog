@@ -1,0 +1,495 @@
+"""Genera catalog.json: stili, brand, capi tipo e palette delle stagioni.
+
+Per aggiornare il catalogo (nuove tendenze, nuovi brand) modifica le liste qui sotto ed esegui:
+    python3 crea_catalogo.py                 # scrive accanto al progetto o nella cartella corrente
+    python3 crea_catalogo.py percorso.json   # scrive dove indicato
+Poi controlla il risultato con:  python3 verifica_catalogo.py percorso.json
+"""
+import json, pathlib, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+APP_CATALOG = HERE.parent / "StyleScan" / "Resources" / "catalog.json"
+if len(sys.argv) > 1:
+    OUT = pathlib.Path(sys.argv[1]).resolve()
+elif APP_CATALOG.parent.exists():
+    OUT = APP_CATALOG          # dentro il progetto Xcode
+else:
+    OUT = HERE / "catalog.json"  # nel repository del catalogo
+
+UPDATED = "Dicembre 2026"
+
+# ---------------------------------------------------------------- Stili
+# hot = in tendenza ora (fonti: riviste di moda, Lyst Index, articoli sui trend di TikTok e Instagram)
+STYLES = [
+    ("casual", "Casual", "Basici comodi: jeans, t-shirt, felpe e sneakers.", None),
+    ("streetwear", "Streetwear", "Felpe oversize, cargo, sneakers e brand che escono a drop.", "Spinto dai brand giovani come Corteiz e Nude Project"),
+    ("old_money", "Old money", "Lusso discreto: cashmere, polo in maglia, camicie oxford, mocassini, niente loghi.", "Quiet luxury in crescita: Prada e Celine in cima al Lyst Index"),
+    ("minimal", "Minimal", "Linee pulite, colori neutri, pochi capi essenziali ben fatti.", None),
+    ("athleisure", "Sportivo", "Tute, felpe tecniche e sneakers da running anche fuori dalla palestra.", None),
+    ("gorpcore", "Gorpcore", "Capi da montagna in città: pile tecnici, giacche impermeabili, scarpe da trail.", "Ormai diffuso, soprattutto nella moda uomo"),
+    ("preppy", "Preppy", "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.", "Il look collegiale torna anche nello streetwear"),
+    ("indie", "Indie e Y2K", "Anni 2000 e 2010: vita bassa, giacche in pelle, strati, occhiali vistosi.", "Su TikTok spopola la nostalgia del 2016"),
+    ("boho", "Boho", "Frange, suede, ruches, gonne lunghe e toni caldi.", "Frange e ruches tra i trend dell'inverno 2026-27"),
+    ("elegante", "Elegante", "Blazer strutturati, cappotti lunghi, gonne longuette, décolleté.", "Maxi cappotti e spalle importanti per l'inverno"),
+    ("workwear", "Workwear", "Giacche da lavoro, pantaloni in tela, stivali robusti.", None),
+    ("maximal", "Maximal", "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.", "Colori pieni, broccati ed eco-pelliccia di tendenza"),
+    ("avantgarde", "Designer", "Volumi scultorei e forme sperimentali, da passerella.", None),
+]
+
+# ---------------------------------------------------------------- Brand
+# tier: 1 fino a 50 €, 2 fino a 150 €, 3 fino a 500 €, 4 oltre (prezzo tipico di un capo, indicativo)
+# cat: t maglie, j giacche, b pantaloni/gonne, s scarpe, g gioielli
+# sez: w donna, m uomo, wm entrambi
+CAT = {"t": "top", "j": "jacket", "b": "bottom", "s": "shoes", "g": "jewelry"}
+SEZ = {"w": ["women"], "m": ["men"], "wm": ["women", "men"]}
+BRANDS = [
+    # nome, tier, stili, categorie, sezioni, negozio con ricerca propria, nicchia
+    ("Zara", 1, "casual minimal elegante old_money boho maximal", "tjbsg", "wm", "Zara", False),
+    ("H&M", 1, "casual minimal streetwear athleisure", "tjbsg", "wm", "H&M", False),
+    ("Mango", 1, "minimal elegante old_money boho", "tjbsg", "wm", "Mango", False),
+    ("Pull&Bear", 1, "streetwear casual indie", "tjbs", "wm", None, False),
+    ("Bershka", 1, "indie streetwear casual", "tjbs", "wm", None, False),
+    ("Stradivarius", 1, "casual boho", "tjbs", "w", None, False),
+    ("Uniqlo", 1, "minimal casual athleisure", "tjb", "wm", None, False),
+    ("Massimo Dutti", 2, "old_money elegante minimal", "tjbs", "wm", None, False),
+    ("COS", 2, "minimal avantgarde", "tjbs", "wm", None, False),
+    ("Arket", 2, "minimal casual", "tjbs", "wm", None, False),
+    ("& Other Stories", 2, "boho elegante minimal", "tjbsg", "w", None, False),
+    ("Levi's", 2, "casual workwear indie", "tjb", "wm", None, False),
+    ("Dickies", 2, "workwear streetwear", "tjb", "wm", None, False),
+    ("Nike", 2, "athleisure streetwear casual", "tjbs", "wm", None, False),
+    ("Adidas", 2, "athleisure streetwear casual indie", "tjbs", "wm", None, False),
+    ("New Balance", 2, "athleisure casual streetwear", "ts", "wm", None, False),
+    ("Puma", 2, "athleisure streetwear indie", "tbs", "wm", None, False),
+    ("Asics", 2, "athleisure gorpcore", "s", "wm", None, False),
+    ("Onitsuka Tiger", 2, "indie casual", "s", "wm", None, False),
+    ("Vans", 2, "streetwear casual indie", "ts", "wm", None, False),
+    ("Converse", 2, "casual indie streetwear", "s", "wm", None, False),
+    ("Veja", 2, "minimal casual", "s", "wm", None, False),
+    ("Salomon", 2, "gorpcore athleisure", "js", "wm", None, False),
+    ("The North Face", 2, "gorpcore streetwear", "tjb", "wm", None, False),
+    ("Patagonia", 2, "gorpcore casual", "tjb", "wm", None, False),
+    ("Columbia", 2, "gorpcore", "jb", "wm", None, False),
+    ("Dr. Martens", 2, "indie workwear avantgarde", "s", "wm", None, False),
+    ("Birkenstock", 2, "boho casual minimal", "s", "wm", None, False),
+    ("Timberland", 2, "workwear streetwear", "js", "wm", None, False),
+    ("UGG", 2, "casual boho", "s", "wm", None, False),
+    ("Free People", 2, "boho", "tjb", "w", None, False),
+    ("Sézane", 2, "old_money elegante boho", "tjbs", "w", None, False),
+    ("Lacoste", 2, "preppy old_money athleisure", "tjbs", "wm", None, False),
+    ("Tommy Hilfiger", 2, "preppy casual", "tjbs", "wm", None, False),
+    ("Gant", 2, "preppy old_money", "tjb", "wm", None, False),
+    ("Carhartt WIP", 2, "workwear streetwear", "tjb", "wm", None, False),
+    ("Stüssy", 2, "streetwear", "tjb", "wm", None, False),
+    ("Corteiz", 2, "streetwear", "tjb", "wm", None, True),
+    ("Nude Project", 2, "streetwear preppy", "tjb", "wm", None, True),
+    ("Rare Humans", 2, "streetwear", "tjb", "wm", None, True),
+    ("Daily Paper", 2, "streetwear", "tjb", "wm", None, True),
+    ("Fear of God Essentials", 2, "streetwear minimal", "tjb", "wm", None, False),
+    ("Palace", 2, "streetwear", "tjb", "wm", None, False),
+    ("Supreme", 2, "streetwear", "tjb", "wm", None, False),
+    ("Pandora", 2, "casual boho", "g", "w", None, False),
+    ("Swarovski", 2, "elegante maximal", "g", "w", None, False),
+    ("Mejuri", 2, "minimal old_money", "g", "wm", None, False),
+    ("PDPAOLA", 2, "minimal boho", "g", "w", None, True),
+    ("Missoma", 2, "boho minimal", "g", "w", None, True),
+    ("Vitaly", 2, "streetwear minimal", "g", "wm", None, True),
+    ("Hatton Labs", 3, "streetwear", "g", "wm", None, True),
+    ("Polo Ralph Lauren", 3, "old_money preppy casual", "tjbs", "wm", None, False),
+    ("Brooks Brothers", 3, "old_money preppy elegante", "tjb", "wm", None, False),
+    ("Diesel", 3, "indie streetwear", "tjbsg", "wm", None, False),
+    ("Represent", 3, "streetwear", "tjb", "wm", None, True),
+    ("Aimé Leon Dore", 3, "preppy streetwear old_money", "tjb", "m", None, True),
+    ("Kith", 3, "streetwear preppy", "tjb", "wm", None, False),
+    ("Sp5der", 3, "streetwear indie", "tb", "wm", None, True),
+    ("Acne Studios", 3, "minimal avantgarde indie", "tjbsg", "wm", None, False),
+    ("Ganni", 3, "boho maximal indie", "tjbs", "w", None, False),
+    ("Sandro", 3, "elegante old_money", "tjbs", "wm", None, False),
+    ("Maje", 3, "elegante boho", "tjbs", "w", None, False),
+    ("A.P.C.", 3, "minimal preppy", "tjb", "wm", None, False),
+    ("AMI Paris", 3, "minimal casual preppy", "tjb", "wm", None, False),
+    ("Axel Arigato", 3, "minimal streetwear", "ts", "wm", None, False),
+    ("Isabel Marant", 3, "boho", "tjbs", "wm", None, False),
+    ("Our Legacy", 3, "minimal avantgarde", "tjb", "m", None, True),
+    ("Stone Island", 3, "streetwear gorpcore", "tjb", "m", None, False),
+    ("C.P. Company", 3, "gorpcore streetwear", "tjb", "m", None, False),
+    ("Arc'teryx", 3, "gorpcore", "tjbs", "wm", None, False),
+    ("Toteme", 3, "minimal old_money", "tjb", "w", None, False),
+    ("Jacquemus", 3, "minimal boho", "tjbs", "wm", None, False),
+    ("Golden Goose", 3, "casual streetwear", "s", "wm", None, False),
+    ("Common Projects", 3, "minimal", "s", "wm", None, False),
+    ("Church's", 3, "old_money elegante", "s", "wm", None, False),
+    ("Tod's", 3, "old_money", "s", "wm", None, False),
+    ("Repetto", 3, "elegante preppy", "s", "w", None, False),
+    ("Vivienne Westwood", 3, "indie maximal", "g", "wm", None, False),
+    ("Maria Black", 3, "minimal", "g", "wm", None, True),
+    ("Panconesi", 3, "avantgarde maximal", "g", "wm", None, True),
+    ("Moncler", 4, "gorpcore old_money", "tjbs", "wm", None, False),
+    ("Canada Goose", 4, "gorpcore", "j", "wm", None, False),
+    ("Max Mara", 4, "elegante old_money minimal", "tjb", "w", None, False),
+    ("Brunello Cucinelli", 4, "old_money", "tjbs", "wm", None, False),
+    ("Loro Piana", 4, "old_money minimal", "tjbs", "wm", None, False),
+    ("The Row", 4, "minimal old_money", "tjbs", "wm", None, False),
+    ("Khaite", 4, "minimal elegante", "tjbs", "w", None, False),
+    ("Prada", 4, "elegante minimal avantgarde", "tjbs", "wm", None, False),
+    ("Miu Miu", 4, "indie preppy", "tjbs", "w", None, False),
+    ("Celine", 4, "old_money minimal indie", "tjbsg", "wm", None, False),
+    ("Bottega Veneta", 4, "old_money minimal", "tjbsg", "wm", None, False),
+    ("Saint Laurent", 4, "indie elegante", "tjbsg", "wm", None, False),
+    ("Gucci", 4, "maximal elegante", "tjbsg", "wm", None, False),
+    ("Balenciaga", 4, "avantgarde streetwear", "tjbs", "wm", None, False),
+    ("Maison Margiela", 4, "avantgarde minimal", "tjbsg", "wm", None, False),
+    ("Rick Owens", 4, "avantgarde", "tjbs", "wm", None, False),
+    ("Jil Sander", 4, "minimal", "tjbs", "wm", None, False),
+    ("Dries Van Noten", 4, "maximal avantgarde", "tjbs", "wm", None, False),
+    ("Loewe", 4, "avantgarde maximal", "tjbs", "wm", None, False),
+    ("Burberry", 4, "old_money elegante", "tjbs", "wm", None, False),
+    ("Cartier", 4, "old_money elegante", "g", "wm", None, False),
+    ("Tiffany & Co.", 4, "old_money elegante minimal", "g", "wm", None, False),
+    ("Bulgari", 4, "elegante maximal", "g", "wm", None, False),
+]
+
+# ---------------------------------------------------------------- Capi tipo
+# colors: None = nei colori della palette dell'utente; altrimenti colori fissi (nome, hex)
+DENIM = [("denim scuro", "#1F2A44"), ("denim medio", "#4A6FA5")]
+NEUTRI_SCARPE = [("bianco", "#F4F4F0"), ("panna", "#EFE8DA"), ("nero", "#1C1C1C")]
+PELLE = [("nero", "#1C1C1C"), ("marrone", "#6B4226"), ("bordeaux", "#5E1F2D")]
+STIVALI = [("nero", "#1C1C1C"), ("marrone", "#6B4226"), ("camoscio", "#A67B5B")]
+ALL = ["balanced", "broad_shoulders", "wide_hips"]
+BAL_WH = ["balanced", "wide_hips"]
+BAL_BS = ["balanced", "broad_shoulders"]
+# id, target, sezione, nome, stili, fits, colori, in tendenza
+ITEMS = [
+    # Maglie
+    ("t_tee", "top", "unisex", "T-shirt in cotone", "casual minimal streetwear", ALL, None, False),
+    ("t_tee_boxy", "top", "unisex", "T-shirt boxy con grafica", "streetwear indie", BAL_WH, None, False),
+    ("t_hoodie", "top", "unisex", "Felpa oversize con cappuccio", "streetwear casual athleisure", BAL_WH, None, False),
+    ("t_sweat", "top", "unisex", "Felpa girocollo", "casual preppy athleisure", ALL, None, False),
+    ("t_cashmere", "top", "unisex", "Maglione girocollo in cashmere", "old_money minimal elegante", ALL, None, False),
+    ("t_vneck", "top", "unisex", "Maglione con scollo a V", "old_money preppy minimal", BAL_BS, None, False),
+    ("t_knit_polo", "top", "unisex", "Polo in maglia", "old_money preppy", BAL_WH, None, False),
+    ("t_oxford", "top", "unisex", "Camicia oxford", "preppy old_money casual", ALL, None, False),
+    ("t_poplin", "top", "unisex", "Camicia in popeline", "elegante minimal old_money", BAL_WH, None, False),
+    ("t_turtleneck", "top", "unisex", "Dolcevita in lana", "minimal elegante old_money", BAL_WH, None, True),
+    ("t_cardigan", "top", "unisex", "Cardigan in maglia", "preppy boho old_money", BAL_WH, None, False),
+    ("t_fleece", "top", "unisex", "Pile tecnico con zip", "gorpcore athleisure", ALL, None, False),
+    ("t_track", "top", "unisex", "Track top con zip", "athleisure streetwear indie", BAL_WH, None, False),
+    ("t_rugby", "top", "unisex", "Polo rugby a maniche lunghe", "preppy streetwear", BAL_WH, None, False),
+    ("t_football", "top", "unisex", "Maglia da calcio vintage", "streetwear indie", ALL, None, False),
+    ("t_flannel", "top", "unisex", "Camicia in flanella a quadri", "workwear indie casual", ALL, None, False),
+    ("t_work_shirt", "top", "unisex", "Camicia in tela da lavoro", "workwear casual", ALL, None, False),
+    ("t_avant_knit", "top", "unisex", "Maglione oversize destrutturato", "avantgarde minimal", BAL_WH, None, False),
+    ("t_layered", "top", "women", "Top a strati in jersey", "indie casual", BAL_WH, None, True),
+    ("t_ruffle", "top", "women", "Blusa con ruches", "boho elegante", BAL_WH, None, True),
+    ("t_lace", "top", "women", "Blusa in pizzo", "boho elegante maximal", BAL_WH, None, True),
+    ("t_brocade", "top", "unisex", "Top in jacquard o broccato", "maximal elegante", BAL_WH, None, True),
+    ("t_animal", "top", "unisex", "Maglia con stampa animalier", "maximal indie", BAL_WH, [("maculato", "#8B5A2B"), ("stampa cerbiatto", "#9C6B43")], True),
+    # Giacche
+    ("j_maxi_coat", "jacket", "unisex", "Cappotto lungo in lana", "elegante old_money minimal", ALL, None, True),
+    ("j_trench", "jacket", "unisex", "Trench", "old_money minimal elegante", ALL, None, False),
+    ("j_blazer", "jacket", "unisex", "Blazer strutturato", "elegante old_money minimal", BAL_WH, None, True),
+    ("j_check_blazer", "jacket", "unisex", "Blazer oversize a quadri", "preppy old_money maximal", BAL_WH, None, True),
+    ("j_puffer", "jacket", "unisex", "Piumino", "gorpcore casual streetwear", ALL, None, False),
+    ("j_shell", "jacket", "unisex", "Giacca impermeabile tecnica", "gorpcore athleisure", ALL, None, False),
+    ("j_leather", "jacket", "unisex", "Giacca in pelle", "indie casual avantgarde", BAL_WH, PELLE, True),
+    ("j_suede", "jacket", "unisex", "Giacca in suede con frange", "boho", ALL, [("caramello", "#B5713A"), ("cioccolato", "#4A2C21")], True),
+    ("j_work", "jacket", "unisex", "Giacca da lavoro in tela", "workwear streetwear", ALL, None, False),
+    ("j_denim", "jacket", "unisex", "Giacca di jeans", "casual indie workwear", BAL_WH, DENIM, False),
+    ("j_varsity", "jacket", "unisex", "Giacca varsity", "preppy streetwear", BAL_WH, None, True),
+    ("j_bomber", "jacket", "unisex", "Bomber", "streetwear casual", BAL_WH, None, False),
+    ("j_quilted", "jacket", "unisex", "Giacca trapuntata", "old_money casual", ALL, None, False),
+    ("j_faux_fur", "jacket", "women", "Cappotto in eco-pelliccia", "maximal indie", BAL_WH, None, True),
+    ("j_military", "jacket", "unisex", "Giacca militare con alamari", "maximal indie", BAL_WH, None, True),
+    ("j_corduroy", "jacket", "unisex", "Giacca in velluto a coste", "boho preppy workwear casual", ALL, None, True),
+    ("j_knit_coat", "jacket", "unisex", "Cappotto in maglia", "boho minimal", ALL, None, False),
+    ("j_sculpt", "jacket", "unisex", "Cappotto dalle forme scultoree", "avantgarde", ALL, None, False),
+    # Pantaloni e gonne
+    ("b_straight", "bottom", "unisex", "Jeans dritti", "casual minimal old_money", ALL, DENIM, False),
+    ("b_baggy", "bottom", "unisex", "Jeans baggy", "streetwear indie", BAL_BS, DENIM, False),
+    ("b_lowrise", "bottom", "women", "Jeans a vita bassa", "indie", BAL_BS, DENIM, True),
+    ("b_tailored", "bottom", "unisex", "Pantaloni sartoriali", "elegante old_money minimal", ALL, None, False),
+    ("b_wide", "bottom", "unisex", "Pantaloni ampi a vita alta", "elegante minimal boho", ALL, None, True),
+    ("b_chino", "bottom", "unisex", "Chino", "preppy old_money casual", ALL, None, False),
+    ("b_cargo", "bottom", "unisex", "Pantaloni cargo", "streetwear gorpcore workwear", BAL_BS, None, False),
+    ("b_carpenter", "bottom", "unisex", "Pantaloni carpenter in tela", "workwear streetwear", BAL_BS, None, False),
+    ("b_sweatpants", "bottom", "unisex", "Pantaloni della tuta", "athleisure streetwear casual", BAL_BS, None, False),
+    ("b_trek", "bottom", "unisex", "Pantaloni tecnici da trekking", "gorpcore athleisure", ALL, None, False),
+    ("b_leather", "bottom", "unisex", "Pantaloni in pelle", "indie maximal avantgarde", BAL_BS, PELLE, True),
+    ("b_avant", "bottom", "unisex", "Pantaloni ampi destrutturati", "avantgarde", ALL, None, False),
+    ("b_corduroy", "bottom", "unisex", "Pantaloni in velluto a coste", "maximal boho preppy", BAL_BS, None, True),
+    ("b_check", "bottom", "unisex", "Pantaloni a quadri", "preppy maximal indie", BAL_BS, None, True),
+    ("b_midi", "bottom", "women", "Gonna longuette", "elegante minimal old_money", BAL_BS, None, True),
+    ("b_pleated", "bottom", "women", "Gonna a pieghe", "preppy", BAL_BS, None, False),
+    ("b_maxi_ruffle", "bottom", "women", "Gonna lunga con ruches", "boho", ALL, None, True),
+    ("b_mini", "bottom", "women", "Minigonna", "indie maximal", BAL_BS, None, False),
+    ("b_culottes", "bottom", "women", "Culottes", "minimal elegante", BAL_BS, None, True),
+    ("b_bloomers", "bottom", "women", "Pantaloni bloomer in cotone", "boho", ALL, None, True),
+    # Scarpe
+    ("s_leather_sneakers", "shoes", "unisex", "Sneakers basse in pelle", "minimal casual old_money preppy", [], NEUTRI_SCARPE, False),
+    ("s_retro_runner", "shoes", "unisex", "Sneakers retro da running", "athleisure streetwear casual indie", [], None, True),
+    ("s_skate", "shoes", "unisex", "Sneakers da skate in tela", "streetwear casual indie", [], None, True),
+    ("s_chunky", "shoes", "unisex", "Sneakers chunky", "streetwear indie avantgarde", [], NEUTRI_SCARPE, False),
+    ("s_trail", "shoes", "unisex", "Scarpe da trail running", "gorpcore athleisure", [], None, False),
+    ("s_loafers", "shoes", "unisex", "Mocassini in pelle", "old_money preppy elegante", [], PELLE, False),
+    ("s_chelsea", "shoes", "unisex", "Stivaletti chelsea", "minimal old_money casual indie workwear", [], STIVALI, False),
+    ("s_combat", "shoes", "unisex", "Anfibi", "indie workwear avantgarde", [], [("nero", "#1C1C1C")], False),
+    ("s_work_boots", "shoes", "unisex", "Stivali da lavoro", "workwear streetwear", [], [("grano", "#C68E3F"), ("marrone", "#6B4226")], False),
+    ("s_derby", "shoes", "unisex", "Scarpe derby", "elegante old_money", [], PELLE, False),
+    ("s_suede_boots", "shoes", "unisex", "Stivaletti in suede", "boho", [], [("caramello", "#B5713A"), ("cioccolato", "#4A2C21")], True),
+    ("s_avant", "shoes", "unisex", "Scarpe dal design sperimentale", "avantgarde", [], [("nero", "#1C1C1C"), ("panna", "#EFE8DA")], False),
+    ("s_suede_shoes", "shoes", "unisex", "Scarpe in camoscio", "boho casual preppy", [], None, False),
+    ("s_knee_boots", "shoes", "women", "Stivali al ginocchio", "elegante boho maximal", [], PELLE, True),
+    ("s_ballet", "shoes", "women", "Ballerine", "old_money preppy minimal", [], None, True),
+    ("s_pumps", "shoes", "women", "Décolleté", "elegante", [], None, False),
+    ("s_wedge", "shoes", "women", "Scarpe con zeppa", "indie maximal", [], None, True),
+    # Gioielli (colore = metallo adatto al sottotono)
+    ("g_hoops", "jewelry", "women", "Orecchini a cerchio", "casual boho minimal elegante indie maximal", [], None, False),
+    ("g_chain", "jewelry", "unisex", "Collana a catena", "streetwear minimal indie casual", [], None, False),
+    ("g_pendant", "jewelry", "unisex", "Collana con pendente", "minimal old_money boho", [], None, False),
+    ("g_cuff", "jewelry", "unisex", "Bracciale rigido", "minimal elegante avantgarde casual", [], None, False),
+    ("g_signet", "jewelry", "unisex", "Anello con sigillo", "old_money preppy streetwear workwear", [], None, False),
+    ("g_pearl_studs", "jewelry", "women", "Orecchini con perla", "old_money elegante preppy", [], None, False),
+    ("g_pearl_necklace", "jewelry", "unisex", "Collana di perle", "preppy indie elegante", [], None, True),
+    ("g_tennis", "jewelry", "women", "Bracciale tennis", "elegante maximal old_money", [], None, False),
+    ("g_stack", "jewelry", "unisex", "Anelli da sovrapporre", "boho minimal maximal casual", [], None, False),
+    ("g_chunky", "jewelry", "unisex", "Collana a catena grossa", "streetwear maximal avantgarde", [], None, False),
+]
+
+# ---------------------------------------------------------------- Stagioni (palette)
+SEASONS = {
+    "spring": {
+        "name": "Primavera chiara",
+        "summary": "Toni caldi e luminosi che accendono l'incarnato.",
+        "best": [
+            {
+                "name": "Corallo",
+                "hex": "#FF7F6B"
+            },
+            {
+                "name": "Pesca",
+                "hex": "#FFB88C"
+            },
+            {
+                "name": "Verde mela",
+                "hex": "#8DB255"
+            },
+            {
+                "name": "Turchese",
+                "hex": "#3FB8AF"
+            },
+            {
+                "name": "Crema",
+                "hex": "#F3E9D2"
+            },
+            {
+                "name": "Cammello chiaro",
+                "hex": "#D2A679"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Nero pieno",
+                "hex": "#000000"
+            },
+            {
+                "name": "Grigio freddo",
+                "hex": "#8A93A0"
+            },
+            {
+                "name": "Bordeaux scuro",
+                "hex": "#4A1626"
+            }
+        ],
+        "metals": [
+            "gold",
+            "rose"
+        ]
+    },
+    "summer": {
+        "name": "Estate morbida",
+        "summary": "Toni freddi e polverosi, delicati e armoniosi.",
+        "best": [
+            {
+                "name": "Rosa antico",
+                "hex": "#C48793"
+            },
+            {
+                "name": "Lavanda",
+                "hex": "#A99BD1"
+            },
+            {
+                "name": "Azzurro polvere",
+                "hex": "#8FB4D6"
+            },
+            {
+                "name": "Grigio perla",
+                "hex": "#B9BFC9"
+            },
+            {
+                "name": "Salvia",
+                "hex": "#8FA58F"
+            },
+            {
+                "name": "Blu morbido",
+                "hex": "#3E5577"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Arancio",
+                "hex": "#FF7A00"
+            },
+            {
+                "name": "Senape",
+                "hex": "#C9A227"
+            },
+            {
+                "name": "Ruggine",
+                "hex": "#A4532F"
+            }
+        ],
+        "metals": [
+            "silver",
+            "rose"
+        ]
+    },
+    "autumn": {
+        "name": "Autunno morbido",
+        "summary": "Toni caldi e profondi che esaltano incarnato e occhi.",
+        "best": [
+            {
+                "name": "Cammello",
+                "hex": "#C19A6B"
+            },
+            {
+                "name": "Oliva",
+                "hex": "#6B7A4B"
+            },
+            {
+                "name": "Bordeaux",
+                "hex": "#6D2E3B"
+            },
+            {
+                "name": "Crema",
+                "hex": "#EFE6D6"
+            },
+            {
+                "name": "Petrolio",
+                "hex": "#2F5560"
+            },
+            {
+                "name": "Ruggine",
+                "hex": "#A4532F"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Fucsia",
+                "hex": "#E0187E"
+            },
+            {
+                "name": "Azzurro ghiaccio",
+                "hex": "#BFE3F2"
+            },
+            {
+                "name": "Nero pieno",
+                "hex": "#000000"
+            }
+        ],
+        "metals": [
+            "gold"
+        ]
+    },
+    "winter": {
+        "name": "Inverno intenso",
+        "summary": "Toni freddi e netti, con contrasti decisi.",
+        "best": [
+            {
+                "name": "Blu elettrico",
+                "hex": "#1F4FD8"
+            },
+            {
+                "name": "Bianco ottico",
+                "hex": "#FFFFFF"
+            },
+            {
+                "name": "Nero",
+                "hex": "#0A0A0A"
+            },
+            {
+                "name": "Fucsia",
+                "hex": "#D0126E"
+            },
+            {
+                "name": "Verde smeraldo",
+                "hex": "#0B7A57"
+            },
+            {
+                "name": "Antracite",
+                "hex": "#3A3F4A"
+            }
+        ],
+        "avoid": [
+            {
+                "name": "Beige",
+                "hex": "#D9C3A0"
+            },
+            {
+                "name": "Arancio spento",
+                "hex": "#E08A3C"
+            },
+            {
+                "name": "Cammello",
+                "hex": "#C19A6B"
+            }
+        ],
+        "metals": [
+            "silver"
+        ]
+    }
+}
+
+STORES = {
+    "Zara": {"home": "https://www.zara.com/it/it/", "search": "https://www.zara.com/it/it/search?searchTerm={q}"},
+    "H&M": {"home": "https://www2.hm.com/it_it/index.html", "search": "https://www2.hm.com/it_it/search-results.html?q={q}"},
+    "Mango": {"home": "https://shop.mango.com/it/it", "search": "https://shop.mango.com/it/it/search?q={q}"},
+    # Ricerca generale dei prodotti in vendita, per i brand senza negozio configurato
+    "web": {"home": "https://www.google.com/shopping", "search": "https://www.google.com/search?tbm=shop&hl=it&gl=it&q={q}"},
+}
+
+
+def build():
+    style_ids = {s[0] for s in STYLES}
+    styles = [{"id": i, "name": n, "description": d, **({"trend": t, "hot": True} if t else {})} for i, n, d, t in STYLES]
+    brands = []
+    for name, tier, st, cats, sez, store, niche in BRANDS:
+        sl = st.split()
+        assert set(sl) <= style_ids, (name, set(sl) - style_ids)
+        b = {"name": name, "tier": tier, "styles": sl, "categories": [CAT[c] for c in cats], "sections": SEZ[sez]}
+        if store: b["store"] = store
+        if niche: b["niche"] = True
+        brands.append(b)
+    items = []
+    for iid, target, section, name, st, fits, colors, trend in ITEMS:
+        sl = st.split()
+        assert set(sl) <= style_ids, (iid, set(sl) - style_ids)
+        it = {"id": iid, "target": target, "section": section, "name": name, "styles": sl}
+        if fits: it["fits"] = fits
+        if colors: it["colors"] = [{"name": n, "hex": h} for n, h in colors]
+        if trend: it["trend"] = True
+        items.append(it)
+    ids = [i["id"] for i in items]
+    assert len(ids) == len(set(ids)), "id duplicati"
+    data = {"updated": UPDATED, "stores": STORES, "styles": styles, "brands": brands,
+            "seasons": SEASONS, "items": items}
+    head = json.dumps({k: data[k] for k in ("updated", "stores", "styles", "seasons")}, ensure_ascii=False, indent=2)[:-2]
+    def lines(key):
+        return f',\n  "{key}": [\n' + ',\n'.join('    ' + json.dumps(x, ensure_ascii=False) for x in data[key]) + '\n  ]'
+    text = head + lines("brands") + lines("items") + '\n}\n'
+    json.loads(text)
+    OUT.write_text(text)
+    print(f"{len(styles)} stili, {len(brands)} brand, {len(items)} capi tipo -> {OUT}")
+
+
+if __name__ == "__main__":
+    build()

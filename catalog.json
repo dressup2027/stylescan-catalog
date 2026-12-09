@@ -102,6 +102,670 @@
     }
   ],
   "seasons": {
+    "light_spring": {
+      "name": "Primavera chiara",
+      "summary": "Toni caldi, chiari e luminosi: delicati ma vivi.",
+      "best": [
+        {
+          "name": "Pesca",
+          "hex": "#FFB88C"
+        },
+        {
+          "name": "Corallo chiaro",
+          "hex": "#FF9A8A"
+        },
+        {
+          "name": "Giallo burro",
+          "hex": "#F6E3A1"
+        },
+        {
+          "name": "Verde menta",
+          "hex": "#A8D5A2"
+        },
+        {
+          "name": "Turchese chiaro",
+          "hex": "#7FD1C7"
+        },
+        {
+          "name": "Avorio",
+          "hex": "#FFF4DE"
+        },
+        {
+          "name": "Cammello chiaro",
+          "hex": "#D9B68C"
+        },
+        {
+          "name": "Azzurro acqua",
+          "hex": "#9FD3E6"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Nero pieno",
+          "hex": "#000000"
+        },
+        {
+          "name": "Bordeaux scuro",
+          "hex": "#4A1626"
+        },
+        {
+          "name": "Antracite",
+          "hex": "#3A3F4A"
+        }
+      ],
+      "metals": [
+        "gold",
+        "rose"
+      ]
+    },
+    "warm_spring": {
+      "name": "Primavera calda",
+      "summary": "Toni caldi e solari, dorati e freschi.",
+      "best": [
+        {
+          "name": "Corallo",
+          "hex": "#FF7F50"
+        },
+        {
+          "name": "Arancio pesca",
+          "hex": "#FF9966"
+        },
+        {
+          "name": "Giallo dorato",
+          "hex": "#F2B33D"
+        },
+        {
+          "name": "Verde mela",
+          "hex": "#8DB255"
+        },
+        {
+          "name": "Turchese",
+          "hex": "#3FB8AF"
+        },
+        {
+          "name": "Cammello",
+          "hex": "#C19A6B"
+        },
+        {
+          "name": "Crema",
+          "hex": "#F3E9D2"
+        },
+        {
+          "name": "Marrone dorato",
+          "hex": "#A0703A"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Nero pieno",
+          "hex": "#000000"
+        },
+        {
+          "name": "Grigio freddo",
+          "hex": "#8A93A0"
+        },
+        {
+          "name": "Fucsia",
+          "hex": "#D0126E"
+        }
+      ],
+      "metals": [
+        "gold"
+      ]
+    },
+    "bright_spring": {
+      "name": "Primavera brillante",
+      "summary": "Colori caldi e accesi, con contrasti netti.",
+      "best": [
+        {
+          "name": "Rosso papavero",
+          "hex": "#E8412C"
+        },
+        {
+          "name": "Corallo acceso",
+          "hex": "#FF5A5F"
+        },
+        {
+          "name": "Turchese brillante",
+          "hex": "#00B3A6"
+        },
+        {
+          "name": "Verde prato",
+          "hex": "#1FA35C"
+        },
+        {
+          "name": "Blu reale",
+          "hex": "#2D5DD7"
+        },
+        {
+          "name": "Giallo limone",
+          "hex": "#F7D417"
+        },
+        {
+          "name": "Bianco avorio",
+          "hex": "#FFF8E7"
+        },
+        {
+          "name": "Blu notte",
+          "hex": "#1F2E5A"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Beige spento",
+          "hex": "#C9BBA6"
+        },
+        {
+          "name": "Grigio polvere",
+          "hex": "#A7A29A"
+        },
+        {
+          "name": "Marrone opaco",
+          "hex": "#6B5B4B"
+        }
+      ],
+      "metals": [
+        "gold",
+        "rose"
+      ]
+    },
+    "light_summer": {
+      "name": "Estate chiara",
+      "summary": "Toni freddi, chiari e delicati, come i pastelli.",
+      "best": [
+        {
+          "name": "Azzurro polvere",
+          "hex": "#A7C7E7"
+        },
+        {
+          "name": "Lavanda",
+          "hex": "#C3B1E1"
+        },
+        {
+          "name": "Rosa confetto",
+          "hex": "#F4C2C2"
+        },
+        {
+          "name": "Salvia chiaro",
+          "hex": "#B7CDB5"
+        },
+        {
+          "name": "Grigio perla",
+          "hex": "#C9CED6"
+        },
+        {
+          "name": "Pervinca",
+          "hex": "#8FA3D9"
+        },
+        {
+          "name": "Bianco morbido",
+          "hex": "#F6F4F0"
+        },
+        {
+          "name": "Malva chiaro",
+          "hex": "#C9A7B9"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Arancio",
+          "hex": "#FF7A00"
+        },
+        {
+          "name": "Nero pieno",
+          "hex": "#000000"
+        },
+        {
+          "name": "Cioccolato",
+          "hex": "#4A2C21"
+        }
+      ],
+      "metals": [
+        "silver",
+        "rose"
+      ]
+    },
+    "cool_summer": {
+      "name": "Estate fredda",
+      "summary": "Toni freddi e rinfrescanti, di media intensità.",
+      "best": [
+        {
+          "name": "Fiordaliso",
+          "hex": "#6F8FD6"
+        },
+        {
+          "name": "Rosa fragola",
+          "hex": "#D36B8C"
+        },
+        {
+          "name": "Blu acciaio",
+          "hex": "#4F6D8F"
+        },
+        {
+          "name": "Grigio ardesia",
+          "hex": "#6E7B8B"
+        },
+        {
+          "name": "Prugna",
+          "hex": "#7A4E7E"
+        },
+        {
+          "name": "Verde acqua",
+          "hex": "#5FA8A0"
+        },
+        {
+          "name": "Lavanda",
+          "hex": "#A99BD1"
+        },
+        {
+          "name": "Blu navy morbido",
+          "hex": "#2E3F5E"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Arancio",
+          "hex": "#FF7A00"
+        },
+        {
+          "name": "Senape",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Cammello",
+          "hex": "#C19A6B"
+        }
+      ],
+      "metals": [
+        "silver"
+      ]
+    },
+    "soft_summer": {
+      "name": "Estate morbida",
+      "summary": "Toni freddi e polverosi, sfumati e armoniosi.",
+      "best": [
+        {
+          "name": "Rosa antico",
+          "hex": "#C48793"
+        },
+        {
+          "name": "Lavanda polvere",
+          "hex": "#ADA3C6"
+        },
+        {
+          "name": "Azzurro polvere",
+          "hex": "#8FB4D6"
+        },
+        {
+          "name": "Grigio perla",
+          "hex": "#B9BFC9"
+        },
+        {
+          "name": "Salvia",
+          "hex": "#8FA58F"
+        },
+        {
+          "name": "Blu morbido",
+          "hex": "#3E5577"
+        },
+        {
+          "name": "Malva",
+          "hex": "#9E7B8F"
+        },
+        {
+          "name": "Taupe freddo",
+          "hex": "#8B8580"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Arancio",
+          "hex": "#FF7A00"
+        },
+        {
+          "name": "Senape",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Ruggine",
+          "hex": "#A4532F"
+        }
+      ],
+      "metals": [
+        "silver",
+        "rose"
+      ]
+    },
+    "soft_autumn": {
+      "name": "Autunno morbido",
+      "summary": "Toni caldi e attenuati, naturali e sfumati.",
+      "best": [
+        {
+          "name": "Cammello",
+          "hex": "#C19A6B"
+        },
+        {
+          "name": "Oliva",
+          "hex": "#6B7A4B"
+        },
+        {
+          "name": "Salvia calda",
+          "hex": "#9CA77E"
+        },
+        {
+          "name": "Crema",
+          "hex": "#EFE6D6"
+        },
+        {
+          "name": "Petrolio morbido",
+          "hex": "#4E6E70"
+        },
+        {
+          "name": "Terracotta tenue",
+          "hex": "#B9785E"
+        },
+        {
+          "name": "Rosa cipria",
+          "hex": "#C99A8C"
+        },
+        {
+          "name": "Caffellatte",
+          "hex": "#8B6B4E"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Fucsia",
+          "hex": "#E0187E"
+        },
+        {
+          "name": "Azzurro ghiaccio",
+          "hex": "#BFE3F2"
+        },
+        {
+          "name": "Nero pieno",
+          "hex": "#000000"
+        }
+      ],
+      "metals": [
+        "gold"
+      ]
+    },
+    "warm_autumn": {
+      "name": "Autunno caldo",
+      "summary": "Toni caldi e ricchi, speziati e terrosi.",
+      "best": [
+        {
+          "name": "Ruggine",
+          "hex": "#A4532F"
+        },
+        {
+          "name": "Senape",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Oliva",
+          "hex": "#6B7A4B"
+        },
+        {
+          "name": "Cammello",
+          "hex": "#C19A6B"
+        },
+        {
+          "name": "Zucca",
+          "hex": "#D9772B"
+        },
+        {
+          "name": "Verde muschio",
+          "hex": "#5B6B2F"
+        },
+        {
+          "name": "Cioccolato",
+          "hex": "#5A3A22"
+        },
+        {
+          "name": "Crema calda",
+          "hex": "#F0E2C4"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Fucsia",
+          "hex": "#E0187E"
+        },
+        {
+          "name": "Azzurro ghiaccio",
+          "hex": "#BFE3F2"
+        },
+        {
+          "name": "Grigio freddo",
+          "hex": "#8A93A0"
+        }
+      ],
+      "metals": [
+        "gold"
+      ]
+    },
+    "deep_autumn": {
+      "name": "Autunno profondo",
+      "summary": "Toni caldi e scuri, intensi e avvolgenti.",
+      "best": [
+        {
+          "name": "Bordeaux",
+          "hex": "#6D2E3B"
+        },
+        {
+          "name": "Verde bosco",
+          "hex": "#2F4A35"
+        },
+        {
+          "name": "Cioccolato",
+          "hex": "#4A2C21"
+        },
+        {
+          "name": "Petrolio",
+          "hex": "#2F5560"
+        },
+        {
+          "name": "Ruggine",
+          "hex": "#A4532F"
+        },
+        {
+          "name": "Senape scuro",
+          "hex": "#B08A2E"
+        },
+        {
+          "name": "Melanzana",
+          "hex": "#5A2E4A"
+        },
+        {
+          "name": "Crema",
+          "hex": "#EFE6D6"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Rosa confetto",
+          "hex": "#F4C2C2"
+        },
+        {
+          "name": "Azzurro polvere",
+          "hex": "#A7C7E7"
+        },
+        {
+          "name": "Grigio chiaro",
+          "hex": "#C9CED6"
+        }
+      ],
+      "metals": [
+        "gold"
+      ]
+    },
+    "deep_winter": {
+      "name": "Inverno profondo",
+      "summary": "Toni freddi e scuri, con contrasti decisi.",
+      "best": [
+        {
+          "name": "Nero",
+          "hex": "#0A0A0A"
+        },
+        {
+          "name": "Bianco ottico",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Bordeaux freddo",
+          "hex": "#6A1B3A"
+        },
+        {
+          "name": "Verde smeraldo",
+          "hex": "#0B7A57"
+        },
+        {
+          "name": "Blu notte",
+          "hex": "#1B2A5C"
+        },
+        {
+          "name": "Prugna",
+          "hex": "#5B2B5E"
+        },
+        {
+          "name": "Rosso rubino",
+          "hex": "#9B1B30"
+        },
+        {
+          "name": "Antracite",
+          "hex": "#3A3F4A"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Beige",
+          "hex": "#D9C3A0"
+        },
+        {
+          "name": "Arancio spento",
+          "hex": "#E08A3C"
+        },
+        {
+          "name": "Pesca",
+          "hex": "#FFB88C"
+        }
+      ],
+      "metals": [
+        "silver"
+      ]
+    },
+    "cool_winter": {
+      "name": "Inverno freddo",
+      "summary": "Toni freddi e netti, gelidi e puliti.",
+      "best": [
+        {
+          "name": "Blu elettrico",
+          "hex": "#1F4FD8"
+        },
+        {
+          "name": "Fucsia",
+          "hex": "#D0126E"
+        },
+        {
+          "name": "Bianco ottico",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Nero",
+          "hex": "#0A0A0A"
+        },
+        {
+          "name": "Grigio ghiaccio",
+          "hex": "#DDE3EA"
+        },
+        {
+          "name": "Viola freddo",
+          "hex": "#5B3A8C"
+        },
+        {
+          "name": "Verde smeraldo",
+          "hex": "#0B7A57"
+        },
+        {
+          "name": "Blu navy",
+          "hex": "#1B2A5C"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Beige",
+          "hex": "#D9C3A0"
+        },
+        {
+          "name": "Arancio spento",
+          "hex": "#E08A3C"
+        },
+        {
+          "name": "Cammello",
+          "hex": "#C19A6B"
+        }
+      ],
+      "metals": [
+        "silver"
+      ]
+    },
+    "bright_winter": {
+      "name": "Inverno brillante",
+      "summary": "Colori freddi e accesi, puri e luminosi.",
+      "best": [
+        {
+          "name": "Fucsia",
+          "hex": "#E0187E"
+        },
+        {
+          "name": "Blu cobalto",
+          "hex": "#0047AB"
+        },
+        {
+          "name": "Verde smeraldo",
+          "hex": "#009B77"
+        },
+        {
+          "name": "Rosso ciliegia",
+          "hex": "#D2042D"
+        },
+        {
+          "name": "Bianco ottico",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Nero",
+          "hex": "#0A0A0A"
+        },
+        {
+          "name": "Giallo ghiaccio",
+          "hex": "#F4F27A"
+        },
+        {
+          "name": "Viola acceso",
+          "hex": "#7A2BD1"
+        }
+      ],
+      "avoid": [
+        {
+          "name": "Beige",
+          "hex": "#D9C3A0"
+        },
+        {
+          "name": "Marrone tenue",
+          "hex": "#8B6B4E"
+        },
+        {
+          "name": "Grigio polvere",
+          "hex": "#A7A29A"
+        }
+      ],
+      "metals": [
+        "silver"
+      ]
+    },
     "spring": {
       "name": "Primavera chiara",
       "summary": "Toni caldi e luminosi che accendono l'incarnato.",
@@ -399,93 +1063,93 @@
     {"name": "Bulgari", "tier": 4, "styles": ["elegante", "maximal"], "categories": ["jewelry"], "sections": ["women", "men"]}
   ],
   "items": [
-    {"id": "t_tee", "target": "top", "section": "unisex", "name": "T-shirt in cotone", "styles": ["casual", "minimal", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_tee_boxy", "target": "top", "section": "unisex", "name": "T-shirt boxy con grafica", "styles": ["streetwear", "indie"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_hoodie", "target": "top", "section": "unisex", "name": "Felpa oversize con cappuccio", "styles": ["streetwear", "casual", "athleisure"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_sweat", "target": "top", "section": "unisex", "name": "Felpa girocollo", "styles": ["casual", "preppy", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_cashmere", "target": "top", "section": "unisex", "name": "Maglione girocollo in cashmere", "styles": ["old_money", "minimal", "elegante"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_vneck", "target": "top", "section": "unisex", "name": "Maglione con scollo a V", "styles": ["old_money", "preppy", "minimal"], "fits": ["balanced", "broad_shoulders"]},
-    {"id": "t_knit_polo", "target": "top", "section": "unisex", "name": "Polo in maglia", "styles": ["old_money", "preppy"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_oxford", "target": "top", "section": "unisex", "name": "Camicia oxford", "styles": ["preppy", "old_money", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_poplin", "target": "top", "section": "unisex", "name": "Camicia in popeline", "styles": ["elegante", "minimal", "old_money"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_turtleneck", "target": "top", "section": "unisex", "name": "Dolcevita in lana", "styles": ["minimal", "elegante", "old_money"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "t_cardigan", "target": "top", "section": "unisex", "name": "Cardigan in maglia", "styles": ["preppy", "boho", "old_money"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_fleece", "target": "top", "section": "unisex", "name": "Pile tecnico con zip", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_track", "target": "top", "section": "unisex", "name": "Track top con zip", "styles": ["athleisure", "streetwear", "indie"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_rugby", "target": "top", "section": "unisex", "name": "Polo rugby a maniche lunghe", "styles": ["preppy", "streetwear"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_football", "target": "top", "section": "unisex", "name": "Maglia da calcio vintage", "styles": ["streetwear", "indie"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_flannel", "target": "top", "section": "unisex", "name": "Camicia in flanella a quadri", "styles": ["workwear", "indie", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_work_shirt", "target": "top", "section": "unisex", "name": "Camicia in tela da lavoro", "styles": ["workwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "t_avant_knit", "target": "top", "section": "unisex", "name": "Maglione oversize destrutturato", "styles": ["avantgarde", "minimal"], "fits": ["balanced", "wide_hips"]},
-    {"id": "t_layered", "target": "top", "section": "women", "name": "Top a strati in jersey", "styles": ["indie", "casual"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "t_ruffle", "target": "top", "section": "women", "name": "Blusa con ruches", "styles": ["boho", "elegante"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "t_lace", "target": "top", "section": "women", "name": "Blusa in pizzo", "styles": ["boho", "elegante", "maximal"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "t_brocade", "target": "top", "section": "unisex", "name": "Top in jacquard o broccato", "styles": ["maximal", "elegante"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "t_animal", "target": "top", "section": "unisex", "name": "Maglia con stampa animalier", "styles": ["maximal", "indie"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "maculato", "hex": "#8B5A2B"}, {"name": "stampa cerbiatto", "hex": "#9C6B43"}], "trend": true},
-    {"id": "j_maxi_coat", "target": "jacket", "section": "unisex", "name": "Cappotto lungo in lana", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true},
-    {"id": "j_trench", "target": "jacket", "section": "unisex", "name": "Trench", "styles": ["old_money", "minimal", "elegante"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "j_blazer", "target": "jacket", "section": "unisex", "name": "Blazer strutturato", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "j_check_blazer", "target": "jacket", "section": "unisex", "name": "Blazer oversize a quadri", "styles": ["preppy", "old_money", "maximal"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "j_puffer", "target": "jacket", "section": "unisex", "name": "Piumino", "styles": ["gorpcore", "casual", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "j_shell", "target": "jacket", "section": "unisex", "name": "Giacca impermeabile tecnica", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "j_leather", "target": "jacket", "section": "unisex", "name": "Giacca in pelle", "styles": ["indie", "casual", "avantgarde"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true},
-    {"id": "j_suede", "target": "jacket", "section": "unisex", "name": "Giacca in suede con frange", "styles": ["boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "colors": [{"name": "caramello", "hex": "#B5713A"}, {"name": "cioccolato", "hex": "#4A2C21"}], "trend": true},
-    {"id": "j_work", "target": "jacket", "section": "unisex", "name": "Giacca da lavoro in tela", "styles": ["workwear", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "j_denim", "target": "jacket", "section": "unisex", "name": "Giacca di jeans", "styles": ["casual", "indie", "workwear"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}]},
-    {"id": "j_varsity", "target": "jacket", "section": "unisex", "name": "Giacca varsity", "styles": ["preppy", "streetwear"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "j_bomber", "target": "jacket", "section": "unisex", "name": "Bomber", "styles": ["streetwear", "casual"], "fits": ["balanced", "wide_hips"]},
-    {"id": "j_quilted", "target": "jacket", "section": "unisex", "name": "Giacca trapuntata", "styles": ["old_money", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "j_faux_fur", "target": "jacket", "section": "women", "name": "Cappotto in eco-pelliccia", "styles": ["maximal", "indie"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "j_military", "target": "jacket", "section": "unisex", "name": "Giacca militare con alamari", "styles": ["maximal", "indie"], "fits": ["balanced", "wide_hips"], "trend": true},
-    {"id": "j_corduroy", "target": "jacket", "section": "unisex", "name": "Giacca in velluto a coste", "styles": ["boho", "preppy", "workwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true},
-    {"id": "j_knit_coat", "target": "jacket", "section": "unisex", "name": "Cappotto in maglia", "styles": ["boho", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "j_sculpt", "target": "jacket", "section": "unisex", "name": "Cappotto dalle forme scultoree", "styles": ["avantgarde"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "b_straight", "target": "bottom", "section": "unisex", "name": "Jeans dritti", "styles": ["casual", "minimal", "old_money"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}]},
-    {"id": "b_baggy", "target": "bottom", "section": "unisex", "name": "Jeans baggy", "styles": ["streetwear", "indie"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}]},
-    {"id": "b_lowrise", "target": "bottom", "section": "women", "name": "Jeans a vita bassa", "styles": ["indie"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "trend": true},
-    {"id": "b_tailored", "target": "bottom", "section": "unisex", "name": "Pantaloni sartoriali", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "b_wide", "target": "bottom", "section": "unisex", "name": "Pantaloni ampi a vita alta", "styles": ["elegante", "minimal", "boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true},
-    {"id": "b_chino", "target": "bottom", "section": "unisex", "name": "Chino", "styles": ["preppy", "old_money", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "b_cargo", "target": "bottom", "section": "unisex", "name": "Pantaloni cargo", "styles": ["streetwear", "gorpcore", "workwear"], "fits": ["balanced", "broad_shoulders"]},
-    {"id": "b_carpenter", "target": "bottom", "section": "unisex", "name": "Pantaloni carpenter in tela", "styles": ["workwear", "streetwear"], "fits": ["balanced", "broad_shoulders"]},
-    {"id": "b_sweatpants", "target": "bottom", "section": "unisex", "name": "Pantaloni della tuta", "styles": ["athleisure", "streetwear", "casual"], "fits": ["balanced", "broad_shoulders"]},
-    {"id": "b_trek", "target": "bottom", "section": "unisex", "name": "Pantaloni tecnici da trekking", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "b_leather", "target": "bottom", "section": "unisex", "name": "Pantaloni in pelle", "styles": ["indie", "maximal", "avantgarde"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true},
-    {"id": "b_avant", "target": "bottom", "section": "unisex", "name": "Pantaloni ampi destrutturati", "styles": ["avantgarde"], "fits": ["balanced", "broad_shoulders", "wide_hips"]},
-    {"id": "b_corduroy", "target": "bottom", "section": "unisex", "name": "Pantaloni in velluto a coste", "styles": ["maximal", "boho", "preppy"], "fits": ["balanced", "broad_shoulders"], "trend": true},
-    {"id": "b_check", "target": "bottom", "section": "unisex", "name": "Pantaloni a quadri", "styles": ["preppy", "maximal", "indie"], "fits": ["balanced", "broad_shoulders"], "trend": true},
-    {"id": "b_midi", "target": "bottom", "section": "women", "name": "Gonna longuette", "styles": ["elegante", "minimal", "old_money"], "fits": ["balanced", "broad_shoulders"], "trend": true},
-    {"id": "b_pleated", "target": "bottom", "section": "women", "name": "Gonna a pieghe", "styles": ["preppy"], "fits": ["balanced", "broad_shoulders"]},
-    {"id": "b_maxi_ruffle", "target": "bottom", "section": "women", "name": "Gonna lunga con ruches", "styles": ["boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true},
-    {"id": "b_mini", "target": "bottom", "section": "women", "name": "Minigonna", "styles": ["indie", "maximal"], "fits": ["balanced", "broad_shoulders"]},
-    {"id": "b_culottes", "target": "bottom", "section": "women", "name": "Culottes", "styles": ["minimal", "elegante"], "fits": ["balanced", "broad_shoulders"], "trend": true},
-    {"id": "b_bloomers", "target": "bottom", "section": "women", "name": "Pantaloni bloomer in cotone", "styles": ["boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true},
-    {"id": "s_leather_sneakers", "target": "shoes", "section": "unisex", "name": "Sneakers basse in pelle", "styles": ["minimal", "casual", "old_money", "preppy"], "colors": [{"name": "bianco", "hex": "#F4F4F0"}, {"name": "panna", "hex": "#EFE8DA"}, {"name": "nero", "hex": "#1C1C1C"}]},
-    {"id": "s_retro_runner", "target": "shoes", "section": "unisex", "name": "Sneakers retro da running", "styles": ["athleisure", "streetwear", "casual", "indie"], "trend": true},
-    {"id": "s_skate", "target": "shoes", "section": "unisex", "name": "Sneakers da skate in tela", "styles": ["streetwear", "casual", "indie"], "trend": true},
-    {"id": "s_chunky", "target": "shoes", "section": "unisex", "name": "Sneakers chunky", "styles": ["streetwear", "indie", "avantgarde"], "colors": [{"name": "bianco", "hex": "#F4F4F0"}, {"name": "panna", "hex": "#EFE8DA"}, {"name": "nero", "hex": "#1C1C1C"}]},
-    {"id": "s_trail", "target": "shoes", "section": "unisex", "name": "Scarpe da trail running", "styles": ["gorpcore", "athleisure"]},
-    {"id": "s_loafers", "target": "shoes", "section": "unisex", "name": "Mocassini in pelle", "styles": ["old_money", "preppy", "elegante"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}]},
-    {"id": "s_chelsea", "target": "shoes", "section": "unisex", "name": "Stivaletti chelsea", "styles": ["minimal", "old_money", "casual", "indie", "workwear"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "camoscio", "hex": "#A67B5B"}]},
-    {"id": "s_combat", "target": "shoes", "section": "unisex", "name": "Anfibi", "styles": ["indie", "workwear", "avantgarde"], "colors": [{"name": "nero", "hex": "#1C1C1C"}]},
-    {"id": "s_work_boots", "target": "shoes", "section": "unisex", "name": "Stivali da lavoro", "styles": ["workwear", "streetwear"], "colors": [{"name": "grano", "hex": "#C68E3F"}, {"name": "marrone", "hex": "#6B4226"}]},
-    {"id": "s_derby", "target": "shoes", "section": "unisex", "name": "Scarpe derby", "styles": ["elegante", "old_money"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}]},
-    {"id": "s_suede_boots", "target": "shoes", "section": "unisex", "name": "Stivaletti in suede", "styles": ["boho"], "colors": [{"name": "caramello", "hex": "#B5713A"}, {"name": "cioccolato", "hex": "#4A2C21"}], "trend": true},
-    {"id": "s_avant", "target": "shoes", "section": "unisex", "name": "Scarpe dal design sperimentale", "styles": ["avantgarde"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "panna", "hex": "#EFE8DA"}]},
-    {"id": "s_suede_shoes", "target": "shoes", "section": "unisex", "name": "Scarpe in camoscio", "styles": ["boho", "casual", "preppy"]},
-    {"id": "s_knee_boots", "target": "shoes", "section": "women", "name": "Stivali al ginocchio", "styles": ["elegante", "boho", "maximal"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true},
-    {"id": "s_ballet", "target": "shoes", "section": "women", "name": "Ballerine", "styles": ["old_money", "preppy", "minimal"], "trend": true},
-    {"id": "s_pumps", "target": "shoes", "section": "women", "name": "Décolleté", "styles": ["elegante"]},
-    {"id": "s_wedge", "target": "shoes", "section": "women", "name": "Scarpe con zeppa", "styles": ["indie", "maximal"], "trend": true},
-    {"id": "g_hoops", "target": "jewelry", "section": "women", "name": "Orecchini a cerchio", "styles": ["casual", "boho", "minimal", "elegante", "indie", "maximal"]},
-    {"id": "g_chain", "target": "jewelry", "section": "unisex", "name": "Collana a catena", "styles": ["streetwear", "minimal", "indie", "casual"]},
-    {"id": "g_pendant", "target": "jewelry", "section": "unisex", "name": "Collana con pendente", "styles": ["minimal", "old_money", "boho"]},
-    {"id": "g_cuff", "target": "jewelry", "section": "unisex", "name": "Bracciale rigido", "styles": ["minimal", "elegante", "avantgarde", "casual"]},
-    {"id": "g_signet", "target": "jewelry", "section": "unisex", "name": "Anello con sigillo", "styles": ["old_money", "preppy", "streetwear", "workwear"]},
-    {"id": "g_pearl_studs", "target": "jewelry", "section": "women", "name": "Orecchini con perla", "styles": ["old_money", "elegante", "preppy"]},
-    {"id": "g_pearl_necklace", "target": "jewelry", "section": "unisex", "name": "Collana di perle", "styles": ["preppy", "indie", "elegante"], "trend": true},
-    {"id": "g_tennis", "target": "jewelry", "section": "women", "name": "Bracciale tennis", "styles": ["elegante", "maximal", "old_money"]},
-    {"id": "g_stack", "target": "jewelry", "section": "unisex", "name": "Anelli da sovrapporre", "styles": ["boho", "minimal", "maximal", "casual"]},
-    {"id": "g_chunky", "target": "jewelry", "section": "unisex", "name": "Collana a catena grossa", "styles": ["streetwear", "maximal", "avantgarde"]}
+    {"id": "t_tee", "target": "top", "section": "unisex", "name": "T-shirt in cotone", "styles": ["casual", "minimal", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "tshirt"},
+    {"id": "t_tee_boxy", "target": "top", "section": "unisex", "name": "T-shirt boxy con grafica", "styles": ["streetwear", "indie"], "fits": ["balanced", "wide_hips"], "art": "tshirt"},
+    {"id": "t_hoodie", "target": "top", "section": "unisex", "name": "Felpa oversize con cappuccio", "styles": ["streetwear", "casual", "athleisure"], "fits": ["balanced", "wide_hips"], "art": "hoodie"},
+    {"id": "t_sweat", "target": "top", "section": "unisex", "name": "Felpa girocollo", "styles": ["casual", "preppy", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "sweater"},
+    {"id": "t_cashmere", "target": "top", "section": "unisex", "name": "Maglione girocollo in cashmere", "styles": ["old_money", "minimal", "elegante"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "sweater"},
+    {"id": "t_vneck", "target": "top", "section": "unisex", "name": "Maglione con scollo a V", "styles": ["old_money", "preppy", "minimal"], "fits": ["balanced", "broad_shoulders"], "art": "vneck"},
+    {"id": "t_knit_polo", "target": "top", "section": "unisex", "name": "Polo in maglia", "styles": ["old_money", "preppy"], "fits": ["balanced", "wide_hips"], "art": "polo"},
+    {"id": "t_oxford", "target": "top", "section": "unisex", "name": "Camicia oxford", "styles": ["preppy", "old_money", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "shirt"},
+    {"id": "t_poplin", "target": "top", "section": "unisex", "name": "Camicia in popeline", "styles": ["elegante", "minimal", "old_money"], "fits": ["balanced", "wide_hips"], "art": "shirt"},
+    {"id": "t_turtleneck", "target": "top", "section": "unisex", "name": "Dolcevita in lana", "styles": ["minimal", "elegante", "old_money"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "turtleneck"},
+    {"id": "t_cardigan", "target": "top", "section": "unisex", "name": "Cardigan in maglia", "styles": ["preppy", "boho", "old_money"], "fits": ["balanced", "wide_hips"], "art": "cardigan"},
+    {"id": "t_fleece", "target": "top", "section": "unisex", "name": "Pile tecnico con zip", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "zip"},
+    {"id": "t_track", "target": "top", "section": "unisex", "name": "Track top con zip", "styles": ["athleisure", "streetwear", "indie"], "fits": ["balanced", "wide_hips"], "art": "zip"},
+    {"id": "t_rugby", "target": "top", "section": "unisex", "name": "Polo rugby a maniche lunghe", "styles": ["preppy", "streetwear"], "fits": ["balanced", "wide_hips"], "art": "polo"},
+    {"id": "t_football", "target": "top", "section": "unisex", "name": "Maglia da calcio vintage", "styles": ["streetwear", "indie"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "tshirt"},
+    {"id": "t_flannel", "target": "top", "section": "unisex", "name": "Camicia in flanella a quadri", "styles": ["workwear", "indie", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "shirt"},
+    {"id": "t_work_shirt", "target": "top", "section": "unisex", "name": "Camicia in tela da lavoro", "styles": ["workwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "shirt"},
+    {"id": "t_avant_knit", "target": "top", "section": "unisex", "name": "Maglione oversize destrutturato", "styles": ["avantgarde", "minimal"], "fits": ["balanced", "wide_hips"], "art": "sweater"},
+    {"id": "t_layered", "target": "top", "section": "women", "name": "Top a strati in jersey", "styles": ["indie", "casual"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "tshirt"},
+    {"id": "t_ruffle", "target": "top", "section": "women", "name": "Blusa con ruches", "styles": ["boho", "elegante"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blouse"},
+    {"id": "t_lace", "target": "top", "section": "women", "name": "Blusa in pizzo", "styles": ["boho", "elegante", "maximal"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blouse"},
+    {"id": "t_brocade", "target": "top", "section": "unisex", "name": "Top in jacquard o broccato", "styles": ["maximal", "elegante"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blouse"},
+    {"id": "t_animal", "target": "top", "section": "unisex", "name": "Maglia con stampa animalier", "styles": ["maximal", "indie"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "maculato", "hex": "#8B5A2B"}, {"name": "stampa cerbiatto", "hex": "#9C6B43"}], "trend": true, "art": "tshirt"},
+    {"id": "j_maxi_coat", "target": "jacket", "section": "unisex", "name": "Cappotto lungo in lana", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "coat"},
+    {"id": "j_trench", "target": "jacket", "section": "unisex", "name": "Trench", "styles": ["old_money", "minimal", "elegante"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "coat"},
+    {"id": "j_blazer", "target": "jacket", "section": "unisex", "name": "Blazer strutturato", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blazer"},
+    {"id": "j_check_blazer", "target": "jacket", "section": "unisex", "name": "Blazer oversize a quadri", "styles": ["preppy", "old_money", "maximal"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blazer"},
+    {"id": "j_puffer", "target": "jacket", "section": "unisex", "name": "Piumino", "styles": ["gorpcore", "casual", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "puffer"},
+    {"id": "j_shell", "target": "jacket", "section": "unisex", "name": "Giacca impermeabile tecnica", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "jacket"},
+    {"id": "j_leather", "target": "jacket", "section": "unisex", "name": "Giacca in pelle", "styles": ["indie", "casual", "avantgarde"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true, "art": "jacket"},
+    {"id": "j_suede", "target": "jacket", "section": "unisex", "name": "Giacca in suede con frange", "styles": ["boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "colors": [{"name": "caramello", "hex": "#B5713A"}, {"name": "cioccolato", "hex": "#4A2C21"}], "trend": true, "art": "jacket"},
+    {"id": "j_work", "target": "jacket", "section": "unisex", "name": "Giacca da lavoro in tela", "styles": ["workwear", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "jacket"},
+    {"id": "j_denim", "target": "jacket", "section": "unisex", "name": "Giacca di jeans", "styles": ["casual", "indie", "workwear"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "art": "jacket"},
+    {"id": "j_varsity", "target": "jacket", "section": "unisex", "name": "Giacca varsity", "styles": ["preppy", "streetwear"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "jacket"},
+    {"id": "j_bomber", "target": "jacket", "section": "unisex", "name": "Bomber", "styles": ["streetwear", "casual"], "fits": ["balanced", "wide_hips"], "art": "jacket"},
+    {"id": "j_quilted", "target": "jacket", "section": "unisex", "name": "Giacca trapuntata", "styles": ["old_money", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "puffer"},
+    {"id": "j_faux_fur", "target": "jacket", "section": "women", "name": "Cappotto in eco-pelliccia", "styles": ["maximal", "indie"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "coat"},
+    {"id": "j_military", "target": "jacket", "section": "unisex", "name": "Giacca militare con alamari", "styles": ["maximal", "indie"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blazer"},
+    {"id": "j_corduroy", "target": "jacket", "section": "unisex", "name": "Giacca in velluto a coste", "styles": ["boho", "preppy", "workwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "jacket"},
+    {"id": "j_knit_coat", "target": "jacket", "section": "unisex", "name": "Cappotto in maglia", "styles": ["boho", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "coat"},
+    {"id": "j_sculpt", "target": "jacket", "section": "unisex", "name": "Cappotto dalle forme scultoree", "styles": ["avantgarde"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "coat"},
+    {"id": "b_straight", "target": "bottom", "section": "unisex", "name": "Jeans dritti", "styles": ["casual", "minimal", "old_money"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "art": "trousers"},
+    {"id": "b_baggy", "target": "bottom", "section": "unisex", "name": "Jeans baggy", "styles": ["streetwear", "indie"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "art": "wide"},
+    {"id": "b_lowrise", "target": "bottom", "section": "women", "name": "Jeans a vita bassa", "styles": ["indie"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "trend": true, "art": "trousers"},
+    {"id": "b_tailored", "target": "bottom", "section": "unisex", "name": "Pantaloni sartoriali", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "trousers"},
+    {"id": "b_wide", "target": "bottom", "section": "unisex", "name": "Pantaloni ampi a vita alta", "styles": ["elegante", "minimal", "boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "wide"},
+    {"id": "b_chino", "target": "bottom", "section": "unisex", "name": "Chino", "styles": ["preppy", "old_money", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "trousers"},
+    {"id": "b_cargo", "target": "bottom", "section": "unisex", "name": "Pantaloni cargo", "styles": ["streetwear", "gorpcore", "workwear"], "fits": ["balanced", "broad_shoulders"], "art": "cargo"},
+    {"id": "b_carpenter", "target": "bottom", "section": "unisex", "name": "Pantaloni carpenter in tela", "styles": ["workwear", "streetwear"], "fits": ["balanced", "broad_shoulders"], "art": "cargo"},
+    {"id": "b_sweatpants", "target": "bottom", "section": "unisex", "name": "Pantaloni della tuta", "styles": ["athleisure", "streetwear", "casual"], "fits": ["balanced", "broad_shoulders"], "art": "joggers"},
+    {"id": "b_trek", "target": "bottom", "section": "unisex", "name": "Pantaloni tecnici da trekking", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "cargo"},
+    {"id": "b_leather", "target": "bottom", "section": "unisex", "name": "Pantaloni in pelle", "styles": ["indie", "maximal", "avantgarde"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true, "art": "trousers"},
+    {"id": "b_avant", "target": "bottom", "section": "unisex", "name": "Pantaloni ampi destrutturati", "styles": ["avantgarde"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "wide"},
+    {"id": "b_corduroy", "target": "bottom", "section": "unisex", "name": "Pantaloni in velluto a coste", "styles": ["maximal", "boho", "preppy"], "fits": ["balanced", "broad_shoulders"], "trend": true, "art": "trousers"},
+    {"id": "b_check", "target": "bottom", "section": "unisex", "name": "Pantaloni a quadri", "styles": ["preppy", "maximal", "indie"], "fits": ["balanced", "broad_shoulders"], "trend": true, "art": "trousers"},
+    {"id": "b_midi", "target": "bottom", "section": "women", "name": "Gonna longuette", "styles": ["elegante", "minimal", "old_money"], "fits": ["balanced", "broad_shoulders"], "trend": true, "art": "skirt"},
+    {"id": "b_pleated", "target": "bottom", "section": "women", "name": "Gonna a pieghe", "styles": ["preppy"], "fits": ["balanced", "broad_shoulders"], "art": "skirt_pleated"},
+    {"id": "b_maxi_ruffle", "target": "bottom", "section": "women", "name": "Gonna lunga con ruches", "styles": ["boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "skirt"},
+    {"id": "b_mini", "target": "bottom", "section": "women", "name": "Minigonna", "styles": ["indie", "maximal"], "fits": ["balanced", "broad_shoulders"], "art": "skirt_mini"},
+    {"id": "b_culottes", "target": "bottom", "section": "women", "name": "Culottes", "styles": ["minimal", "elegante"], "fits": ["balanced", "broad_shoulders"], "trend": true, "art": "wide"},
+    {"id": "b_bloomers", "target": "bottom", "section": "women", "name": "Pantaloni bloomer in cotone", "styles": ["boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "wide"},
+    {"id": "s_leather_sneakers", "target": "shoes", "section": "unisex", "name": "Sneakers basse in pelle", "styles": ["minimal", "casual", "old_money", "preppy"], "colors": [{"name": "bianco", "hex": "#F4F4F0"}, {"name": "panna", "hex": "#EFE8DA"}, {"name": "nero", "hex": "#1C1C1C"}], "art": "sneaker"},
+    {"id": "s_retro_runner", "target": "shoes", "section": "unisex", "name": "Sneakers retro da running", "styles": ["athleisure", "streetwear", "casual", "indie"], "trend": true, "art": "sneaker"},
+    {"id": "s_skate", "target": "shoes", "section": "unisex", "name": "Sneakers da skate in tela", "styles": ["streetwear", "casual", "indie"], "trend": true, "art": "sneaker"},
+    {"id": "s_chunky", "target": "shoes", "section": "unisex", "name": "Sneakers chunky", "styles": ["streetwear", "indie", "avantgarde"], "colors": [{"name": "bianco", "hex": "#F4F4F0"}, {"name": "panna", "hex": "#EFE8DA"}, {"name": "nero", "hex": "#1C1C1C"}], "art": "sneaker"},
+    {"id": "s_trail", "target": "shoes", "section": "unisex", "name": "Scarpe da trail running", "styles": ["gorpcore", "athleisure"], "art": "sneaker"},
+    {"id": "s_loafers", "target": "shoes", "section": "unisex", "name": "Mocassini in pelle", "styles": ["old_money", "preppy", "elegante"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "art": "loafer"},
+    {"id": "s_chelsea", "target": "shoes", "section": "unisex", "name": "Stivaletti chelsea", "styles": ["minimal", "old_money", "casual", "indie", "workwear"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "camoscio", "hex": "#A67B5B"}], "art": "boot"},
+    {"id": "s_combat", "target": "shoes", "section": "unisex", "name": "Anfibi", "styles": ["indie", "workwear", "avantgarde"], "colors": [{"name": "nero", "hex": "#1C1C1C"}], "art": "boot"},
+    {"id": "s_work_boots", "target": "shoes", "section": "unisex", "name": "Stivali da lavoro", "styles": ["workwear", "streetwear"], "colors": [{"name": "grano", "hex": "#C68E3F"}, {"name": "marrone", "hex": "#6B4226"}], "art": "boot"},
+    {"id": "s_derby", "target": "shoes", "section": "unisex", "name": "Scarpe derby", "styles": ["elegante", "old_money"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "art": "loafer"},
+    {"id": "s_suede_boots", "target": "shoes", "section": "unisex", "name": "Stivaletti in suede", "styles": ["boho"], "colors": [{"name": "caramello", "hex": "#B5713A"}, {"name": "cioccolato", "hex": "#4A2C21"}], "trend": true, "art": "boot"},
+    {"id": "s_avant", "target": "shoes", "section": "unisex", "name": "Scarpe dal design sperimentale", "styles": ["avantgarde"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "panna", "hex": "#EFE8DA"}], "art": "boot"},
+    {"id": "s_suede_shoes", "target": "shoes", "section": "unisex", "name": "Scarpe in camoscio", "styles": ["boho", "casual", "preppy"], "art": "loafer"},
+    {"id": "s_knee_boots", "target": "shoes", "section": "women", "name": "Stivali al ginocchio", "styles": ["elegante", "boho", "maximal"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true, "art": "tallboot"},
+    {"id": "s_ballet", "target": "shoes", "section": "women", "name": "Ballerine", "styles": ["old_money", "preppy", "minimal"], "trend": true, "art": "flat"},
+    {"id": "s_pumps", "target": "shoes", "section": "women", "name": "Décolleté", "styles": ["elegante"], "art": "pump"},
+    {"id": "s_wedge", "target": "shoes", "section": "women", "name": "Scarpe con zeppa", "styles": ["indie", "maximal"], "trend": true, "art": "pump"},
+    {"id": "g_hoops", "target": "jewelry", "section": "women", "name": "Orecchini a cerchio", "styles": ["casual", "boho", "minimal", "elegante", "indie", "maximal"], "art": "hoops"},
+    {"id": "g_chain", "target": "jewelry", "section": "unisex", "name": "Collana a catena", "styles": ["streetwear", "minimal", "indie", "casual"], "art": "necklace"},
+    {"id": "g_pendant", "target": "jewelry", "section": "unisex", "name": "Collana con pendente", "styles": ["minimal", "old_money", "boho"], "art": "pendant"},
+    {"id": "g_cuff", "target": "jewelry", "section": "unisex", "name": "Bracciale rigido", "styles": ["minimal", "elegante", "avantgarde", "casual"], "art": "bracelet"},
+    {"id": "g_signet", "target": "jewelry", "section": "unisex", "name": "Anello con sigillo", "styles": ["old_money", "preppy", "streetwear", "workwear"], "art": "ring"},
+    {"id": "g_pearl_studs", "target": "jewelry", "section": "women", "name": "Orecchini con perla", "styles": ["old_money", "elegante", "preppy"], "art": "pearls"},
+    {"id": "g_pearl_necklace", "target": "jewelry", "section": "unisex", "name": "Collana di perle", "styles": ["preppy", "indie", "elegante"], "trend": true, "art": "pearls"},
+    {"id": "g_tennis", "target": "jewelry", "section": "women", "name": "Bracciale tennis", "styles": ["elegante", "maximal", "old_money"], "art": "bracelet"},
+    {"id": "g_stack", "target": "jewelry", "section": "unisex", "name": "Anelli da sovrapporre", "styles": ["boho", "minimal", "maximal", "casual"], "art": "ring"},
+    {"id": "g_chunky", "target": "jewelry", "section": "unisex", "name": "Collana a catena grossa", "styles": ["streetwear", "maximal", "avantgarde"], "art": "necklace"}
   ]
 }

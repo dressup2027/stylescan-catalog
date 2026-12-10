@@ -1,0 +1,546 @@
+"""Importa i prodotti veri dai feed dei negozi affiliati e scrive prodotti.json.
+
+Ogni prodotto ha la sua foto, prezzo, colore, donna/uomo e link affiliato. Lo script:
+- legge feed CSV (anche compressi .gz o .zip) in formato Awin classico o Google/Awin "Enhanced";
+- tiene solo capi disponibili, con foto, link e prezzo in euro, per adulti;
+- riconosce il tipo di capo (maglione, piumino, jeans, sneakers, orecchini...) dal nome
+  e gli assegna stili, proporzioni e illustrazione del capo tipo corrispondente nel catalogo;
+- converte il colore scritto ("verde oliva", "navy") in un colore misurabile;
+- uniforma i nomi dei brand a quelli del catalogo (per esempio "Ralph Lauren" -> "Polo Ralph Lauren").
+
+Uso:
+    python3 importa_prodotti.py catalog.json prodotti.json feed1.csv https://.../feed2.csv.gz
+Senza feed sulla riga di comando legge la variabile d'ambiente FEED_URLS (un indirizzo per riga),
+che su GitHub è un segreto del repository: gli indirizzi dei feed contengono la chiave Awin.
+
+Sicurezza: se i prodotti nuovi sono meno della metà di quelli già presenti (per esempio un feed
+non risponde), il file non viene sostituito. Con --forza si sostituisce comunque.
+"""
+import collections
+import csv
+import datetime
+import gzip
+import hashlib
+import io
+import itertools
+import json
+import os
+import pathlib
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+import zipfile
+
+csv.field_size_limit(10_000_000)
+
+HERE = pathlib.Path(__file__).resolve().parent
+MAX_PER_GROUP = 15       # prodotti per tipo di capo, sezione e colore
+MAX_TOTAL = 8000
+
+COLUMNS = {
+    "name": ["product_name", "title"],
+    "affiliate": ["aw_deep_link"],
+    "link": ["merchant_deep_link", "link"],
+    "image": ["large_image", "merchant_image_url", "image_link", "aw_image_url"],
+    "sale": ["sale_price"],
+    "price": ["search_price", "price", "store_price", "display_price"],
+    "currency": ["currency"],
+    "brand": ["brand_name", "brand"],
+    "store": ["merchant_name"],
+    "color": ["colour", "color", "Fashion:colour", "Fashion:color"],
+    "gender": ["Fashion:suitable_for", "suitable_for", "gender"],
+    "category": ["merchant_category", "product_type", "category_name", "google_product_category", "Fashion:category"],
+    "stock": ["in_stock", "availability", "stock_status"],
+}
+
+SKIP = re.compile(
+    r"\b(borsa|borse|borsett\w*|bags?|zain\w*|backpacks?|pochette|cintur\w*|belts?|cappell\w*|hats?|caps?|"
+    r"beanie|berrett\w*|calzini|calze|calzettoni|socks?|intimo|underwear|boxer|reggiseno|bra|lingerie|"
+    r"costum\w*|bikini|swim\w*|profum\w*|fragrance|sciarp\w*|scarfs?|scarves|foulard|guant\w*|gloves?|"
+    r"occhial\w*|sunglasses|portafogl\w*|wallets?|cover|custodi\w*|orolog\w*|watch(es)?|pigiam\w*|"
+    r"pyjamas?|vestaglia|accappatoio|gift ?card|buono regalo|portachiavi|keyrings?|spill\w*|brooch|"
+    r"shorts|bermuda|pantaloncin\w*|sandal\w*|ciabatt\w*|infradito|flip[- ]flops?|slides|pantofol\w*|"
+    r"gilet|smanicat\w*|abito|abiti|vestit\w*|dress(es)?|jumpsuit|tuta intera|salopette|playsuit|tutina|"
+    r"leggings|collant|set|completo|completi|tailleur|coordinato)\b")
+SKIP_EXCEPTIONS = re.compile(r"dress shirt|dress shoes?")
+KIDS = re.compile(r"\b(bambin[oaie]|kids?|junior|neonat\w*|boys?|girls?|ragazz[oaie]|infant|toddler|bebe)\b")
+
+# Famiglia del capo, dal sostantivo. Se nel nome ce ne sono più di una, vale quella scritta prima
+# ("Giacca camicia" è una giacca). I sostantivi deboli contano solo se manca un sostantivo forte.
+FAMILIES = {
+    "jewelry": r"orecchin\w*|collan\w*|braccial\w*|anell\w*|earrings?|necklaces?|bracelets?|bangles?|rings?|"
+               r"pendants?|hoops?|ciondol\w*|cavigliera",
+    "shoes": r"scarp\w*|sneakers?|trainers?|stival\w*|boots?|mocassin\w*|loafers?|ballerin\w*|d[eé]collet[eé]|"
+             r"pumps?|derby|slingbacks?|mary jane|zepp\w*|wedges?|calzatur\w*|shoes?|anfibi|sabot|mules?",
+    "jacket": r"giacc\w*|giubbott\w*|giubbin\w*|cappott\w*|piumin\w*|blazers?|trench|parka|bomber|jackets?|"
+              r"coats?|overcoat|overshirt|anorak|impermeabil\w*|windbreaker|montgomery|peacoat|shacket|loden|"
+              r"spolverino",
+    "skirt": r"gonn\w*|skirts?|minigonn\w*",
+    "pants": r"pantalon\w*|trousers|pants|sweatpants|trackpants|chinos?|joggers?|culottes?|jeans",
+    "top": r"t-?shirts?|tees?|magliett\w*|maglion\w*|felp\w*|hoodies?|sweatshirts?|pullover|jumpers?|sweaters?|"
+           r"cardigans?|dolcevita|camici\w*|shirts?|blus\w*|blouses?|top|canott\w*|tanks?|body|turtleneck|polo|"
+           r"maglia|maglie|knit|pile|fleece|rugby|jersey",
+}
+WEAK = {"jeans", "maglia", "maglie", "knit", "pile", "fleece", "rugby", "jersey", "polo", "top", "body"}
+FAMILY_WORDS = re.compile(r"\b(" + "|".join(f"(?P<{k}>{v})" for k, v in FAMILIES.items()) + r")\b")
+
+# Capo tipo del catalogo, dentro ogni famiglia. Vale la prima regola che corrisponde.
+RULES = {
+    "jewelry": [
+        (r"perl\w*.*(orecchin|earring)|(orecchin|earring)\w*.*perl", "g_pearl_studs"),
+        (r"perl|pearl", "g_pearl_necklace"),
+        (r"orecchin|earring|hoop", "g_hoops"),
+        (r"pendent|ciondol|pendant|medaglion", "g_pendant"),
+        (r"chunky|grossa", "g_chunky"),
+        (r"collan|necklace|catenin|chain", "g_chain"),
+        (r"tennis", "g_tennis"),
+        (r"braccial|bracelet|bangle|cuff|rigido", "g_cuff"),
+        (r"sigillo|chevalier|signet", "g_signet"),
+        (r"anell|ring", "g_stack"),
+    ],
+    "shoes": [
+        (r"ginocch|knee|cuissard|tall boot", "s_knee_boots"),
+        (r"anfibi|combat", "s_combat"),
+        (r"lavoro|work boot|worker|scarponcin", "s_work_boots"),
+        (r"(stival|boot)\w*.*(scamosciat|suede)|(scamosciat|suede)\w*.*(stival|boot)", "s_suede_boots"),
+        (r"chelsea|stival|boot", "s_chelsea"),
+        (r"mocassin|loafer", "s_loafers"),
+        (r"ballerin|ballet|mary jane", "s_ballet"),
+        (r"zepp|wedge", "s_wedge"),
+        (r"d[eé]collet|pump|slingback|tacco|heel", "s_pumps"),
+        (r"derby|stringat|brogue|oxford", "s_derby"),
+        (r"scamosciat|suede", "s_suede_shoes"),
+        (r"trail|trekking|hiking|outdoor", "s_trail"),
+        (r"skate", "s_skate"),
+        (r"chunky|platform", "s_chunky"),
+        (r"running|runner|retro|corsa", "s_retro_runner"),
+        (r"sneaker|trainer|ginnastica|sportiv|scarp|shoe", "s_leather_sneakers"),
+    ],
+    "jacket": [
+        (r"track|tuta", "t_track"),
+        (r"piumin|puffer|down|imbottit|padded", "j_puffer"),
+        (r"trench|spolverino", "j_trench"),
+        (r"pelliccia|faux fur|teddy|shearling|montone", "j_faux_fur"),
+        (r"cappott|coat|montgomery|loden|peacoat", "j_maxi_coat"),
+        (r"blazer.*(quadri|check|tartan|pied|principe di galles)|(quadri|check|tartan)\w*.*blazer", "j_check_blazer"),
+        (r"blazer|sartorial|tailored|suit jacket|doppiopetto|monopetto", "j_blazer"),
+        (r"pelle|leather|biker|chiodo", "j_leather"),
+        (r"jeans|denim|trucker", "j_denim"),
+        (r"scamosciat|suede", "j_suede"),
+        (r"varsity|college|baseball", "j_varsity"),
+        (r"bomber", "j_bomber"),
+        (r"velluto|corduroy", "j_corduroy"),
+        (r"trapuntat|quilted", "j_quilted"),
+        (r"military|militar|field jacket|safari", "j_military"),
+        (r"impermeabil|pioggia|rain|shell|vento|wind|anorak|parka|tecnic|gore", "j_shell"),
+        (r"giacc|giubbott|giubbin|jacket|overshirt|shacket", "j_work"),
+    ],
+    "skirt": [
+        (r"pieghe|plissettat|pleat", "b_pleated"),
+        (r"mini", "b_mini"),
+        (r"lunga|maxi|ruches|balz|ruffle", "b_maxi_ruffle"),
+        (r"gonn|skirt", "b_midi"),
+    ],
+    "pants": [
+        (r"(jeans|denim)\w*.*(baggy|wide|ampi|loose|relaxed|barrel|palazzo)|"
+         r"(baggy|wide|loose|relaxed|barrel)\w*.*(jeans|denim)", "b_baggy"),
+        (r"(jeans|denim)\w*.*(vita bassa|low rise)|low rise", "b_lowrise"),
+        (r"jeans|denim", "b_straight"),
+        (r"cargo", "b_cargo"),
+        (r"carpenter|work pant|worker|workwear", "b_carpenter"),
+        (r"jogger|tuta|sweat|track|sportiv|felpa", "b_sweatpants"),
+        (r"trekking|hiking|outdoor", "b_trek"),
+        (r"pelle|leather", "b_leather"),
+        (r"chino", "b_chino"),
+        (r"culotte", "b_culottes"),
+        (r"velluto|corduroy", "b_corduroy"),
+        (r"quadri|check|tartan|pied|principe di galles", "b_check"),
+        (r"palazzo|ampi|wide|flare|zampa|larg", "b_wide"),
+        (r"pantalon|trousers|pants", "b_tailored"),
+    ],
+    "top": [
+        (r"track ?top|track jacket|felp\w*.*zip|zip up|full zip", "t_track"),
+        (r"cappuccio|hoodie|hooded", "t_hoodie"),
+        (r"\bpile\b|fleece", "t_fleece"),
+        (r"felp|sweatshirt|crewneck", "t_sweat"),
+        (r"t ?shirt|\btee\b|magliett", "t_tee"),
+        (r"dolcevita|collo alto|turtleneck|roll neck|mock neck|lupetto", "t_turtleneck"),
+        (r"cardigan", "t_cardigan"),
+        (r"scollo a v|v neck", "t_vneck"),
+        (r"polo", "t_knit_polo"),
+        (r"rugby", "t_rugby"),
+        (r"cashmere|maglion|pullover|jumper|sweater|knit|lana|merino|a coste|maglieria", "t_cashmere"),
+        (r"flanella|flannel|quadri|check|tartan", "t_flannel"),
+        (r"oxford", "t_oxford"),
+        (r"pizzo|lace", "t_lace"),
+        (r"blus|blouse|ruches|ruffle|volant", "t_ruffle"),
+        (r"work shirt|workwear", "t_work_shirt"),
+        (r"camici|shirt", "t_poplin"),
+        (r"calcio|football|jersey", "t_football"),
+        (r"\btop\b|canott|tank|maglia|maglie|body", "t_layered"),
+    ],
+}
+RULES = {family: [(re.compile(p), t) for p, t in rules] for family, rules in RULES.items()}
+
+# Colori scritti -> nome italiano e colore. Prima le espressioni più lunghe.
+COLORS = [
+    ("oro rosa|rose gold|rosegold", "Oro rosa", "#D79B8A"),
+    ("blu navy|navy|blu scur\\w*|dark blue|blu notte|midnight", "Blu navy", "#1B2A5C"),
+    ("blu elettric\\w*|blu cobalto|cobalt|royal blue|bluette|klein", "Blu elettrico", "#1F4FD8"),
+    ("azzurr\\w*|light blue|sky blue|baby blue|carta da zucchero", "Azzurro", "#8FB4D6"),
+    ("celest[ei]|pale blue|powder blue|ice blue", "Celeste", "#A7C7E7"),
+    ("denim|indaco|indigo", "Denim", "#4A6FA5"),
+    ("petrolio|teal|ottanio", "Petrolio", "#2F5560"),
+    ("turchese|turquoise|aqua", "Turchese", "#3FB8AF"),
+    ("verd[ei] oliva|oliva|olive|khaki|kaki|cachi|verd[ei] militare|military green", "Oliva", "#6B7A4B"),
+    ("verd[ei] bosco|verd[ei] scur\\w*|dark green|forest green|bottle green|verd[ei] bottiglia|verd[ei] inglese", "Verde bosco", "#2F4A35"),
+    ("smeraldo|emerald", "Smeraldo", "#0B7A57"),
+    ("salvia|sage", "Salvia", "#8FA58F"),
+    ("menta|mint", "Menta", "#A8D5A2"),
+    ("lime|verd[ei] acid\\w*|verd[ei] lime", "Lime", "#9BC53D"),
+    ("verd[ei]|green", "Verde", "#2E7D4F"),
+    ("senape|mustard|ocra|ochre", "Senape", "#C9A227"),
+    ("giall[oaie]|yellow", "Giallo", "#F2C53D"),
+    ("ruggine|rust|rame|copper", "Ruggine", "#A4532F"),
+    ("terracotta|cotto", "Terracotta", "#B9785E"),
+    ("arancio|arancion[ei]|orange", "Arancio", "#E8772E"),
+    ("corallo|coral", "Corallo", "#FF7F6B"),
+    ("pesca|peach|albicocca|apricot", "Pesca", "#FFB88C"),
+    ("rosa antic\\w*|dusty pink|dusty rose|old rose", "Rosa antico", "#C48793"),
+    ("cipria|powder pink|blush|nude", "Cipria", "#E9C4C0"),
+    ("fucsia|fuchsia|magenta", "Fucsia", "#D0126E"),
+    ("bordeaux|bordo|burgundy|vinaccia|wine|oxblood|amaranto|granata", "Bordeaux", "#6D2E3B"),
+    ("ross[oaie]|red|ciliegia|cherry", "Rosso", "#C8102E"),
+    ("rosa|pink", "Rosa", "#E8A0B4"),
+    ("lilla|lilac", "Lilla", "#C3B1E1"),
+    ("lavanda|lavender", "Lavanda", "#A99BD1"),
+    ("malva|mauve", "Malva", "#9E7B8F"),
+    ("prugna|plum|melanzana|aubergine", "Prugna", "#5B2B5E"),
+    ("viola|purple|violet", "Viola", "#6A3D9A"),
+    ("blu|blue", "Blu", "#2D4F9E"),
+    ("cammello|camel", "Cammello", "#C19A6B"),
+    ("cuoio|cognac|tan|caramello|caramel", "Cuoio", "#A0703A"),
+    ("cioccolato|chocolate|testa di moro|dark brown", "Cioccolato", "#4A2C21"),
+    ("marron[ei]|brown|moka|mocha|tabacco|tobacco", "Marrone", "#6B4226"),
+    ("tortora|taupe|fango", "Tortora", "#8B8580"),
+    ("sabbia|sand|stone", "Sabbia", "#CDB891"),
+    ("beige", "Beige", "#D9C3A0"),
+    ("avorio|ivory", "Avorio", "#FFF4DE"),
+    ("panna|crema|cream|ecru|off white|burro|latte", "Panna", "#EFE8DA"),
+    ("antracite|charcoal|grigi\\w* scur\\w*|dark grey|dark gray", "Antracite", "#3A3F4A"),
+    ("argent\\w*|silver|acciaio|steel|platino|platinum|oro bianco|white gold", "Argento", "#C0C4CC"),
+    ("grigi\\w* chiar\\w*|light grey|light gray|perla|perle|pearl grey|pearls?", "Grigio perla", "#C9CED6"),
+    ("grigi\\w*|grey|gray|melange", "Grigio", "#8A8D93"),
+    ("oro|gold|dorat\\w*|golden|placcat\\w* oro|gold plated", "Oro", "#C9A24B"),
+    ("bianc\\w*|white", "Bianco", "#F4F4F0"),
+    ("ner[oaie]|black", "Nero", "#1C1C1C"),
+]
+COLORS = [(re.compile(r"\b(" + p + r")\b"), n, h) for p, n, h in COLORS]
+METALS = {"Oro": "gold", "Argento": "silver", "Oro rosa": "rose"}
+
+BRAND_ALIASES = {
+    "ralph lauren": "Polo Ralph Lauren", "polo ralph lauren": "Polo Ralph Lauren", "lauren ralph lauren": "Polo Ralph Lauren",
+    "carhartt": "Carhartt WIP", "carhartt wip": "Carhartt WIP", "mm6 maison margiela": "Maison Margiela",
+    "adidas originals": "Adidas", "adidas performance": "Adidas", "adidas sportswear": "Adidas",
+    "nike sportswear": "Nike", "jordan": "Nike", "essentials": "Fear of God Essentials",
+    "stussy": "Stüssy", "cp company": "C.P. Company", "dr martens": "Dr. Martens", "tiffany": "Tiffany & Co.",
+    "other stories": "& Other Stories", "apc": "A.P.C.", "ami": "AMI Paris", "arcteryx": "Arc'teryx",
+    "levis": "Levi's", "tommy jeans": "Tommy Hilfiger",
+}
+
+
+def simplify(text):
+    """Minuscole, senza accenti né punteggiatura: "T-Shirt Écru" diventa "t shirt ecru"."""
+    text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9&]+", " ", text)).strip()
+
+
+def read_rows(source):
+    """Righe del feed una alla volta, senza caricarlo tutto in memoria."""
+    if re.match(r"https?://", source):
+        request = urllib.request.Request(source, headers={"User-Agent": "StyleScan/1.0"})
+        stream = io.BufferedReader(urllib.request.urlopen(request, timeout=300))
+    else:
+        stream = open(source, "rb")
+    head = stream.peek(4)[:4]
+    if head[:2] == b"\x1f\x8b":
+        stream = gzip.GzipFile(fileobj=stream)
+    elif head == b"PK\x03\x04":
+        archive = zipfile.ZipFile(io.BytesIO(stream.read()))
+        stream = archive.open(archive.namelist()[0])
+    text = io.TextIOWrapper(stream, encoding="utf-8-sig", errors="replace", newline="")
+    sample = []
+    while sum(map(len, sample)) < 20000:
+        line = text.readline()
+        if not line:
+            break
+        sample.append(line)
+    try:
+        dialect = csv.Sniffer().sniff("".join(sample), delimiters=",;|\t")
+    except csv.Error:
+        dialect = csv.excel
+    yield from csv.DictReader(itertools.chain(sample, text), dialect=dialect)
+
+
+def pick(row, key):
+    for column in COLUMNS[key]:
+        value = row.get(column)
+        if value and value.strip():
+            return value.strip()
+    return ""
+
+
+def parse_price(text):
+    if not text:
+        return None, None
+    found = re.search(r"\b([A-Z]{3})\b", text)
+    currency = "EUR" if re.search(r"€|\beur\b", text, re.I) else (found.group(1) if found else None)
+    number = re.sub(r"[^0-9,.]", "", text)
+    if "," in number and "." in number:
+        number = number.replace(".", "").replace(",", ".") if number.rfind(",") > number.rfind(".") else number.replace(",", "")
+    elif "," in number:
+        number = number.replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(\.\d{3})+", number):
+        number = number.replace(".", "")
+    try:
+        return float(number), currency
+    except ValueError:
+        return None, currency
+
+
+def in_stock(value):
+    if value == "":
+        return True  # se il feed non lo indica, si considera disponibile
+    v = simplify(value)
+    return v not in ("0", "no", "false", "out of stock", "outofstock", "not available", "esaurito", "non disponibile")
+
+
+def section_of(gender, text):
+    g = simplify(gender)
+    if re.search(r"\b(female|women|woman|donna|donne|f|ladies)\b", g):
+        return "women"
+    if re.search(r"\b(male|men|man|uomo|uomini|m)\b", g):
+        return "men"
+    if "unisex" in g:
+        return "unisex"
+    if re.search(r"\b(donna|donne|women|womens|woman|ladies)\b", text):
+        return "women"
+    if re.search(r"\b(uomo|uomini|men|mens|man)\b", text):
+        return "men"
+    return "unisex"
+
+
+def color_of(*texts):
+    """Il primo colore scritto nel testo ("nero/bianco" è nero); a parità, l'espressione più lunga."""
+    for text in texts:
+        found = []
+        for order, (pattern, name, hexcode) in enumerate(COLORS):
+            match = pattern.search(text or "")
+            if match:
+                found.append((match.start(), order, name, hexcode))
+        if found:
+            return min(found)[2:]
+    return None, None
+
+
+def brand_of(raw, known):
+    s = simplify(raw)
+    if not s:
+        return ""
+    if s in BRAND_ALIASES:
+        return BRAND_ALIASES[s]
+    if s in known:
+        return known[s]
+    return raw.strip().title() if raw.isupper() else raw.strip()
+
+
+def family_of(text):
+    """Famiglia del capo dal sostantivo scritto per primo; i sostantivi deboli solo se non c'è altro."""
+    strong, weak = [], []
+    for match in FAMILY_WORDS.finditer(text):
+        family = next(k for k, v in match.groupdict().items() if v)
+        (weak if match.group(0) in WEAK else strong).append(family)
+    return (strong or weak or [None])[0]
+
+
+def archetype_of(name, category):
+    for text in (name, category):
+        family = family_of(text)
+        if family:
+            full = f"{name} {category}"
+            return next((t for p, t in RULES[family] if p.search(full)), None)
+    return None
+
+
+def without_brand(text, brands):
+    for words in brands:
+        text = re.sub(rf"\b{re.escape(words)}\b", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def https(url):
+    return "https://" + url[len("http://"):] if url.startswith("http://") else url
+
+
+def price_label(value):
+    whole, cents = f"{value:.2f}".split(".")
+    return f"{int(whole):,}".replace(",", ".") + f",{cents} €"
+
+
+def handle(row, archetypes, known, stats, best):
+    name = re.sub(r"\s+", " ", pick(row, "name"))
+    image = https(pick(row, "image"))
+    link = pick(row, "link")
+    affiliate = pick(row, "affiliate")
+    if not name or not image.startswith("https://") or not (link or affiliate):
+        stats["senza nome, foto o link"] += 1
+        return
+    if not in_stock(pick(row, "stock")):
+        stats["non disponibili"] += 1
+        return
+
+    raw_brand = pick(row, "brand")
+    brand = brand_of(raw_brand or pick(row, "store"), known)
+    # Senza il brand: "Polo Ralph Lauren", "Nude Project" o "Stone Island" non sono un capo o un colore.
+    brand_words = {simplify(raw_brand), simplify(brand)} - {""}
+    clean = without_brand(simplify(name), brand_words)
+    category = simplify(pick(row, "category"))
+
+    if KIDS.search(f"{clean} {category} {simplify(pick(row, 'gender'))}"):
+        stats["bambini"] += 1
+        return
+    if (SKIP.search(clean) and not SKIP_EXCEPTIONS.search(clean)) or (not family_of(clean) and SKIP.search(category)):
+        stats["non abbigliamento"] += 1
+        return
+    kind = archetype_of(clean, category)
+    if kind not in archetypes:
+        stats["tipo di capo non riconosciuto"] += 1
+        return
+    base = archetypes[kind]
+
+    color_name, hexcode = color_of(without_brand(simplify(pick(row, "color")), brand_words), clean)
+    if not hexcode:
+        stats["colore non riconosciuto"] += 1
+        return
+    metal = METALS.get(color_name)
+    if base["target"] == "jewelry" and not metal and not kind.startswith("g_pearl"):
+        stats["gioiello senza metallo riconosciuto"] += 1
+        return
+
+    price, currency = parse_price(pick(row, "sale") or pick(row, "price"))
+    currency = (pick(row, "currency") or currency or "EUR").upper()
+    if not price or price <= 0 or currency != "EUR":
+        stats["prezzo mancante o non in euro"] += 1
+        return
+
+    section = section_of(pick(row, "gender"), f"{clean} {category}")
+    if base["section"] != "unisex":
+        if section not in ("unisex", base["section"]):
+            stats["capo da donna nella sezione uomo"] += 1
+            return
+        section = base["section"]
+
+    url = link or affiliate
+    store = pick(row, "store") or re.sub(r"^www\.", "", urllib.parse.urlparse(link).netloc) or brand
+    item = {
+        "id": "p_" + hashlib.sha1(f"{store}|{name}|{color_name}|{url}".encode()).hexdigest()[:12],
+        "kind": kind,
+        "target": base["target"],
+        "section": section,
+        "name": name[:90],
+        "styles": base.get("styles", []),
+        "art": base.get("art"),
+        "brand": brand or store,
+        "store": store,
+        "colorName": color_name,
+        "hex": hexcode,
+        "url": url,
+        "image": image,
+        "price": price_label(price),
+        "priceValue": round(price, 2),
+    }
+    if affiliate:
+        item["affiliateUrl"] = affiliate
+    if base.get("fits"):
+        item["fits"] = base["fits"]
+    if base.get("trend"):
+        item["trend"] = True
+    if metal:
+        item["metal"] = metal
+
+    # Stesso capo in più taglie o negozi: resta il prezzo più basso.
+    key = (simplify(item["brand"]), simplify(name), color_name, section)
+    if key in best:
+        stats["doppioni (taglie o altri negozi)"] += 1
+        if item["priceValue"] >= best[key]["priceValue"]:
+            return
+    best[key] = item
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--forza"]
+    force = "--forza" in sys.argv
+    catalog_path = pathlib.Path(args[0]) if args else HERE / "catalog.json"
+    out_path = pathlib.Path(args[1]) if len(args) > 1 else catalog_path.with_name("prodotti.json")
+    sources = args[2:] or [s for s in re.split(r"\s+", os.environ.get("FEED_URLS", "")) if s]
+    if not sources:
+        sys.exit("Nessun feed: indica file o indirizzi, oppure la variabile FEED_URLS.")
+
+    catalog = json.loads(catalog_path.read_text())
+    archetypes = {i["id"]: i for i in catalog["items"] if "brand" not in i}
+    known = {simplify(b["name"]): b["name"] for b in catalog.get("brands", [])}
+
+    stats = collections.Counter()
+    best = {}
+    for number, source in enumerate(sources, 1):
+        rows = 0
+        try:
+            for row in read_rows(source):
+                rows += 1
+                handle(row, archetypes, known, stats, best)
+            print(f"Feed {number}: {rows} righe")
+        except Exception as error:  # un feed non raggiungibile non blocca gli altri
+            print(f"Feed {number} non letto del tutto ({error.__class__.__name__}: {str(error)[:80]})")
+            stats["feed non letti"] += 1
+        stats["righe lette"] += rows
+
+    # Al massimo MAX_PER_GROUP prodotti per tipo di capo, sezione e colore: scelta varia e stabile.
+    per_group = collections.Counter()
+    items = []
+    for item in sorted(best.values(), key=lambda i: i["id"]):
+        group = (item["kind"], item["section"], item["colorName"])
+        if per_group[group] >= MAX_PER_GROUP or len(items) >= MAX_TOTAL:
+            stats["oltre il limite per tipo e colore"] += 1
+            continue
+        per_group[group] += 1
+        items.append(item)
+    items.sort(key=lambda i: (i["target"], i["kind"], i["id"]))
+
+    print(f"\n{len(items)} prodotti pronti. Per categoria: {dict(collections.Counter(i['target'] for i in items))}")
+    for reason, count in stats.most_common():
+        print(f"  {reason}: {count}")
+
+    previous = []
+    if out_path.exists():
+        try:
+            previous = json.loads(out_path.read_text()).get("items", [])
+        except (ValueError, AttributeError):
+            previous = []
+    if previous and len(items) < len(previous) / 2 and not force:
+        sys.exit(f"\nATTENZIONE: {len(items)} prodotti contro {len(previous)} di prima. "
+                 "Forse un feed non ha risposto: file non sostituito (usa --forza per sostituirlo).")
+    if items == previous:
+        print("\nNessun cambiamento.")
+        return
+    data = {
+        "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "items": items,
+    }
+    out_path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"\nScritto {out_path.name} ({out_path.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    main()

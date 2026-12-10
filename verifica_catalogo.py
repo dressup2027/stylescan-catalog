@@ -85,7 +85,7 @@ def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
                 if shape != "unknown" and fits:
                     adj += -5 if shape in fits else 15
                 if i.get("trend"):
-                    adj -= 4
+                    adj -= 8
                 adj -= 3 * len(us & set(i.get("styles", [])))
                 adj -= 2 * len(bs & set(i.get("styles", [])))
                 if tgt == "jewelry":

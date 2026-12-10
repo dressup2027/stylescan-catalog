@@ -23,16 +23,17 @@ UPDATED = "Dicembre 2026"
 STYLES = [
     ("casual", "Casual", "Basici comodi: jeans, t-shirt, felpe e sneakers.", None),
     ("streetwear", "Streetwear", "Felpe oversize, cargo, sneakers e brand che escono a drop.", "Spinto dai brand giovani come Corteiz e Nude Project"),
-    ("old_money", "Old money", "Lusso discreto: cashmere, polo in maglia, camicie oxford, mocassini, niente loghi.", "Quiet luxury in crescita: Prada e Celine in cima al Lyst Index"),
+    ("old_money", "Old money", "Lusso discreto: cashmere, polo in maglia, camicie oxford, mocassini, niente loghi.", "Maglioni con zip, trecce e quadri: il classico torna con più carattere"),
     ("minimal", "Minimal", "Linee pulite, colori neutri, pochi capi essenziali ben fatti.", None),
     ("athleisure", "Sportivo", "Tute, felpe tecniche e sneakers da running anche fuori dalla palestra.", None),
     ("gorpcore", "Gorpcore", "Capi da montagna in città: pile tecnici, giacche impermeabili, scarpe da trail.", "Ormai diffuso, soprattutto nella moda uomo"),
     ("preppy", "Preppy", "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.", "Il look collegiale torna anche nello streetwear"),
     ("indie", "Indie e Y2K", "Anni 2000 e 2010: vita bassa, giacche in pelle, strati, occhiali vistosi.", "Su TikTok spopola la nostalgia del 2016"),
-    ("boho", "Boho", "Frange, suede, ruches, gonne lunghe e toni caldi.", "Frange e ruches tra i trend dell'inverno 2026-27"),
-    ("elegante", "Elegante", "Blazer strutturati, cappotti lunghi, gonne longuette, décolleté.", "Maxi cappotti e spalle importanti per l'inverno"),
+    ("boho", "Boho", "Frange, suede, ruches, gonne lunghe e toni caldi.", "Suede, frange e marrone al posto del nero: i trend dell'inverno 2026-27"),
+    ("elegante", "Elegante", "Blazer strutturati, cappotti lunghi, gonne longuette, décolleté.", "Cappotti redingote, trench oversize e slingback a punta"),
     ("workwear", "Workwear", "Giacche da lavoro, pantaloni in tela, stivali robusti.", None),
-    ("maximal", "Maximal", "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.", "Colori pieni, broccati ed eco-pelliccia di tendenza"),
+    ("maximal", "Maximal", "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.", "Lo street style di Milano (settembre 2026) lascia il quiet luxury per il massimalismo: broccati, animalier, rosso"),
+    ("coquette", "Romantico", "Fiocchi, pizzo, raso, ballerine e Mary Jane: femminile e delicato.", "Su TikTok è l'estetica con più visualizzazioni del 2026"),
     ("avantgarde", "Designer", "Volumi scultorei e forme sperimentali, da passerella.", None),
 ]
 
@@ -201,6 +202,8 @@ BRANDS += [
     ("Paul Smith", 3, "preppy maximal", "tjbs", "wm", None, False),
     ("Weekend Max Mara", 3, "elegante casual", "tjb", "w", None, False),
     ("Nanushka", 3, "boho minimal", "tjb", "w", None, False),
+    ("Simone Rocha", 4, "coquette avantgarde", "tjbs", "w", None, False),
+    ("Sandy Liang", 3, "coquette preppy", "tjbs", "w", None, True),
     # Scarpe da sera e di lusso
     ("Christian Louboutin", 4, "elegante maximal", "s", "wm", None, False),
     ("Jimmy Choo", 4, "elegante", "s", "w", None, False),
@@ -437,7 +440,7 @@ ITEMS = [
     ("t_oxford", "top", "unisex", "Camicia oxford", "preppy old_money casual", ALL, None, False),
     ("t_poplin", "top", "unisex", "Camicia in popeline", "elegante minimal old_money", BAL_WH, None, False),
     ("t_turtleneck", "top", "unisex", "Dolcevita in lana", "minimal elegante old_money", BAL_WH, None, True),
-    ("t_cardigan", "top", "unisex", "Cardigan in maglia", "preppy boho old_money", BAL_WH, None, False),
+    ("t_cardigan", "top", "unisex", "Cardigan in maglia", "preppy boho old_money coquette", BAL_WH, None, False),
     ("t_fleece", "top", "unisex", "Pile tecnico con zip", "gorpcore athleisure", ALL, None, False),
     ("t_track", "top", "unisex", "Track top con zip", "athleisure streetwear indie", BAL_WH, None, False),
     ("t_rugby", "top", "unisex", "Polo rugby a maniche lunghe", "preppy streetwear", BAL_WH, None, False),
@@ -446,18 +449,18 @@ ITEMS = [
     ("t_work_shirt", "top", "unisex", "Camicia in tela da lavoro", "workwear casual", ALL, None, False),
     ("t_avant_knit", "top", "unisex", "Maglione oversize destrutturato", "avantgarde minimal", BAL_WH, None, False),
     ("t_layered", "top", "women", "Top a strati in jersey", "indie casual", BAL_WH, None, True),
-    ("t_ruffle", "top", "women", "Blusa con ruches", "boho elegante", BAL_WH, None, True),
-    ("t_lace", "top", "women", "Blusa in pizzo", "boho elegante maximal", BAL_WH, None, True),
+    ("t_ruffle", "top", "women", "Blusa con ruches", "boho elegante coquette", BAL_WH, None, True),
+    ("t_lace", "top", "women", "Blusa in pizzo", "boho elegante maximal coquette", BAL_WH, None, True),
     ("t_brocade", "top", "unisex", "Top in jacquard o broccato", "maximal elegante", BAL_WH, None, True),
     ("t_animal", "top", "unisex", "Maglia con stampa animalier", "maximal indie", BAL_WH, [("maculato", "#8B5A2B"), ("stampa cerbiatto", "#9C6B43")], True),
     # Giacche
     ("j_maxi_coat", "jacket", "unisex", "Cappotto lungo in lana", "elegante old_money minimal", ALL, None, True),
-    ("j_trench", "jacket", "unisex", "Trench", "old_money minimal elegante", ALL, None, False),
+    ("j_trench", "jacket", "unisex", "Trench oversize con cintura", "old_money minimal elegante", ALL, None, True),
     ("j_blazer", "jacket", "unisex", "Blazer strutturato", "elegante old_money minimal", BAL_WH, None, True),
     ("j_check_blazer", "jacket", "unisex", "Blazer oversize a quadri", "preppy old_money maximal", BAL_WH, None, True),
     ("j_puffer", "jacket", "unisex", "Piumino", "gorpcore casual streetwear", ALL, None, False),
     ("j_shell", "jacket", "unisex", "Giacca impermeabile tecnica", "gorpcore athleisure", ALL, None, False),
-    ("j_leather", "jacket", "unisex", "Giacca in pelle", "indie casual avantgarde", BAL_WH, PELLE, True),
+    ("j_leather", "jacket", "unisex", "Chiodo in pelle spazzolata", "indie casual avantgarde", BAL_WH, PELLE, True),
     ("j_suede", "jacket", "unisex", "Giacca in suede con frange", "boho", ALL, [("caramello", "#B5713A"), ("cioccolato", "#4A2C21")], True),
     ("j_work", "jacket", "unisex", "Giacca da lavoro in tela", "workwear streetwear", ALL, None, False),
     ("j_denim", "jacket", "unisex", "Giacca di jeans", "casual indie workwear", BAL_WH, DENIM, False),
@@ -467,7 +470,7 @@ ITEMS = [
     ("j_faux_fur", "jacket", "women", "Cappotto in eco-pelliccia", "maximal indie", BAL_WH, None, True),
     ("j_military", "jacket", "unisex", "Giacca militare con alamari", "maximal indie", BAL_WH, None, True),
     ("j_corduroy", "jacket", "unisex", "Giacca in velluto a coste", "boho preppy workwear casual", ALL, None, True),
-    ("j_knit_coat", "jacket", "unisex", "Cappotto in maglia", "boho minimal", ALL, None, False),
+    ("j_knit_coat", "jacket", "unisex", "Cappotto in maglia", "boho minimal coquette", ALL, None, False),
     ("j_sculpt", "jacket", "unisex", "Cappotto dalle forme scultoree", "avantgarde", ALL, None, False),
     # Pantaloni e gonne
     ("b_straight", "bottom", "unisex", "Jeans dritti", "casual minimal old_money", ALL, DENIM, False),
@@ -483,11 +486,11 @@ ITEMS = [
     ("b_leather", "bottom", "unisex", "Pantaloni in pelle", "indie maximal avantgarde", BAL_BS, PELLE, True),
     ("b_avant", "bottom", "unisex", "Pantaloni ampi destrutturati", "avantgarde", ALL, None, False),
     ("b_corduroy", "bottom", "unisex", "Pantaloni in velluto a coste", "maximal boho preppy", BAL_BS, None, True),
-    ("b_check", "bottom", "unisex", "Pantaloni a quadri", "preppy maximal indie", BAL_BS, None, True),
+    ("b_check", "bottom", "unisex", "Pantaloni Principe di Galles", "preppy maximal indie", BAL_BS, None, True),
     ("b_midi", "bottom", "women", "Gonna longuette", "elegante minimal old_money", BAL_BS, None, True),
-    ("b_pleated", "bottom", "women", "Gonna a pieghe", "preppy", BAL_BS, None, False),
-    ("b_maxi_ruffle", "bottom", "women", "Gonna lunga con ruches", "boho", ALL, None, True),
-    ("b_mini", "bottom", "women", "Minigonna", "indie maximal", BAL_BS, None, False),
+    ("b_pleated", "bottom", "women", "Gonna a pieghe", "preppy coquette", BAL_BS, None, False),
+    ("b_maxi_ruffle", "bottom", "women", "Gonna lunga con ruches", "boho coquette", ALL, None, True),
+    ("b_mini", "bottom", "women", "Minigonna", "indie maximal coquette", BAL_BS, None, False),
     ("b_culottes", "bottom", "women", "Culottes", "minimal elegante", BAL_BS, None, True),
     ("b_bloomers", "bottom", "women", "Pantaloni bloomer in cotone", "boho", ALL, None, True),
     # Scarpe
@@ -503,9 +506,9 @@ ITEMS = [
     ("s_derby", "shoes", "unisex", "Scarpe derby", "elegante old_money", [], PELLE, False),
     ("s_suede_boots", "shoes", "unisex", "Stivaletti in suede", "boho", [], [("caramello", "#B5713A"), ("cioccolato", "#4A2C21")], True),
     ("s_avant", "shoes", "unisex", "Scarpe dal design sperimentale", "avantgarde", [], [("nero", "#1C1C1C"), ("panna", "#EFE8DA")], False),
-    ("s_suede_shoes", "shoes", "unisex", "Scarpe in camoscio", "boho casual preppy", [], None, False),
+    ("s_suede_shoes", "shoes", "unisex", "Mocassini in camoscio", "boho casual preppy old_money", [], None, True),
     ("s_knee_boots", "shoes", "women", "Stivali al ginocchio", "elegante boho maximal", [], PELLE, True),
-    ("s_ballet", "shoes", "women", "Ballerine", "old_money preppy minimal", [], None, True),
+    ("s_ballet", "shoes", "women", "Ballerine", "old_money preppy minimal coquette", [], None, True),
     ("s_pumps", "shoes", "women", "Décolleté", "elegante", [], None, False),
     ("s_wedge", "shoes", "women", "Scarpe con zeppa", "indie maximal", [], None, True),
     # Gioielli (colore = metallo adatto al sottotono)
@@ -514,8 +517,8 @@ ITEMS = [
     ("g_pendant", "jewelry", "unisex", "Collana con pendente", "minimal old_money boho", [], None, False),
     ("g_cuff", "jewelry", "unisex", "Bracciale rigido", "minimal elegante avantgarde casual", [], None, False),
     ("g_signet", "jewelry", "unisex", "Anello con sigillo", "old_money preppy streetwear workwear", [], None, False),
-    ("g_pearl_studs", "jewelry", "women", "Orecchini con perla", "old_money elegante preppy", [], None, False),
-    ("g_pearl_necklace", "jewelry", "unisex", "Collana di perle", "preppy indie elegante", [], None, True),
+    ("g_pearl_studs", "jewelry", "women", "Orecchini con perla", "old_money elegante preppy coquette", [], None, False),
+    ("g_pearl_necklace", "jewelry", "unisex", "Collana di perle", "preppy indie elegante coquette", [], None, True),
     ("g_tennis", "jewelry", "women", "Bracciale tennis", "elegante maximal old_money", [], None, False),
     ("g_stack", "jewelry", "unisex", "Anelli da sovrapporre", "boho minimal maximal casual", [], None, False),
     ("g_chunky", "jewelry", "unisex", "Collana a catena grossa", "streetwear maximal avantgarde", [], None, False),
@@ -1481,12 +1484,68 @@ STORES = {
 }
 
 
+# Capi con più carattere dalle tendenze dell'inverno 2026-27 (sfilate, street style di Milano, Lyst, TikTok).
+SHEARLING = [("marrone", "#6B4226"), ("cuoio", "#A0703A"), ("nero", "#1C1C1C")]
+SUEDE = [("marrone", "#6B4226"), ("cuoio", "#A0703A"), ("sabbia", "#C2A27C")]
+ITEMS += [
+    ("t_zip_knit", "top", "unisex", "Maglione con zip in lana", "old_money preppy minimal streetwear", ALL, None, True),
+    ("t_cable", "top", "unisex", "Maglione da pescatore a trecce", "old_money preppy casual workwear boho", BAL_WH, None, True),
+    ("t_fair_isle", "top", "unisex", "Maglione jacquard Fair Isle", "preppy indie old_money", BAL_WH, None, True),
+    ("t_stripe_shirt", "top", "unisex", "Camicia oversize a righe larghe", "minimal elegante old_money casual", ALL, None, True),
+    ("t_knit_polo_zip", "top", "unisex", "Polo in maglia con zip", "old_money preppy elegante", ALL, None, True),
+    ("t_heavy_tee", "top", "unisex", "T-shirt heavyweight boxy", "streetwear minimal casual", BAL_WH, None, False),
+    ("t_bow_top", "top", "women", "Top in pizzo con fiocchi", "coquette boho elegante", BAL_WH, None, True),
+    ("t_bow_cardigan", "top", "women", "Cardigan corto con fiocchi", "coquette preppy", BAL_WH, None, True),
+    ("t_sheer_layer", "top", "women", "Maglia in tulle trasparente da sovrapporre", "indie maximal coquette", BAL_WH, None, True),
+    ("j_aviator", "jacket", "unisex", "Giacca da aviatore in montone", "streetwear indie workwear old_money", BAL_WH, SHEARLING, True),
+    ("j_leather_trench", "jacket", "unisex", "Trench in pelle effetto vissuto", "indie elegante avantgarde", ALL, PELLE, True),
+    ("j_redingote", "jacket", "unisex", "Cappotto redingote sciancrato", "elegante maximal old_money coquette", ALL, None, True),
+    ("j_leopard", "jacket", "unisex", "Cappotto leopardato", "maximal indie", ALL, [("leopardato", "#A57C4F")], True),
+    ("j_suede_trucker", "jacket", "unisex", "Giacca trucker in suede", "casual workwear boho streetwear", ALL, SUEDE, True),
+    ("j_funnel", "jacket", "unisex", "Giacca con collo a imbuto", "minimal avantgarde gorpcore elegante", ALL, None, True),
+    ("j_barn", "jacket", "unisex", "Barn jacket con collo in velluto", "old_money workwear preppy", ALL, None, False),
+    ("j_brocade_coat", "jacket", "unisex", "Cappotto in jacquard broccato", "maximal elegante", ALL, None, True),
+    ("j_tweed", "jacket", "women", "Giacca corta in tweed", "coquette elegante old_money preppy", BAL_WH, None, True),
+    ("j_bonton", "jacket", "women", "Cappotto bon ton con colletto a contrasto", "coquette elegante preppy", ALL, None, True),
+    ("b_utility", "bottom", "unisex", "Pantaloni utility a vita bassa", "streetwear indie workwear", BAL_BS, None, True),
+    ("b_palazzo_jeans", "bottom", "women", "Jeans a palazzo", "elegante boho indie", BAL_BS, DENIM, True),
+    ("b_barrel", "bottom", "unisex", "Jeans barrel a botte", "indie streetwear minimal", BAL_BS, DENIM, True),
+    ("b_slim_trousers", "bottom", "unisex", "Pantaloni slim sartoriali", "elegante minimal", BAL_BS, None, True),
+    ("b_satin_skirt", "bottom", "women", "Gonna midi in raso", "coquette elegante minimal", ALL, None, True),
+    ("b_wrap_skirt", "bottom", "women", "Gonna a portafoglio stile foulard", "boho maximal avantgarde", ALL, None, True),
+    ("s_slim_sneaker", "shoes", "unisex", "Sneakers retrò slim anni '70", "indie casual minimal streetwear", [], None, True),
+    ("s_slingback", "shoes", "women", "Slingback a punta", "elegante old_money", [], None, True),
+    ("s_mary_jane", "shoes", "women", "Mary Jane in pelle", "coquette preppy indie", [], PELLE, True),
+    ("s_western", "shoes", "unisex", "Stivali western", "boho indie maximal", [], STIVALI, True),
+    ("s_lug_boots", "shoes", "unisex", "Stivali con suola carrarmato", "streetwear workwear minimal indie", [], [("nero", "#1C1C1C"), ("marrone", "#6B4226")], True),
+    ("g_bow", "jewelry", "women", "Orecchini con fiocco", "coquette elegante", [], None, True),
+    ("g_charm", "jewelry", "unisex", "Collana con charm", "indie boho maximal", [], None, True),
+]
+ART.update({
+    "t_zip_knit": "zip", "t_cable": "sweater", "t_fair_isle": "sweater", "t_stripe_shirt": "shirt",
+    "t_knit_polo_zip": "polo", "t_heavy_tee": "tshirt", "t_bow_top": "blouse", "t_bow_cardigan": "cardigan",
+    "t_sheer_layer": "tshirt", "j_aviator": "jacket", "j_leather_trench": "coat", "j_redingote": "coat",
+    "j_leopard": "coat", "j_suede_trucker": "jacket", "j_funnel": "jacket", "j_barn": "jacket",
+    "j_brocade_coat": "coat", "j_tweed": "blazer", "j_bonton": "coat", "b_utility": "cargo", "b_palazzo_jeans": "wide",
+    "b_barrel": "wide", "b_slim_trousers": "trousers", "b_satin_skirt": "skirt", "b_wrap_skirt": "skirt",
+    "s_slim_sneaker": "sneaker", "s_slingback": "pump", "s_mary_jane": "flat", "s_western": "boot",
+    "s_lug_boots": "boot", "g_bow": "hoops", "g_charm": "pendant",
+})
+
+# Brand che vestono lo stile Romantico (coquette).
+COQUETTE = {"Miu Miu", "Ganni", "Rouje", "Self-Portrait", "Reformation", "& Other Stories", "Chloé", "Repetto",
+            "Sézane", "Twinset", "Zara", "Mango", "H&M", "Stradivarius", "Pinko", "Valentino", "Bershka",
+            "Free People", "Maje", "Sandro"}
+
+
 def build():
     style_ids = {s[0] for s in STYLES}
     styles = [{"id": i, "name": n, "description": d, **({"trend": t, "hot": True} if t else {})} for i, n, d, t in STYLES]
     brands = []
     for name, tier, st, cats, sez, store, niche in BRANDS:
         sl = st.split()
+        if name in COQUETTE and "coquette" not in sl:
+            sl.append("coquette")
         assert set(sl) <= style_ids, (name, set(sl) - style_ids)
         b = {"name": name, "tier": tier, "styles": sl, "categories": [CAT[c] for c in cats], "sections": SEZ[sez]}
         if store: b["store"] = store

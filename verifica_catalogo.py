@@ -12,7 +12,7 @@ Esce con codice 1 se qualcosa non va.
 import collections, json, math, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-DEFAULT = HERE.parent / "StyleScan" / "Resources" / "catalog.json"
+DEFAULT = HERE.parent / "DressUp" / "Resources" / "catalog.json"
 if not DEFAULT.exists():
     DEFAULT = HERE / "catalog.json"
 PATH = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
@@ -42,16 +42,40 @@ def serves(brand, item, user):
     return need is None or need in brand["sections"]
 
 
+PREFERRED_QUOTA = 8
+
+
+def key(text):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return "".join(ch for ch in t if ch.isalnum())
+
+
 def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
+    """Come StyleStore.recommendations: prima i brand preferiti (fino a 8 capi), poi brand simili."""
     info = cat["seasons"][season]
     pal = [(s["name"], lab(s["hex"])) for s in info["best"]]
     avoid = [lab(s["hex"]) for s in info["avoid"]]
     us = set(styles)
+    keys = {key(n) for n in preferred}
+    favs = [b for b in cat["brands"] if any(key(n) in keys for n in [b["name"]] + b.get("aka", []))]
+    bs = set(st for b in favs for st in b["styles"])
+    ptier = sum(b["tier"] for b in favs) / len(favs) if favs else None
     color_use, brand_use, out = collections.Counter(), collections.Counter(), {}
+
+    def serves_section(b):
+        return user == "all" or user in b["sections"]
+
+    def similarity(b):
+        if not bs:
+            return 0
+        pts = 15 * min(3, len(bs & set(b["styles"])))
+        if ptier is not None and abs(b["tier"] - ptier) <= 1:
+            pts += 10
+        return pts
+
     for tgt in TARGETS:
         allt = [i for i in cat["items"] if i["target"] == tgt and includes(user, i["section"])]
-        matched = [i for i in allt if not us or us & set(i.get("styles", []))]
-        others = [i for i in allt if i not in matched]
 
         def scored(items):
             res = []
@@ -63,6 +87,7 @@ def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
                 if i.get("trend"):
                     adj -= 4
                 adj -= 3 * len(us & set(i.get("styles", [])))
+                adj -= 2 * len(bs & set(i.get("styles", [])))
                 if tgt == "jewelry":
                     opts = [(0, METAL[m]) for m in info["metals"]]
                 elif "colors" in i or "hex" in i:
@@ -80,61 +105,83 @@ def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
                     res.append((opts[0][0] + adj, order, i, opts))
             return sorted(res, key=lambda x: (x[0], x[1]))
 
-        chosen, used = [], collections.defaultdict(set)
-        # come StyleStore.swift: capi diversi dello stile, poi gli stessi in altri colori, poi altri capi
-        sm, so = scored(matched), scored(others)
-        passes = [(sm, False)] + [(sm, True)] * 8 + [(so, False)] + [(so, True)] * 2
-        for lst, repeat in passes:
-            if len(chosen) >= per:
-                break
-            for _, _, i, opts in lst:
-                if len(chosen) >= per:
-                    break
-                if not repeat and used[i["id"]]:
-                    continue
-                if opts[0][1] is None:
-                    cands = [p[0] for p in pal if p[0] not in used[i["id"]]]
-                    if not cands:
-                        continue
-                    name = min(cands, key=lambda n: (color_use[n], [p[0] for p in pal].index(n)))
-                    color_use[name] += 1
-                else:
-                    left = [o[1] for o in opts if o[1] not in used[i["id"]]]
-                    if not left:
-                        continue
-                    name = left[0]
-                used[i["id"]].add(name)
-                chosen.append((i, name))
+        used = collections.defaultdict(set)
 
-        prods, in_target = [], collections.Counter()
-        for i, col in chosen:
-            best = None
-            for order, b in enumerate(cat["brands"]):
-                if tgt not in b["categories"] or not serves(b, i, user):
-                    continue
-                pref = b["name"] in preferred
-                if not pref and b["tier"] > budget:
-                    continue
-                oi, ou = len(set(b["styles"]) & set(i.get("styles", []))), len(set(b["styles"]) & us)
-                if not pref and oi == 0 and (not us or ou == 0):
-                    continue
-                s = -10 * oi - 5 * ou + 25 * brand_use[b["name"]] + 2 * (budget - b["tier"])
-                if pref and in_target[b["name"]] == 0:
-                    s -= 100
-                if best is None or (s, order) < best[0]:
-                    best = ((s, order), b)
-            if best is None:
+        def choose(pool, extra, count):
+            chosen = []
+            passes = [(pool, False)] + [(pool, True)] * 8
+            if extra:
+                passes += [(extra, False)] + [(extra, True)] * 2
+            for lst, repeat in passes:
+                if len(chosen) >= count:
+                    break
+                for _, _, i, opts in lst:
+                    if len(chosen) >= count:
+                        break
+                    if not repeat and used[i["id"]]:
+                        continue
+                    if opts[0][1] is None:
+                        cands = [p[0] for p in pal if p[0] not in used[i["id"]]]
+                        if not cands:
+                            continue
+                        name = min(cands, key=lambda n: (color_use[n], [p[0] for p in pal].index(n)))
+                        color_use[name] += 1
+                    else:
+                        left = [o[1] for o in opts if o[1] not in used[i["id"]]]
+                        if not left:
+                            continue
+                        name = left[0]
+                    used[i["id"]].add(name)
+                    chosen.append((i, name))
+            return chosen
+
+        prods = []
+        here = [b for b in favs if tgt in b["categories"] and serves_section(b)]
+        if here:
+            quota = min(per, PREFERRED_QUOTA)
+            per_brand = max(2, quota // len(here))
+            groups = []
+            for b in here:
+                usable = [i for i in allt if serves(b, i, user)]
+                fitting = [i for i in usable if set(b["styles"]) & set(i.get("styles", []))]
+                picks = choose(scored(fitting or usable), [], per_brand)
+                groups.append([(i["name"], col, b["name"]) for i, col in picks])
+                brand_use[b["name"]] += len(picks)
+            idx = 0
+            while len(prods) < quota and any(idx < len(g) for g in groups):
+                for g in groups:
+                    if idx < len(g) and len(prods) < quota:
+                        prods.append(g[idx])
+                idx += 1
+
+        remaining = per - len(prods)
+        if remaining > 0:
+            focus = us | bs
+            matched = [i for i in allt if not focus or focus & set(i.get("styles", []))]
+            others = [i for i in allt if i not in matched]
+            excluded = {b["name"] for b in here}
+            for i, col in choose(scored(matched), scored(others), remaining):
+                best = None
                 for order, b in enumerate(cat["brands"]):
-                    if tgt in b["categories"] and serves(b, i, user) and b["tier"] <= budget:
-                        s = 25 * brand_use[b["name"]]
-                        if best is None or (s, order) < best[0]:
-                            best = ((s, order), b)
-            if best is None:
-                continue
-            b = best[1]
-            brand_use[b["name"]] += 1
-            in_target[b["name"]] += 1
-            prods.append((i["name"], col, b["name"]))
+                    if tgt not in b["categories"] or not serves(b, i, user) or b["name"] in excluded or b["tier"] > budget:
+                        continue
+                    oi, ou = len(set(b["styles"]) & set(i.get("styles", []))), len(set(b["styles"]) & us)
+                    if oi == 0 and (not us or ou == 0):
+                        continue
+                    s = -10 * oi - 5 * ou + 25 * brand_use[b["name"]] + 2 * (budget - b["tier"]) - similarity(b)
+                    if best is None or (s, order) < best[0]:
+                        best = ((s, order), b)
+                if best is None:
+                    for order, b in enumerate(cat["brands"]):
+                        if tgt in b["categories"] and serves(b, i, user) and b["name"] not in excluded and b["tier"] <= budget:
+                            s = 25 * brand_use[b["name"]]
+                            if best is None or (s, order) < best[0]:
+                                best = ((s, order), b)
+                if best is None:
+                    continue
+                b = best[1]
+                brand_use[b["name"]] += 1
+                prods.append((i["name"], col, b["name"]))
         out[tgt] = prods
     return out
 

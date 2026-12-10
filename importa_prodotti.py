@@ -91,7 +91,9 @@ RULES = {
     "jewelry": [
         (r"perl\w*.*(orecchin|earring)|(orecchin|earring)\w*.*perl", "g_pearl_studs"),
         (r"perl|pearl", "g_pearl_necklace"),
+        (r"fiocc|\bbow", "g_bow"),
         (r"orecchin|earring|hoop", "g_hoops"),
+        (r"charm", "g_charm"),
         (r"pendent|ciondol|pendant|medaglion", "g_pendant"),
         (r"chunky|grossa", "g_chunky"),
         (r"collan|necklace|catenin|chain", "g_chain"),
@@ -101,34 +103,48 @@ RULES = {
         (r"anell|ring", "g_stack"),
     ],
     "shoes": [
+        (r"texan|western|cowboy|camperos", "s_western"),
         (r"ginocch|knee|cuissard|tall boot", "s_knee_boots"),
         (r"anfibi|combat", "s_combat"),
         (r"lavoro|work boot|worker|scarponcin", "s_work_boots"),
         (r"(stival|boot)\w*.*(scamosciat|suede)|(scamosciat|suede)\w*.*(stival|boot)", "s_suede_boots"),
+        (r"carrarmato|\blug\b|lug sole|track sole", "s_lug_boots"),
         (r"chelsea|stival|boot", "s_chelsea"),
         (r"mocassin|loafer", "s_loafers"),
-        (r"ballerin|ballet|mary jane", "s_ballet"),
+        (r"mary jane", "s_mary_jane"),
+        (r"ballerin|ballet", "s_ballet"),
         (r"zepp|wedge", "s_wedge"),
-        (r"d[eé]collet|pump|slingback|tacco|heel", "s_pumps"),
+        (r"slingback", "s_slingback"),
+        (r"d[eé]collet|pump|tacco|heel", "s_pumps"),
         (r"derby|stringat|brogue|oxford", "s_derby"),
         (r"scamosciat|suede", "s_suede_shoes"),
         (r"trail|trekking|hiking|outdoor", "s_trail"),
         (r"skate", "s_skate"),
         (r"chunky|platform", "s_chunky"),
+        (r"slim|low profile|taekwondo|speedcat|freestyle", "s_slim_sneaker"),
         (r"running|runner|retro|corsa", "s_retro_runner"),
         (r"sneaker|trainer|ginnastica|sportiv|scarp|shoe", "s_leather_sneakers"),
     ],
     "jacket": [
         (r"track|tuta", "t_track"),
         (r"piumin|puffer|down|imbottit|padded", "j_puffer"),
+        (r"trench\w*.*(pelle|leather)|(pelle|leather)\w*.*trench", "j_leather_trench"),
         (r"trench|spolverino", "j_trench"),
-        (r"pelliccia|faux fur|teddy|shearling|montone", "j_faux_fur"),
+        (r"redingote|sciancrat", "j_redingote"),
+        (r"leopard|animalier|maculat|pitonat", "j_leopard"),
+        (r"broccat|jacquard", "j_brocade_coat"),
+        (r"tweed|boucle", "j_tweed"),
+        (r"aviator|aviatore|montone|shearling", "j_aviator"),
+        (r"pelliccia|faux fur|teddy", "j_faux_fur"),
         (r"cappott|coat|montgomery|loden|peacoat", "j_maxi_coat"),
         (r"blazer.*(quadri|check|tartan|pied|principe di galles)|(quadri|check|tartan)\w*.*blazer", "j_check_blazer"),
         (r"blazer|sartorial|tailored|suit jacket|doppiopetto|monopetto", "j_blazer"),
         (r"pelle|leather|biker|chiodo", "j_leather"),
         (r"jeans|denim|trucker", "j_denim"),
-        (r"scamosciat|suede", "j_suede"),
+        (r"frange|fringe", "j_suede"),
+        (r"scamosciat|suede|camoscio", "j_suede_trucker"),
+        (r"\bbarn\b", "j_barn"),
+        (r"funnel|collo alto|collo a imbuto", "j_funnel"),
         (r"varsity|college|baseball", "j_varsity"),
         (r"bomber", "j_bomber"),
         (r"velluto|corduroy", "j_corduroy"),
@@ -139,15 +155,20 @@ RULES = {
     ],
     "skirt": [
         (r"pieghe|plissettat|pleat", "b_pleated"),
+        (r"raso|satin", "b_satin_skirt"),
+        (r"portafoglio|wrap|foulard|sciarpa", "b_wrap_skirt"),
         (r"mini", "b_mini"),
         (r"lunga|maxi|ruches|balz|ruffle", "b_maxi_ruffle"),
         (r"gonn|skirt", "b_midi"),
     ],
     "pants": [
-        (r"(jeans|denim)\w*.*(baggy|wide|ampi|loose|relaxed|barrel|palazzo)|"
-         r"(baggy|wide|loose|relaxed|barrel)\w*.*(jeans|denim)", "b_baggy"),
+        (r"(jeans|denim)\w*.*palazzo|palazzo\w*.*(jeans|denim)", "b_palazzo_jeans"),
+        (r"barrel|a botte|horseshoe", "b_barrel"),
+        (r"(jeans|denim)\w*.*(baggy|wide|ampi|loose|relaxed)|"
+         r"(baggy|wide|loose|relaxed)\w*.*(jeans|denim)", "b_baggy"),
         (r"(jeans|denim)\w*.*(vita bassa|low rise)|low rise", "b_lowrise"),
         (r"jeans|denim", "b_straight"),
+        (r"utility", "b_utility"),
         (r"cargo", "b_cargo"),
         (r"carpenter|work pant|worker|workwear", "b_carpenter"),
         (r"jogger|tuta|sweat|track|sportiv|felpa", "b_sweatpants"),
@@ -157,28 +178,38 @@ RULES = {
         (r"culotte", "b_culottes"),
         (r"velluto|corduroy", "b_corduroy"),
         (r"quadri|check|tartan|pied|principe di galles", "b_check"),
+        (r"slim|sigaretta|cigarette", "b_slim_trousers"),
         (r"palazzo|ampi|wide|flare|zampa|larg", "b_wide"),
         (r"pantalon|trousers|pants", "b_tailored"),
     ],
     "top": [
+        (r"polo\w*.*zip|zip\w*.*polo", "t_knit_polo_zip"),
+        (r"(maglion|maglia|knit|sweater|pullover|lana)\w*.*zip|half zip|quarter zip", "t_zip_knit"),
         (r"track ?top|track jacket|felp\w*.*zip|zip up|full zip", "t_track"),
         (r"cappuccio|hoodie|hooded", "t_hoodie"),
         (r"\bpile\b|fleece", "t_fleece"),
         (r"felp|sweatshirt|crewneck", "t_sweat"),
+        (r"(t ?shirt|\btee\b)\w*.*(heavyweight|heavy|pesante)", "t_heavy_tee"),
         (r"t ?shirt|\btee\b|magliett", "t_tee"),
         (r"dolcevita|collo alto|turtleneck|roll neck|mock neck|lupetto", "t_turtleneck"),
+        (r"cardigan\w*.*(fiocc|bow)|(fiocc|bow)\w*.*cardigan", "t_bow_cardigan"),
         (r"cardigan", "t_cardigan"),
         (r"scollo a v|v neck", "t_vneck"),
         (r"polo", "t_knit_polo"),
         (r"rugby", "t_rugby"),
+        (r"trecce|cable|aran|pescatore|fisherman", "t_cable"),
+        (r"fair isle|norvegese", "t_fair_isle"),
         (r"cashmere|maglion|pullover|jumper|sweater|knit|lana|merino|a coste|maglieria", "t_cashmere"),
         (r"flanella|flannel|quadri|check|tartan", "t_flannel"),
         (r"oxford", "t_oxford"),
+        (r"fiocc|\bbow", "t_bow_top"),
         (r"pizzo|lace", "t_lace"),
         (r"blus|blouse|ruches|ruffle|volant", "t_ruffle"),
         (r"work shirt|workwear", "t_work_shirt"),
+        (r"(camici|shirt)\w*.*(righe|stripe)|(righe|stripe)\w*.*(camici|shirt)", "t_stripe_shirt"),
         (r"camici|shirt", "t_poplin"),
         (r"calcio|football|jersey", "t_football"),
+        (r"tulle|trasparent|sheer|mesh", "t_sheer_layer"),
         (r"\btop\b|canott|tank|maglia|maglie|body", "t_layered"),
     ],
 }
@@ -260,7 +291,7 @@ def simplify(text):
 def read_rows(source):
     """Righe del feed una alla volta, senza caricarlo tutto in memoria."""
     if re.match(r"https?://", source):
-        request = urllib.request.Request(source, headers={"User-Agent": "StyleScan/1.0"})
+        request = urllib.request.Request(source, headers={"User-Agent": "DressUp/1.0"})
         stream = io.BufferedReader(urllib.request.urlopen(request, timeout=300))
     else:
         stream = open(source, "rb")
@@ -490,7 +521,10 @@ def main():
 
     catalog = json.loads(catalog_path.read_text())
     archetypes = {i["id"]: i for i in catalog["items"] if "brand" not in i}
-    known = {simplify(b["name"]): b["name"] for b in catalog.get("brands", [])}
+    known = {}
+    for b in catalog.get("brands", []):
+        for alias in [b["name"]] + b.get("aka", []):
+            known.setdefault(simplify(alias), b["name"])
 
     stats = collections.Counter()
     best = {}

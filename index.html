@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DressUp – I colori che ti stanno bene</title>
+<meta name="description" content="DressUp analizza i colori del tuo viso con l'armocromia e le tue proporzioni, e ti propone capi dei negozi online nella tua palette, nel tuo stile e nel tuo budget.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #F8F2EF; --surface: #FFFFFF; --surface-alt: #F1E7E2; --ink: #2A1A1F; --ink-soft: #6E5A60;
+    --accent: #74213A; --highlight: #C0475F; --hairline: rgba(42, 26, 31, .12);
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(248, 242, 239, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--hairline); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 600 22px/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .logo img { width: 30px; height: 30px; }
+  nav { display: flex; gap: 22px; font-size: 15px; }
+  nav a { color: var(--ink-soft); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 72px 20px 64px; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--highlight); margin-bottom: 18px; }
+  h1 { font: 600 clamp(40px, 6vw, 64px)/1.04 var(--serif); letter-spacing: -.02em; margin: 0 0 22px; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lead { font-size: 20px; color: var(--ink-soft); max-width: 34em; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .pill.primary { background: var(--accent); color: #fff; }
+  .pill.ghost { color: var(--accent); border: 1.5px solid rgba(116, 33, 58, .35); }
+
+  .phone { justify-self: center; width: 300px; border-radius: 46px; background: #1d1416; padding: 12px; box-shadow: 0 40px 80px -30px rgba(116, 33, 58, .45), 0 2px 0 rgba(255,255,255,.08) inset; }
+  .screen { border-radius: 36px; background: var(--bg); overflow: hidden; padding: 22px 16px 18px; }
+  .screen .notch { width: 92px; height: 24px; border-radius: 14px; background: #1d1416; margin: -10px auto 14px; }
+  .screen h3 { font: 600 22px/1.15 var(--serif); margin: 0 0 4px; }
+  .screen .sub { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 12px; }
+  .band { display: flex; height: 54px; border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
+  .band span { flex: 1; }
+  .card { display: flex; gap: 12px; background: var(--surface); border-radius: 18px; padding: 10px; box-shadow: 0 1px 0 var(--hairline); margin-bottom: 10px; }
+  .thumb { width: 70px; height: 92px; border-radius: 12px; background: var(--surface-alt); display: grid; place-items: center; flex: none; }
+  .thumb svg { width: 54px; height: 60px; }
+  .card .brand { font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--ink-soft); }
+  .card .name { font-size: 14px; font-weight: 600; line-height: 1.25; margin: 2px 0 4px; }
+  .card .color { font-size: 12px; display: flex; align-items: center; gap: 5px; }
+  .card .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .card .buy { display: inline-block; margin-top: 7px; font-size: 11.5px; font-weight: 600; color: #fff; background: var(--accent); padding: 5px 11px; border-radius: 999px; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--hairline); }
+  h2 { font: 600 clamp(30px, 4vw, 40px)/1.1 var(--serif); letter-spacing: -.015em; margin: 0 0 14px; }
+  .intro { color: var(--ink-soft); font-size: 19px; max-width: 40em; margin: 0 0 40px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: var(--surface); border-radius: 22px; padding: 28px 26px; }
+  .step .n { font: 600 34px/1 var(--serif); color: var(--highlight); }
+  .step h4 { font-size: 19px; margin: 14px 0 8px; }
+  .step p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+  .seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .season { border-radius: 16px; overflow: hidden; background: var(--surface); }
+  .season .sw { display: flex; height: 44px; }
+  .season .sw span { flex: 1; }
+  .season p { margin: 0; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { padding: 9px 16px; border-radius: 999px; background: var(--surface); font-size: 15px; border: 1px solid var(--hairline); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { background: var(--surface); border-radius: 22px; padding: 30px 28px; }
+  .panel h3 { font: 600 24px/1.2 var(--serif); margin: 0 0 10px; }
+  .panel p { margin: 0 0 10px; color: var(--ink-soft); }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--hairline); color: var(--ink-soft); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 44px; padding: 48px 20px; }
+    .steps, .two { grid-template-columns: 1fr; }
+    .seasons { grid-template-columns: repeat(2, 1fr); }
+    nav { gap: 16px; }
+    nav .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="./"><img src="icon.svg" alt="">DressUp</a>
+    <nav>
+      <a href="#come-funziona">Come funziona</a>
+      <a class="hide-sm" href="#trasparenza">Link ai negozi</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">App per iPhone · In arrivo</span>
+      <h1>I colori che ti stanno bene. <em>I capi da comprare.</em></h1>
+      <p class="lead">DressUp analizza i colori del tuo viso con l'armocromia e le tue proporzioni, poi ti propone capi dei negozi online nella tua palette, nel tuo stile e nel tuo budget, con foto, prezzo e link per acquistarli.</p>
+      <div class="cta">
+        <a class="pill primary" href="#come-funziona">Scopri come funziona</a>
+        <a class="pill ghost" href="mailto:giovyskalia@gmail.com">Scrivici</a>
+      </div>
+    </div>
+
+    <div class="phone" aria-label="Anteprima dell'app">
+      <div class="screen">
+        <div class="notch"></div>
+        <p class="sub">La tua stagione</p>
+        <h3>Autunno morbido</h3>
+        <p class="sub">Sottotono caldo · intensità media · colori morbidi</p>
+        <div class="band">
+          <span style="background:#C19A6B"></span><span style="background:#6B7A4B"></span><span style="background:#9CA77E"></span><span style="background:#EFE6D6"></span><span style="background:#4E6E70"></span><span style="background:#B9785E"></span><span style="background:#C99A8C"></span><span style="background:#8B6B4E"></span>
+        </div>
+        <div class="card">
+          <div class="thumb"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M 38 12 Q 50 20 62 12 L 80 17 C 86 19 88 24 89 30 L 96 98 L 85 100 L 79 50 L 79 106 L 21 106 L 21 50 L 15 100 L 4 98 L 11 30 C 12 24 14 19 20 17 Z" fill="#6B7A4B"/><path d="M 38 12 Q 50 25 62 12 M 95.2 90 L 84.2 92 M 4.8 90 L 15.8 92 M 21 99 L 79 99" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg></div>
+          <div>
+            <div class="brand">MAGLIERIA</div>
+            <div class="name">Maglione girocollo in lana</div>
+            <div class="color"><span class="dot" style="background:#6B7A4B"></span>Oliva</div>
+            <span class="buy">Acquista</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M 38 12 Q 50 20 62 12 L 80 17 C 86 19 88 24 89 30 L 96 98 L 85 100 L 79 50 L 79 106 L 21 106 L 21 50 L 15 100 L 4 98 L 11 30 C 12 24 14 19 20 17 Z" fill="#C19A6B"/><path d="M 50 14 L 50 106 M 95.2 90 L 84.2 92 M 4.8 90 L 15.8 92" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg></div>
+          <div>
+            <div class="brand">GIACCHE</div>
+            <div class="name">Cappotto in lana</div>
+            <div class="color"><span class="dot" style="background:#C19A6B"></span>Cammello</div>
+            <span class="buy">Acquista</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="come-funziona">
+    <div class="wrap">
+      <h2>Come funziona</h2>
+      <p class="intro">Tre passaggi, meno di un minuto. L'analisi avviene sul tuo iPhone: la foto non viene caricata da nessuna parte.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h4>Dicci cosa ti piace</h4><p>Scegli fino a tre stili (casual, streetwear, old money, minimal e altri), il budget per capo e i brand che preferisci.</p></div>
+        <div class="step"><div class="n">2</div><h4>Scatta una foto</h4><p>Con luce naturale, dalla testa ai fianchi. L'app misura i colori di pelle, occhi e capelli e confronta spalle e fianchi.</p></div>
+        <div class="step"><div class="n">3</div><h4>Ricevi i tuoi consigli</h4><p>La tua stagione tra le 12 dell'armocromia, i colori da indossare ed evitare, il metallo per i gioielli, i tagli adatti e i capi da acquistare.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Le 12 stagioni dell'armocromia</h2>
+      <p class="intro">Sottotono caldo o freddo, intensità chiara o profonda, colori morbidi o brillanti: DressUp calcola quanto ti avvicini a ciascuna stagione e, quando due sono vicine, ti fa scegliere quella che ti illumina di più confrontandole sul tuo viso.</p>
+      <div class="seasons">
+        <div class="season"><div class="sw"><span style="background:#FFB88C"></span><span style="background:#FF9A8A"></span><span style="background:#F6E3A1"></span><span style="background:#A8D5A2"></span></div><p>Primavera chiara</p></div>
+        <div class="season"><div class="sw"><span style="background:#A7C7E7"></span><span style="background:#C3B1E1"></span><span style="background:#F4C2C2"></span><span style="background:#B7CDB5"></span></div><p>Estate chiara</p></div>
+        <div class="season"><div class="sw"><span style="background:#C19A6B"></span><span style="background:#6B7A4B"></span><span style="background:#9CA77E"></span><span style="background:#EFE6D6"></span></div><p>Autunno morbido</p></div>
+        <div class="season"><div class="sw"><span style="background:#1F4FD8"></span><span style="background:#D0126E"></span><span style="background:#FFFFFF"></span><span style="background:#0A0A0A"></span></div><p>Inverno freddo</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Il tuo stile, i tuoi brand</h2>
+      <p class="intro">Oltre cento brand, dalla moda accessibile al lusso, compresi quelli di nicchia. Stili e tendenze si aggiornano ogni mese seguendo riviste di moda e creator.</p>
+      <div class="chips">
+        <span class="chip">Casual</span><span class="chip">Streetwear</span><span class="chip">Old money</span><span class="chip">Minimal</span><span class="chip">Sportivo</span><span class="chip">Gorpcore</span><span class="chip">Preppy</span><span class="chip">Boho</span><span class="chip">Elegante</span><span class="chip">Workwear</span><span class="chip">Y2K</span><span class="chip">Designer</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="trasparenza">
+    <div class="wrap two">
+      <div class="panel">
+        <h3>Link ai negozi</h3>
+        <p>Ogni capo consigliato ha la foto, il prezzo e il link alla sua pagina nel negozio, dove puoi acquistarlo. Foto, prezzi e disponibilità arrivano dai negozi e si aggiornano ogni giorno.</p>
+        <p>Alcuni link sono affiliati: se acquisti, DressUp può ricevere una commissione dal negozio, senza alcun costo per te. I consigli dipendono dai tuoi colori, dal tuo stile e dal tuo budget, non dalle commissioni.</p>
+      </div>
+      <div class="panel">
+        <h3>La tua foto resta tua</h3>
+        <p>L'analisi avviene interamente sul tuo iPhone. La foto non viene caricata né salvata: l'app conserva solo il risultato, sul tuo telefono. Nessun account, nessuna pubblicità.</p>
+        <p><a href="privacy.html">Leggi l'informativa sulla privacy</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 DressUp</span>
+    <span><a href="privacy.html">Privacy</a> · Contatti: <a href="mailto:giovyskalia@gmail.com">giovyskalia@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

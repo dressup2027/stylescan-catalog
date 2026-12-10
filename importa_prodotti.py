@@ -53,6 +53,8 @@ COLUMNS = {
     "gender": ["Fashion:suitable_for", "suitable_for", "gender"],
     "category": ["merchant_category", "product_type", "category_name", "google_product_category", "Fashion:category"],
     "stock": ["in_stock", "availability", "stock_status"],
+    "ean": ["ean", "product_GTIN", "gtin", "upc", "Fashion:ean"],
+    "mpn": ["mpn", "model_number", "product_model"],
 }
 
 SKIP = re.compile(
@@ -494,6 +496,12 @@ def handle(row, archetypes, known, stats, best):
     }
     if affiliate:
         item["affiliateUrl"] = affiliate
+    ean = re.sub(r"\D", "", pick(row, "ean"))
+    if len(ean) >= 8:
+        item["ean"] = ean
+    mpn = pick(row, "mpn")
+    if mpn:
+        item["mpn"] = mpn[:40]
     if base.get("fits"):
         item["fits"] = base["fits"]
     if base.get("trend"):

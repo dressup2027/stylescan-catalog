@@ -260,7 +260,7 @@ def simplify(text):
 def read_rows(source):
     """Righe del feed una alla volta, senza caricarlo tutto in memoria."""
     if re.match(r"https?://", source):
-        request = urllib.request.Request(source, headers={"User-Agent": "StyleScan/1.0"})
+        request = urllib.request.Request(source, headers={"User-Agent": "DressUp/1.0"})
         stream = io.BufferedReader(urllib.request.urlopen(request, timeout=300))
     else:
         stream = open(source, "rb")

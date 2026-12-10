@@ -490,7 +490,10 @@ def main():
 
     catalog = json.loads(catalog_path.read_text())
     archetypes = {i["id"]: i for i in catalog["items"] if "brand" not in i}
-    known = {simplify(b["name"]): b["name"] for b in catalog.get("brands", [])}
+    known = {}
+    for b in catalog.get("brands", []):
+        for alias in [b["name"]] + b.get("aka", []):
+            known.setdefault(simplify(alias), b["name"])
 
     stats = collections.Counter()
     best = {}

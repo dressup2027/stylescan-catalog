@@ -1,0 +1,50 @@
+# Ogni giorno scarica i feed dei negozi affiliati (Awin) e aggiorna prodotti.json:
+# foto vere, prezzi, disponibilità e link affiliati dei prodotti consigliati dall'app.
+# Gli indirizzi dei feed contengono la chiave Awin: stanno nel segreto FEED_URLS
+# (Settings > Secrets and variables > Actions), un indirizzo per riga, mai nel codice.
+name: Aggiorna prodotti
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # ogni giorno alle 3:17 UTC
+  workflow_dispatch:         # e quando lo avvii a mano da Actions > Aggiorna prodotti > Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prodotti
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Importa i prodotti dai feed
+        env:
+          FEED_URLS: ${{ secrets.FEED_URLS }}
+        run: |
+          if [ -z "$FEED_URLS" ]; then
+            echo "Il segreto FEED_URLS non è ancora impostato: nessun prodotto da aggiornare."
+            exit 0
+          fi
+          python3 importa_prodotti.py catalog.json prodotti.json
+
+      - name: Salva prodotti.json
+        run: |
+          git add prodotti.json 2>/dev/null || exit 0
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prodotti aggiornati dai feed dei negozi"
+          git push

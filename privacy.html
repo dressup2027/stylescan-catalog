@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DressUp – Informativa sulla privacy</title>
-<meta name="description" content="Come l'app DressUp tratta i tuoi dati: la foto resta sul tuo iPhone.">
+<meta name="description" content="Come l'app DressUp tratta i tuoi dati: la foto del viso resta sul tuo iPhone, il backup va nel tuo iCloud.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
   :root { --bg: #F8F2EF; --surface: #FFFFFF; --ink: #2A1A1F; --ink-soft: #6E5A60; --accent: #74213A; --hairline: rgba(42, 26, 31, .12);
@@ -34,10 +34,10 @@
 <header><div class="wrap"><a class="logo" href="./"><img src="icon.svg" alt="">DressUp</a></div></header>
 <main class="wrap">
   <h1>Informativa sulla privacy</h1>
-  <p class="date">Ultimo aggiornamento: 12 dicembre 2026 (riconoscimento online dei capi, facoltativo)</p>
+  <p class="date">Ultimo aggiornamento: 14 dicembre 2026 (backup su iCloud e meteo)</p>
 
   <div class="summary">
-    <p><strong>In breve:</strong> la foto che scatti per l'analisi viene elaborata solo sul tuo iPhone e non viene mai caricata né salvata. L'app non ha account, non usa strumenti di analisi o pubblicità e non raccoglie dati personali sui nostri server.</p>
+    <p><strong>In breve:</strong> la foto che scatti per l'analisi viene elaborata solo sul tuo iPhone e non viene mai caricata né salvata. I tuoi dati restano sul telefono e, se lasci acceso il backup, nel tuo iCloud, dove li vedi solo tu. Solo se lo attivi tu, la foto di un capo viene inviata a un servizio di intelligenza artificiale per riconoscerlo; solo se lo permetti tu, la posizione approssimativa serve per il meteo. L'app non ha account, non usa strumenti di analisi o pubblicità e non conserva dati personali sui nostri server.</p>
   </div>
 
   <h2>Chi è il titolare</h2>
@@ -59,16 +59,23 @@
   </ul>
 
   <h2>Dati salvati sul tuo iPhone</h2>
-  <p>Sul tuo dispositivo, e solo lì, l'app conserva: il risultato dell'analisi (stagione e forma del corpo), le preferenze (stili, budget, brand preferiti) e i capi salvati tra i preferiti. Non li riceviamo e non li condividiamo. Puoi cancellarli in qualsiasi momento da Impostazioni &gt; Cancella tutti i dati, oppure eliminando l'app.</p>
+  <p>Sul tuo dispositivo l'app conserva: il risultato dell'analisi (stagione e forma del corpo), le preferenze (stili, budget, brand preferiti), i capi salvati tra i preferiti, l'armadietto, il diario degli outfit e gli outfit che ti piacciono o che hai scartato. Non li riceviamo e non li condividiamo. Puoi cancellarli in qualsiasi momento da Impostazioni &gt; Cancella tutti i miei dati, oppure eliminando l'app.</p>
+
+  <h2>Backup su iCloud</h2>
+  <ul>
+    <li>Per non perdere i dati se cambi o perdi l'iPhone, l'app ne salva una copia nel tuo iCloud: armadietto con le foto dei capi, diario, outfit che ti piacciono o che hai scartato, risultato dell'analisi, preferenze e preferiti. Le foto del viso e i dati della prova degli occhiali non ci sono, perché non vengono mai salvati.</li>
+    <li>La copia va nel database privato del tuo account iCloud (servizio CloudKit di Apple): la vedi solo tu, noi non possiamo leggerla. Lo spazio usato conta nel tuo iCloud e valgono le condizioni e l'informativa di Apple.</li>
+    <li>Il backup è acceso all'inizio. Puoi spegnerlo, farlo a mano, recuperarlo o cancellarlo da Impostazioni &gt; Backup. Impostazioni &gt; Cancella tutti i miei dati cancella anche il backup.</li>
+  </ul>
 
   <h2>Il tuo armadietto</h2>
   <ul>
-    <li>Se aggiungi i tuoi vestiti all'armadietto, nome, brand, tipo, colore, codice e le eventuali foto dei capi o delle etichette vengono salvati solo sul tuo dispositivo.</li>
+    <li>Se aggiungi i tuoi vestiti all'armadietto, nome, brand, tipo, colore, codice e le eventuali foto dei capi o delle etichette vengono salvati sul tuo dispositivo e, se il backup è acceso, nel tuo iCloud (vedi sopra).</li>
     <li>Quando fotografi un capo, l'app lo stacca dallo sfondo e ne riconosce tipo, colore ed eventuali scritte (per esempio il brand) sul telefono, con le funzioni di Apple.</li>
     <li>La lettura del codice a barre e dell'etichetta avviene sul telefono: le immagini non vengono inviate a noi né a terzi.</li>
     <li><strong>Riconoscimento online (facoltativo).</strong> Solo se lo attivi (l'app te lo chiede la prima volta che aggiungi un capo con una foto, e puoi cambiarlo in qualsiasi momento in Impostazioni &gt; Armadietto), la foto del capo che stai aggiungendo viene inviata, rimpicciolita e su una connessione cifrata, a un nostro piccolo server su Cloudflare, che la passa ad Anthropic (il modello Claude) per riconoscere brand, anche dai loghi disegnati, tipo e colore. Viene inviata solo quella foto: nessun nome, account, posizione o altro dato. Il nostro server non salva né la foto né la risposta. Anthropic tratta la foto come fornitore del servizio, secondo le sue condizioni commerciali: non la usa per addestrare i suoi modelli e la cancella automaticamente entro 30 giorni (fino a 90 se viene segnalata per una violazione delle sue regole d'uso). Ti consigliamo di fotografare solo il capo, senza volti né informazioni personali nell'inquadratura. Se non lo attivi, nessuna foto dei capi lascia il tuo telefono.</li>
     <li>Per riconoscere un capo dal codice, l'app lo cerca nell'elenco dei prodotti dei negozi già scaricato sul telefono: il codice non viene inviato a nessuno.</li>
-    <li>Puoi eliminare ogni capo dall'armadietto, oppure tutto con Impostazioni &gt; Cancella tutti i dati.</li>
+    <li>Puoi eliminare ogni capo dall'armadietto, oppure tutto con Impostazioni &gt; Cancella tutti i miei dati.</li>
   </ul>
 
   <h2>Connessioni a servizi esterni</h2>
@@ -76,6 +83,7 @@
     <li><strong>Catalogo e prodotti.</strong> All'avvio l'app scarica il catalogo dei capi e i prodotti consigliati da GitHub (servizio di GitHub, Inc.). Come per qualsiasi pagina web, GitHub riceve l'indirizzo IP del dispositivo; l'app non invia altri dati.</li>
     <li><strong>Foto dei prodotti.</strong> Le immagini dei capi si caricano dai server dei negozi o della rete di affiliazione, che ricevono l'indirizzo IP come avviene visitando un sito.</li>
     <li><strong>Riconoscimento dei capi (solo se lo attivi).</strong> Cloudflare (il nostro server) e Anthropic (Claude) ricevono la foto del capo che aggiungi e l'indirizzo IP del dispositivo, come descritto in "Il tuo armadietto". Possono trattare i dati anche fuori dall'Unione europea, con le garanzie previste dal GDPR.</li>
+    <li><strong>Meteo (solo se lo permetti).</strong> Se tocchi "Usa il meteo della tua zona" e permetti l'accesso alla posizione, l'app usa la posizione approssimativa (a qualche chilometro) per chiedere le previsioni dei prossimi giorni ad Apple (servizio WeatherKit), secondo l'informativa di Apple. Noi non riceviamo e non salviamo la posizione: sul telefono restano solo le previsioni. Puoi togliere il permesso in Impostazioni dell'iPhone &gt; Privacy e sicurezza &gt; Localizzazione.</li>
     <li><strong>Link ai negozi.</strong> Toccando "Acquista" o "Trova" si apre il sito del negozio, a volte passando per la rete di affiliazione Awin. Awin e il negozio possono usare cookie o identificativi per registrare l'eventuale acquisto e riconoscerci una commissione, secondo le loro informative sulla privacy. Da quel momento sei sul loro sito e valgono le loro regole.</li>
   </ul>
 
@@ -90,7 +98,7 @@
   <p>L'app è pensata per persone dai 16 anni in su.</p>
 
   <h2>I tuoi diritti</h2>
-  <p>In base al Regolamento europeo sulla protezione dei dati (GDPR) puoi chiedere accesso, rettifica, cancellazione, limitazione od opposizione al trattamento dei tuoi dati, e puoi rivolgerti al Garante per la protezione dei dati personali. Poiché i dati dell'app restano sul tuo dispositivo, nella maggior parte dei casi puoi esercitare questi diritti direttamente dall'app; per qualsiasi richiesta scrivici all'indirizzo sopra.</p>
+  <p>In base al Regolamento europeo sulla protezione dei dati (GDPR) puoi chiedere accesso, rettifica, cancellazione, limitazione od opposizione al trattamento dei tuoi dati, e puoi rivolgerti al Garante per la protezione dei dati personali. Poiché i dati dell'app restano sul tuo dispositivo e nel tuo iCloud, nella maggior parte dei casi puoi esercitare questi diritti direttamente dall'app; per qualsiasi richiesta scrivici all'indirizzo sopra.</p>
 
   <h2>Questo sito</h2>
   <p>Questo sito è ospitato da GitHub Pages, che può registrare l'indirizzo IP dei visitatori per motivi tecnici e di sicurezza. Il sito non usa cookie, strumenti di analisi o caratteri e contenuti caricati da altri servizi.</p>

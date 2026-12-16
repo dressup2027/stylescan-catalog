@@ -38,6 +38,10 @@
   .pill.ghost { color: var(--accent); border: 1.5px solid rgba(116, 33, 58, .35); }
 
   .phone { justify-self: center; width: 300px; border-radius: 46px; background: #1d1416; padding: 12px; box-shadow: 0 40px 80px -30px rgba(116, 33, 58, .45), 0 2px 0 rgba(255,255,255,.08) inset; }
+  .demo { justify-self: center; margin: 0; text-align: center; }
+  .phone.video { padding: 10px; width: 290px; }
+  .phone.video video { display: block; width: 100%; aspect-ratio: 600 / 1304; border-radius: 38px; background: var(--bg); }
+  .demo figcaption { margin-top: 14px; font-size: 13px; color: var(--ink-soft); }
   .screen { border-radius: 36px; background: var(--bg); overflow: hidden; padding: 22px 16px 18px; }
   .screen .notch { width: 92px; height: 24px; border-radius: 14px; background: #1d1416; margin: -10px auto 14px; }
   .screen h3 { font: 600 22px/1.15 var(--serif); margin: 0 0 4px; }
@@ -113,35 +117,13 @@
       </div>
     </div>
 
-    <div class="phone" aria-label="Anteprima dell'app">
-      <div class="screen">
-        <div class="notch"></div>
-        <p class="sub">La tua stagione</p>
-        <h3>Autunno morbido</h3>
-        <p class="sub">Sottotono caldo · intensità media · colori morbidi</p>
-        <div class="band">
-          <span style="background:#C19A6B"></span><span style="background:#6B7A4B"></span><span style="background:#9CA77E"></span><span style="background:#EFE6D6"></span><span style="background:#4E6E70"></span><span style="background:#B9785E"></span><span style="background:#C99A8C"></span><span style="background:#8B6B4E"></span>
-        </div>
-        <div class="card">
-          <div class="thumb"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M 38 12 Q 50 20 62 12 L 80 17 C 86 19 88 24 89 30 L 96 98 L 85 100 L 79 50 L 79 106 L 21 106 L 21 50 L 15 100 L 4 98 L 11 30 C 12 24 14 19 20 17 Z" fill="#6B7A4B"/><path d="M 38 12 Q 50 25 62 12 M 95.2 90 L 84.2 92 M 4.8 90 L 15.8 92 M 21 99 L 79 99" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg></div>
-          <div>
-            <div class="brand">MAGLIERIA</div>
-            <div class="name">Maglione girocollo in lana</div>
-            <div class="color"><span class="dot" style="background:#6B7A4B"></span>Oliva</div>
-            <span class="buy">Acquista</span>
-          </div>
-        </div>
-        <div class="card">
-          <div class="thumb"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M 38 12 Q 50 20 62 12 L 80 17 C 86 19 88 24 89 30 L 96 98 L 85 100 L 79 50 L 79 106 L 21 106 L 21 50 L 15 100 L 4 98 L 11 30 C 12 24 14 19 20 17 Z" fill="#C19A6B"/><path d="M 50 14 L 50 106 M 95.2 90 L 84.2 92 M 4.8 90 L 15.8 92" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg></div>
-          <div>
-            <div class="brand">GIACCHE</div>
-            <div class="name">Cappotto in lana</div>
-            <div class="color"><span class="dot" style="background:#C19A6B"></span>Cammello</div>
-            <span class="buy">Acquista</span>
-          </div>
-        </div>
+    <figure class="demo">
+      <div class="phone video">
+        <video id="demo" src="demo.mp4" poster="demo-poster.jpg" autoplay muted loop playsinline preload="metadata"
+               aria-label="Video dell'app DressUp su iPhone: la stagione e i colori, gli outfit e i capi consigliati, l'armadietto e gli occhiali in 3D"></video>
       </div>
-    </div>
+      <figcaption>Registrazione dello schermo dell'app, versione beta</figcaption>
+    </figure>
   </div>
 
   <section id="come-funziona">
@@ -230,5 +212,12 @@
     <span><a href="privacy.html">Privacy</a> · Contatti: <a href="mailto:giovyskalia@gmail.com">giovyskalia@gmail.com</a></span>
   </div>
 </footer>
+<script>
+  // Con "Riduci movimento" il video non parte da solo: si avvia con i controlli.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var v = document.getElementById('demo');
+    if (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+  }
+</script>
 </body>
 </html>

@@ -156,7 +156,11 @@ RULES = {
         (r"trapuntat|quilted", "j_quilted"),
         (r"military|militar|field jacket|safari", "j_military"),
         (r"impermeabil|pioggia|rain|shell|vento|wind|anorak|parka|tecnic|gore", "j_shell"),
-        (r"giacc|giubbott|giubbin|jacket|overshirt|shacket", "j_work"),
+        # Giacca da lavoro solo con un indizio vero: una "giacca" qualsiasi non è streetwear.
+        (r"lavoro|\bwork|worker|canvas|\btela\b|chore|carpenter|utility|overshirt|shacket", "j_work"),
+        # Giacca in tessuto da sartoria (crêpe, lana, cady...): un blazer.
+        (r"crep|cady|gabardin|lana|wool|viscos|doppio strato|tessut", "j_blazer"),
+        # Una "giacca" senza altri indizi resta fuori: non si sa che stile abbia.
     ],
     "skirt": [
         (r"pieghe|plissettat|pleat", "b_pleated"),

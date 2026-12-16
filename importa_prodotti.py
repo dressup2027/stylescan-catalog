@@ -3,6 +3,9 @@
 Ogni prodotto ha la sua foto, prezzo, colore, donna/uomo e link affiliato. Lo script:
 - legge feed CSV (anche compressi .gz o .zip) in formato Awin classico o Google/Awin "Enhanced";
 - tiene solo capi disponibili, con foto, link e prezzo in euro, per adulti;
+- tiene solo capi di cui si sa se sono da donna o da uomo (dal feed, dal capo tipo o dal brand):
+  un capo senza questa informazione non viene segnato "unisex" a caso;
+- unisce lo stesso capo in più taglie ("DOLCEVITA - 44", "DOLCEVITA - 46") in un solo prodotto;
 - riconosce il tipo di capo (maglione, piumino, jeans, sneakers, orecchini...) dal nome
   e gli assegna stili, proporzioni e illustrazione del capo tipo corrispondente nel catalogo;
 - converte il colore scritto ("verde oliva", "navy") in un colore misurabile;
@@ -13,8 +16,8 @@ Uso:
 Senza feed sulla riga di comando legge la variabile d'ambiente FEED_URLS (un indirizzo per riga),
 che su GitHub è un segreto del repository: gli indirizzi dei feed contengono la chiave Awin.
 
-Sicurezza: se i prodotti nuovi sono meno della metà di quelli già presenti (per esempio un feed
-non risponde), il file non viene sostituito. Con --forza si sostituisce comunque.
+Sicurezza: se un feed non risponde e i prodotti nuovi sono meno della metà di quelli già presenti,
+il file non viene sostituito. Con --forza si sostituisce comunque.
 """
 import collections
 import csv
@@ -350,19 +353,61 @@ def in_stock(value):
     return v not in ("0", "no", "false", "out of stock", "outofstock", "not available", "esaurito", "non disponibile")
 
 
+WOMEN = re.compile(r"\b(female|women|womens|woman|donna|donne|ladies|lady|femmina|femminile)\b")
+MEN = re.compile(r"\b(male|men|mens|man|uomo|uomini|maschio|maschile)\b")
+GENDER_ONLY = re.compile(r"(female|women|womens|woman|donna|donne|ladies|male|men|mens|man|uomo|uomini|unisex)")
+# Colonne che, in feed diversi, dicono per chi è il capo.
+GENDER_COLUMNS = ("gender", "sesso", "genere", "suitable", "department", "reparto", "target_audience")
+
+
+def gender_text(row):
+    """Il testo delle colonne del feed che indicano donna/uomo; delle colonne custom_ solo una parola esatta."""
+    values = []
+    for column, value in row.items():
+        if not isinstance(column, str) or not isinstance(value, str) or not value.strip():
+            continue
+        name = column.lower()
+        if any(hint in name for hint in GENDER_COLUMNS):
+            values.append(value)
+        elif name.startswith("custom") and GENDER_ONLY.fullmatch(simplify(value)):
+            values.append(value)
+    return " ".join(values)
+
+
 def section_of(gender, text):
+    """"women", "men", "unisex" oppure "" se il feed non lo dice (né nelle colonne né nel nome,
+    nella categoria o nell'indirizzo della pagina)."""
     g = simplify(gender)
-    if re.search(r"\b(female|women|woman|donna|donne|f|ladies)\b", g):
+    if g:
+        women = WOMEN.search(g) or re.fullmatch(r"f", g)
+        men = MEN.search(g) or re.fullmatch(r"m", g)
+        if "unisex" in g or (women and men):
+            return "unisex"
+        if women:
+            return "women"
+        if men:
+            return "men"
+    women, men = WOMEN.search(text), MEN.search(text)
+    if women and men:
+        return ""  # per esempio "giacca uomo, vedi anche donna": meglio non indovinare
+    if women:
         return "women"
-    if re.search(r"\b(male|men|man|uomo|uomini|m)\b", g):
+    if men:
         return "men"
-    if "unisex" in g:
-        return "unisex"
-    if re.search(r"\b(donna|donne|women|womens|woman|ladies)\b", text):
-        return "women"
-    if re.search(r"\b(uomo|uomini|men|mens|man)\b", text):
-        return "men"
-    return "unisex"
+    return ""
+
+
+# "DOLCEVITA PLATINUM - 44", "Felpa logo (XL)", "Jeans taglia 32": la taglia non fa parte del nome.
+SIZE = r"(\d{1,3}([.,]5)?|xxs|xs|s|m|l|xl|xxl|xxxl|[2-5]xl|tu|unica|one size|taglia unica)"
+SIZE_SUFFIX = re.compile(rf"(\s*[-–|/,]\s*{SIZE}|\s*\(\s*{SIZE}\s*\)|\s+(taglia|tg\.?|size)\s*{SIZE})\s*$", re.I)
+
+
+def without_size(name):
+    while True:
+        shorter = SIZE_SUFFIX.sub("", name).strip()
+        if shorter == name or not shorter:
+            return name
+        name = shorter
 
 
 def color_of(*texts):
@@ -422,8 +467,8 @@ def price_label(value):
     return f"{int(whole):,}".replace(",", ".") + f",{cents} €"
 
 
-def handle(row, archetypes, known, stats, best):
-    name = re.sub(r"\s+", " ", pick(row, "name"))
+def handle(row, archetypes, known, brand_sections, stats, best, photos):
+    name = without_size(re.sub(r"\s+", " ", pick(row, "name")))
     image = https(pick(row, "image"))
     link = pick(row, "link")
     affiliate = pick(row, "affiliate")
@@ -453,7 +498,11 @@ def handle(row, archetypes, known, stats, best):
         return
     base = archetypes[kind]
 
-    color_name, hexcode = color_of(without_brand(simplify(pick(row, "color")), brand_words), clean)
+    # Prima la colonna del colore, poi il codice articolo (alcuni negozi ci scrivono il colore,
+    # per esempio "MAD216F0215146 BLU NOTTE"), per ultimo il nome: "Dolcevita Platinum" è una linea,
+    # non un colore.
+    color_name, hexcode = color_of(without_brand(simplify(pick(row, "color")), brand_words),
+                                   simplify(pick(row, "mpn")), clean)
     if not hexcode:
         stats["colore non riconosciuto"] += 1
         return
@@ -468,12 +517,20 @@ def handle(row, archetypes, known, stats, best):
         stats["prezzo mancante o non in euro"] += 1
         return
 
-    section = section_of(pick(row, "gender"), f"{clean} {category}")
+    page = simplify(urllib.parse.urlparse(link or affiliate).path)
+    section = section_of(gender_text(row), f"{clean} {category} {page}")
     if base["section"] != "unisex":
-        if section not in ("unisex", base["section"]):
+        # Capo tipo solo da donna (gonne, décolleté...): basta il capo tipo.
+        if section not in ("", "unisex", base["section"]):
             stats["capo da donna nella sezione uomo"] += 1
             return
         section = base["section"]
+    elif not section:
+        # Il feed non lo dice: vale il brand se veste solo donna o solo uomo, altrimenti il capo resta fuori.
+        section = brand_sections.get(simplify(brand), "")
+        if not section:
+            stats["donna o uomo non indicato"] += 1
+            return
 
     url = link or affiliate
     store = pick(row, "store") or re.sub(r"^www\.", "", urllib.parse.urlparse(link).netloc) or brand
@@ -509,8 +566,9 @@ def handle(row, archetypes, known, stats, best):
     if metal:
         item["metal"] = metal
 
-    # Stesso capo in più taglie o negozi: resta il prezzo più basso.
+    # Stesso capo in più taglie o negozi: resta il prezzo più basso. La stessa foto è lo stesso capo.
     key = (simplify(item["brand"]), simplify(name), color_name, section)
+    key = photos.setdefault(image, key)
     if key in best:
         stats["doppioni (taglie o altri negozi)"] += 1
         if item["priceValue"] >= best[key]["priceValue"]:
@@ -530,19 +588,34 @@ def main():
     catalog = json.loads(catalog_path.read_text())
     archetypes = {i["id"]: i for i in catalog["items"] if "brand" not in i}
     known = {}
+    brand_sections = {}  # brand che vestono solo donna o solo uomo
     for b in catalog.get("brands", []):
         for alias in [b["name"]] + b.get("aka", []):
             known.setdefault(simplify(alias), b["name"])
+        if len(b.get("sections", [])) == 1:
+            brand_sections[simplify(b["name"])] = b["sections"][0]
 
     stats = collections.Counter()
     best = {}
+    photos = {}
     for number, source in enumerate(sources, 1):
         rows = 0
+        columns = []
+        genders = collections.Counter()
+        categories = collections.Counter()
         try:
             for row in read_rows(source):
                 rows += 1
-                handle(row, archetypes, known, stats, best)
+                if rows == 1:
+                    columns = [c for c in row.keys() if isinstance(c, str)]
+                genders[simplify(gender_text(row))[:40] or "(vuoto)"] += 1
+                categories[simplify(pick(row, "category"))[:60] or "(vuoto)"] += 1
+                handle(row, archetypes, known, brand_sections, stats, best, photos)
             print(f"Feed {number}: {rows} righe")
+            # Diagnosi: nomi delle colonne e valori più comuni di sesso e categoria (niente chiavi né link).
+            print(f"  colonne: {', '.join(columns)}")
+            print(f"  donna/uomo: {dict(genders.most_common(8))}")
+            print(f"  categorie: {dict(categories.most_common(12))}")
         except Exception as error:  # un feed non raggiungibile non blocca gli altri
             print(f"Feed {number} non letto del tutto ({error.__class__.__name__}: {str(error)[:80]})")
             stats["feed non letti"] += 1
@@ -570,9 +643,9 @@ def main():
             previous = json.loads(out_path.read_text()).get("items", [])
         except (ValueError, AttributeError):
             previous = []
-    if previous and len(items) < len(previous) / 2 and not force:
-        sys.exit(f"\nATTENZIONE: {len(items)} prodotti contro {len(previous)} di prima. "
-                 "Forse un feed non ha risposto: file non sostituito (usa --forza per sostituirlo).")
+    if previous and len(items) < len(previous) / 2 and stats["feed non letti"] and not force:
+        sys.exit(f"\nATTENZIONE: {len(items)} prodotti contro {len(previous)} di prima e un feed non ha risposto: "
+                 "file non sostituito (usa --forza per sostituirlo).")
     if items == previous:
         print("\nNessun cambiamento.")
         return

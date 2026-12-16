@@ -32,8 +32,16 @@ Ogni giorno GitHub Actions scarica i feed dei negozi affiliati e riscrive `prodo
 Gli indirizzi dei feed vanno nel segreto `FEED_URLS` (Settings > Secrets and variables > Actions),
 uno per riga: contengono la chiave Awin e non devono mai finire nel codice.
 Lo script tiene solo capi disponibili, con foto e prezzo in euro, e riconosce tipo di capo, colore e donna/uomo.
-Se un giorno i prodotti risultano meno della metà del giorno prima (per esempio un feed non risponde),
-il file non viene sostituito. Per provarlo a mano con un feed scaricato:
+Un capo di cui il feed non dice se è da donna o da uomo resta fuori (salvo capi tipo solo da donna o brand
+che vestono solo donna o solo uomo): niente "unisex" a caso. Lo stesso capo in più taglie diventa un solo prodotto.
+Nel log di ogni giorno ci sono le colonne del feed e i valori più comuni di sesso e categoria, per capire
+perché un capo resta fuori.
+Se un feed non risponde e i prodotti risultano meno della metà del giorno prima, il file non viene sostituito.
+
+Nell'app i prodotti dei negozi non hanno vantaggi per essere affiliati: entrano solo se rispettano sesso,
+stile, budget e palette dell'utente, al massimo uno ogni tre consigli per negozio, alternati ai capi consigliati.
+
+Per provarlo a mano con un feed scaricato:
 ```
 python3 importa_prodotti.py catalog.json prodotti.json feed.csv
 ```

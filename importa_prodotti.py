@@ -398,7 +398,7 @@ def section_of(gender, text):
 
 
 # "DOLCEVITA PLATINUM - 44", "Felpa logo (XL)", "Jeans taglia 32": la taglia non fa parte del nome.
-SIZE = r"(\d{1,3}([.,]5)?|xxs|xs|s|m|l|xl|xxl|xxxl|[2-5]xl|tu|unica|one size|taglia unica)"
+SIZE = r"(\d{1,3}([.,]5|½)?|xxs|xs|s|m|l|xl|xxl|xxxl|[2-5]xl|tu|unica|one size|taglia unica)"
 SIZE_SUFFIX = re.compile(rf"(\s*[-–|/,]\s*{SIZE}|\s*\(\s*{SIZE}\s*\)|\s+(taglia|tg\.?|size)\s*{SIZE})\s*$", re.I)
 
 

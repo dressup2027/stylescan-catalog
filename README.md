@@ -29,8 +29,10 @@ propone le modifiche come pull request. Approvandola (Merge), l'app usa il nuovo
 
 ## Prodotti veri (foto, prezzi e link)
 Ogni giorno GitHub Actions scarica i feed dei negozi affiliati e riscrive `prodotti.json`.
-Gli indirizzi dei feed vanno nel segreto `FEED_URLS` (Settings > Secrets and variables > Actions),
-uno per riga: contengono la chiave Awin e non devono mai finire nel codice.
+Gli indirizzi dei feed vanno nei segreti `FEED_URLS`, `FEED_URLS_2` e `FEED_URLS_3` (Settings > Secrets and
+variables > Actions), uno per riga: contengono la chiave Awin e non devono mai finire nel codice.
+Un segreto non si può rileggere, quindi per un feed nuovo si riempie il primo segreto libero.
+Feed in formati diversi (Google e Awin classico) non stanno nello stesso link di Create-a-Feed: un link per formato.
 Lo script tiene solo capi disponibili, con foto e prezzo in euro, e riconosce tipo di capo, colore e donna/uomo.
 Un capo di cui il feed non dice se è da donna o da uomo resta fuori (salvo capi tipo solo da donna o brand
 che vestono solo donna o solo uomo): niente "unisex" a caso. Lo stesso capo in più taglie diventa un solo prodotto.
@@ -40,7 +42,13 @@ Se un feed non risponde e i prodotti risultano meno della metà del giorno prima
 
 Gli occhiali (da sole e da vista) finiscono in `occhiali.json`, con la forma della montatura (aviator, rotondi,
 cat-eye…) e la finitura (colore, metallo, tartaruga, cristallo): li mostra la scheda Occhiali dell'app, dalla build 6.
-Un paio senza forma riconoscibile nel nome resta fuori; senza donna/uomo nel feed conta come unisex.
+La forma viene dal nome, dal modello (`product_model`), dal codice dei modelli Ray-Ban più noti (RB2140 è un
+wayfarer, RB3025 un aviator…) o da frasi della descrizione come "montatura tonda" (non "per visi tondi").
+Un paio senza forma riconoscibile resta fuori e il log ne mostra alcuni esempi; senza donna/uomo conta come unisex.
+Le misure dello stesso modello con la stessa foto diventano un paio solo. Al massimo 12 paia per forma, tipo,
+sezione e colore e 3000 in tutto, scelti a turno tra le forme.
+Nell'app "Prova in 3D" usa il modello 3D generico di DressUp con la forma e il colore del paio, non il modello
+3D del produttore: i feed non contengono modelli 3D.
 
 Nell'app i prodotti dei negozi non hanno vantaggi per essere affiliati: entrano solo se rispettano sesso,
 stile, budget e palette dell'utente, al massimo uno ogni tre consigli per negozio, alternati ai capi consigliati.

@@ -1,4 +1,4 @@
-"""Importa i prodotti veri dai feed dei negozi affiliati e scrive prodotti.json.
+"""Importa i prodotti veri dai feed dei negozi affiliati e scrive prodotti.json e occhiali.json.
 
 Ogni prodotto ha la sua foto, prezzo, colore, donna/uomo e link affiliato. Lo script:
 - legge feed CSV (anche compressi .gz o .zip) in formato Awin classico o Google/Awin "Enhanced";
@@ -9,7 +9,11 @@ Ogni prodotto ha la sua foto, prezzo, colore, donna/uomo e link affiliato. Lo sc
 - riconosce il tipo di capo (maglione, piumino, jeans, sneakers, orecchini...) dal nome
   e gli assegna stili, proporzioni e illustrazione del capo tipo corrispondente nel catalogo;
 - converte il colore scritto ("verde oliva", "navy") in un colore misurabile;
-- uniforma i nomi dei brand a quelli del catalogo (per esempio "Ralph Lauren" -> "Polo Ralph Lauren").
+- uniforma i nomi dei brand a quelli del catalogo (per esempio "Ralph Lauren" -> "Polo Ralph Lauren");
+- mette gli occhiali (da sole e da vista) in occhiali.json, accanto a prodotti.json, con la forma della
+  montatura (aviator, rotondi, cat-eye...) e la finitura (colore, metallo, tartaruga, cristallo). Un paio
+  senza forma riconoscibile resta fuori; gli occhiali senza donna/uomo nel feed contano come unisex,
+  perché le montature non hanno un taglio da donna o da uomo come i vestiti.
 
 Uso:
     python3 importa_prodotti.py catalog.json prodotti.json feed1.csv https://.../feed2.csv.gz
@@ -71,6 +75,32 @@ SKIP = re.compile(
     r"leggings|collant|set|completo|completi|tailleur|coordinato)\b")
 SKIP_EXCEPTIONS = re.compile(r"dress shirt|dress shoes?")
 KIDS = re.compile(r"\b(bambin[oaie]|kids?|junior|neonat\w*|boys?|girls?|ragazz[oaie]|infant|toddler|bebe)\b")
+
+# Occhiali: vanno in occhiali.json. Custodie, catenelle e lenti a contatto no.
+EYEWEAR = re.compile(r"\b(occhial\w*|sunglass\w*|eyeglass\w*|eyewear|spectacles?|montatur\w*|"
+                     r"optical frames?|glasses)\b")
+EYEWEAR_SKIP = re.compile(r"\b(custodi\w*|astucc\w*|cases?|catenell\w*|cordin\w*|chains?|straps?|panno|panni|"
+                          r"cloth|lenti a contatto|contact lens\w*|clip on|clip-on|spray|kit|ricambi\w*)\b")
+EYEWEAR_OPTICAL = re.compile(r"\b(da vista|vista|optical|eyeglass\w*|montatur\w*|frames?|graduat\w*)\b")
+# Forma della montatura, dalle parole più precise alle più generiche. "Wayfarer" e "Clubmaster" sono
+# marchi di Luxottica: servono solo a riconoscere la forma, nell'app la forma ha un nome generico.
+FRAME_SHAPES = [(re.compile(r"\b(" + p + r")\b"), shape) for p, shape in [
+    ("aviator\\w*|aviatore|pilot\\w*|goccia|teardrop|navigator", "aviator"),
+    ("cat ?eye|occhi di gatto|gatto|cateye", "catEye"),
+    ("browline|clubmaster|club master|clubround|club round", "browline"),
+    ("esagonal\\w*|hexagon\\w*|ottagonal\\w*|octagon\\w*|geometric\\w*", "hexagon"),
+    ("rotond\\w*|round|tond\\w*|panto\\w*|circolar\\w*|circle", "round"),
+    ("oval\\w*", "oval"),
+    ("oversize\\w*|maxi|mask|maschera|shield|butterfly|farfalla", "oversize"),
+    ("rettangol\\w*|rectang\\w*|narrow|slim", "slimRectangle"),
+    ("quadrat\\w*|squadrat\\w*|square\\w*", "square"),
+    ("wayfarer|trapezio|trapez\\w*|d frame|classic\\w*", "wayfarer"),
+]]
+FRAME_SPECIAL = [
+    (re.compile(r"\b(tartarug\w*|havana|avana|tortoise|demi|turtle)\b"), "tortoise", "Tartaruga", "#6B4423"),
+    (re.compile(r"\b(cristallo|trasparent\w*|clear|crystal|transparent)\b"), "crystal", "Cristallo", "#E8ECEF"),
+    (re.compile(r"\b(canna di fucile|gunmetal|rutenio|ruthenium)\b"), "metal", "Canna di fucile", "#55585D"),
+]
 
 # Famiglia del capo, dal sostantivo. Se nel nome ce ne sono più di una, vale quella scritta prima
 # ("Giacca camicia" è una giacca). I sostantivi deboli contano solo se manca un sostantivo forte.
@@ -471,7 +501,80 @@ def price_label(value):
     return f"{int(whole):,}".replace(",", ".") + f",{cents} €"
 
 
-def handle(row, archetypes, known, brand_sections, stats, best, photos):
+def shape_of(*texts):
+    for text in texts:
+        for pattern, shape in FRAME_SHAPES:
+            if pattern.search(text):
+                return shape
+    return None
+
+
+def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, stats, eyewear):
+    """Un paio di occhiali: forma, finitura, prezzo e link, per occhiali.json."""
+    stats_key = "occhiali: "
+    if EYEWEAR_SKIP.search(clean):
+        stats[stats_key + "accessori, non montature"] += 1
+        return
+    extra = " ".join(simplify(v) for k, v in row.items()
+                     if isinstance(k, str) and isinstance(v, str) and re.search(r"shape|forma|style|stile", k.lower()))
+    shape = shape_of(clean, extra, category, simplify(pick(row, "mpn")))
+    if not shape:
+        stats[stats_key + "forma della montatura non riconosciuta"] += 1
+        return
+    color_text = simplify(pick(row, "color"))
+    finish, color_name, hexcode, metal = "color", None, None, None
+    for text in (color_text, simplify(pick(row, "mpn")), clean):
+        special = next(((f, n, h) for p, f, n, h in FRAME_SPECIAL if p.search(text)), None)
+        if special:
+            finish, color_name, hexcode = special
+            metal = "gunmetal" if color_name == "Canna di fucile" else None
+            break
+        color_name, hexcode = color_of(text)
+        if hexcode:
+            metal = METALS.get(color_name)
+            finish = "metal" if metal else "color"
+            break
+    if not hexcode:
+        stats[stats_key + "colore non riconosciuto"] += 1
+        return
+    price, currency = parse_price(pick(row, "sale") or pick(row, "price"))
+    currency = (pick(row, "currency") or currency or "EUR").upper()
+    if not price or price <= 0 or currency != "EUR":
+        stats[stats_key + "prezzo mancante o non in euro"] += 1
+        return
+    page = simplify(urllib.parse.urlparse(link or affiliate).path)
+    section = section_of(gender_text(row), f"{clean} {category} {page}") or "unisex"
+    url = link or affiliate
+    store = pick(row, "store") or re.sub(r"^www\.", "", urllib.parse.urlparse(link).netloc) or brand
+    item = {
+        "id": "o_" + hashlib.sha1(f"{store}|{name}|{color_name}|{url}".encode()).hexdigest()[:12],
+        "shape": shape,
+        "kind": "vista" if EYEWEAR_OPTICAL.search(f"{clean} {category}") and not re.search(r"\bsole|sun", f"{clean} {category}") else "sole",
+        "section": section,
+        "name": name[:90],
+        "brand": brand or store,
+        "store": store,
+        "finish": finish,
+        "colorName": color_name,
+        "hex": hexcode,
+        "url": url,
+        "image": image,
+        "price": price_label(price),
+        "priceValue": round(price, 2),
+    }
+    if metal:
+        item["metal"] = metal
+    if affiliate:
+        item["affiliateUrl"] = affiliate
+    key = (simplify(item["brand"]), simplify(name), color_name)
+    if key in eyewear:
+        stats[stats_key + "doppioni"] += 1
+        if item["priceValue"] >= eyewear[key]["priceValue"]:
+            return
+    eyewear[key] = item
+
+
+def handle(row, archetypes, known, brand_sections, stats, best, photos, eyewear=None):
     name = without_size(re.sub(r"\s+", " ", pick(row, "name")))
     image = https(pick(row, "image"))
     link = pick(row, "link")
@@ -492,6 +595,9 @@ def handle(row, archetypes, known, brand_sections, stats, best, photos):
 
     if KIDS.search(f"{clean} {category} {simplify(pick(row, 'gender'))}"):
         stats["bambini"] += 1
+        return
+    if eyewear is not None and (EYEWEAR.search(clean) or (not family_of(clean) and EYEWEAR.search(category))):
+        handle_eyewear(row, name, clean, category, brand, image, link, affiliate, stats, eyewear)
         return
     if (SKIP.search(clean) and not SKIP_EXCEPTIONS.search(clean)) or (not family_of(clean) and SKIP.search(category)):
         stats["non abbigliamento"] += 1
@@ -602,6 +708,7 @@ def main():
     stats = collections.Counter()
     best = {}
     photos = {}
+    eyewear = {}
     for number, source in enumerate(sources, 1):
         rows = 0
         columns = []
@@ -614,7 +721,7 @@ def main():
                     columns = [c for c in row.keys() if isinstance(c, str)]
                 genders[simplify(gender_text(row))[:40] or "(vuoto)"] += 1
                 categories[simplify(pick(row, "category"))[:60] or "(vuoto)"] += 1
-                handle(row, archetypes, known, brand_sections, stats, best, photos)
+                handle(row, archetypes, known, brand_sections, stats, best, photos, eyewear)
             print(f"Feed {number}: {rows} righe")
             # Diagnosi: nomi delle colonne e valori più comuni di sesso e categoria (niente chiavi né link).
             print(f"  colonne: {', '.join(columns)}")
@@ -641,24 +748,33 @@ def main():
     for reason, count in stats.most_common():
         print(f"  {reason}: {count}")
 
+    glasses = sorted(eyewear.values(), key=lambda i: (i["shape"], i["id"]))[:MAX_TOTAL]
+    print(f"{len(glasses)} occhiali pronti. Per forma: {dict(collections.Counter(i['shape'] for i in glasses))}")
+
+    write_if_changed(out_path, items, stats, force)
+    # Gli occhiali in un file a parte: le versioni dell'app senza la vetrina degli occhiali non li leggono.
+    write_if_changed(out_path.with_name("occhiali.json"), glasses, stats, force)
+
+
+def write_if_changed(path, items, stats, force):
     previous = []
-    if out_path.exists():
+    if path.exists():
         try:
-            previous = json.loads(out_path.read_text()).get("items", [])
+            previous = json.loads(path.read_text()).get("items", [])
         except (ValueError, AttributeError):
             previous = []
     if previous and len(items) < len(previous) / 2 and stats["feed non letti"] and not force:
-        sys.exit(f"\nATTENZIONE: {len(items)} prodotti contro {len(previous)} di prima e un feed non ha risposto: "
-                 "file non sostituito (usa --forza per sostituirlo).")
-    if items == previous:
-        print("\nNessun cambiamento.")
+        sys.exit(f"\nATTENZIONE: {path.name}: {len(items)} prodotti contro {len(previous)} di prima e un feed "
+                 "non ha risposto: file non sostituito (usa --forza per sostituirlo).")
+    if items == previous and path.exists():
+        print(f"\n{path.name}: nessun cambiamento.")
         return
     data = {
         "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "items": items,
     }
-    out_path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(f"\nScritto {out_path.name} ({out_path.stat().st_size // 1024} KB)")
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"\nScritto {path.name} ({path.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

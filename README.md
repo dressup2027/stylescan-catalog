@@ -38,6 +38,10 @@ Nel log di ogni giorno ci sono le colonne del feed e i valori più comuni di ses
 perché un capo resta fuori.
 Se un feed non risponde e i prodotti risultano meno della metà del giorno prima, il file non viene sostituito.
 
+Gli occhiali (da sole e da vista) finiscono in `occhiali.json`, con la forma della montatura (aviator, rotondi,
+cat-eye…) e la finitura (colore, metallo, tartaruga, cristallo): li mostra la scheda Occhiali dell'app, dalla build 6.
+Un paio senza forma riconoscibile nel nome resta fuori; senza donna/uomo nel feed conta come unisex.
+
 Nell'app i prodotti dei negozi non hanno vantaggi per essere affiliati: entrano solo se rispettano sesso,
 stile, budget e palette dell'utente, al massimo uno ogni tre consigli per negozio, alternati ai capi consigliati.
 

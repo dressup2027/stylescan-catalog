@@ -1,4 +1,4 @@
-# Ogni giorno scarica i feed dei negozi affiliati (Awin) e aggiorna prodotti.json:
+# Ogni giorno scarica i feed dei negozi affiliati (Awin) e aggiorna prodotti.json e occhiali.json:
 # foto vere, prezzi, disponibilità e link affiliati dei prodotti consigliati dall'app.
 # Gli indirizzi dei feed contengono la chiave Awin: stanno nel segreto FEED_URLS
 # (Settings > Secrets and variables > Actions), un indirizzo per riga, mai nel codice.
@@ -37,9 +37,9 @@ jobs:
           fi
           python3 importa_prodotti.py catalog.json prodotti.json
 
-      - name: Salva prodotti.json
+      - name: Salva prodotti.json e occhiali.json
         run: |
-          git add prodotti.json 2>/dev/null || exit 0
+          git add prodotti.json occhiali.json 2>/dev/null || git add prodotti.json 2>/dev/null || exit 0
           if git diff --cached --quiet; then
             echo "Nessun cambiamento."
             exit 0

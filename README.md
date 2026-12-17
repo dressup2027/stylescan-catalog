@@ -45,7 +45,7 @@ cat-eye…) e la finitura (colore, metallo, tartaruga, cristallo): li mostra la 
 La forma viene dal nome, dal modello (`product_model`), dal codice dei modelli Ray-Ban più noti (RB2140 è un
 wayfarer, RB3025 un aviator…) o da frasi della descrizione come "montatura tonda" (non "per visi tondi").
 Un paio senza forma riconoscibile resta fuori e il log ne mostra alcuni esempi; senza donna/uomo conta come unisex.
-Le misure dello stesso modello con la stessa foto diventano un paio solo. Al massimo 12 paia per forma, tipo,
+Le misure dello stesso modello con la stessa foto diventano un paio solo. Ogni paio ha anche il suo EAN (codice a barre), quando il feed lo dà: serve per abbinarlo al modello 3D vero in archivi come Fittingbox. Al massimo 12 paia per forma, tipo,
 sezione e colore e 3000 in tutto, scelti a turno tra le forme.
 Nell'app "Prova in 3D" usa il modello 3D generico di DressUp con la forma e il colore del paio, non il modello
 3D del produttore: i feed non contengono modelli 3D.

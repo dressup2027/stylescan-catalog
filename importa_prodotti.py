@@ -102,9 +102,10 @@ FRAME_SHAPES = [(re.compile(r"\b(" + p + r")\b"), shape) for p, shape in [
     ("esagonal\\w*|hexagon\\w*|ottagonal\\w*|octagon\\w*|geometric\\w*", "hexagon"),
     ("rotond\\w*|round|tond\\w*|panto\\w*|circolar\\w*|circle", "round"),
     ("oval\\w*", "oval"),
-    ("oversize\\w*|maxi|mask|maschera|shield|butterfly|farfalla", "oversize"),
+    ("oversize\\w*|maxi|mask|maschera|shield|butterfly|farfalla|avvolgent\\w*|wrap\\w*", "oversize"),
     ("rettangol\\w*|rectang\\w*|narrow|slim", "slimRectangle"),
-    ("quadrat\\w*|squadrat\\w*|square\\w*", "square"),
+    # "Pillow": rettangolare con gli angoli morbidi, la più vicina delle nostre forme è la squadrata.
+    ("quadrat\\w*|squadrat\\w*|square\\w*|pillow", "square"),
 ]]
 # Modelli famosi che nel nome non dicono la forma: il codice Ray-Ban (RB da sole, RX da vista) basta.
 FRAME_MODELS = [(re.compile(r"\b0?r[bx] ?0?(" + codes + r")\b"), shape) for codes, shape in [

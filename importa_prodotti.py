@@ -45,6 +45,8 @@ csv.field_size_limit(10_000_000)
 HERE = pathlib.Path(__file__).resolve().parent
 MAX_PER_GROUP = 15       # prodotti per tipo di capo, sezione e colore
 MAX_TOTAL = 8000
+MAX_EYEWEAR_PER_GROUP = 12   # occhiali per forma, tipo, sezione e colore
+MAX_EYEWEAR = 3000           # occhiali.json resta leggero da scaricare all'avvio
 
 COLUMNS = {
     "name": ["product_name", "title"],
@@ -62,6 +64,8 @@ COLUMNS = {
     "stock": ["in_stock", "availability", "stock_status"],
     "ean": ["ean", "product_GTIN", "gtin", "upc", "Fashion:ean"],
     "mpn": ["mpn", "model_number", "product_model"],
+    "model": ["product_model", "model_number"],
+    "description": ["description", "product_short_description"],
 }
 
 SKIP = re.compile(
@@ -94,8 +98,20 @@ FRAME_SHAPES = [(re.compile(r"\b(" + p + r")\b"), shape) for p, shape in [
     ("oversize\\w*|maxi|mask|maschera|shield|butterfly|farfalla", "oversize"),
     ("rettangol\\w*|rectang\\w*|narrow|slim", "slimRectangle"),
     ("quadrat\\w*|squadrat\\w*|square\\w*", "square"),
-    ("wayfarer|trapezio|trapez\\w*|d frame|classic\\w*", "wayfarer"),
+    ("wayfarer|trapezio|trapez\\w*|d frame", "wayfarer"),
 ]]
+# Modelli famosi che nel nome non dicono la forma: il codice Ray-Ban (RB da sole, RX da vista) basta.
+FRAME_MODELS = [(re.compile(r"\b0?r[bx] ?0?(" + codes + r")\b"), shape) for codes, shape in [
+    ("2140|2132|4340|4105|5121", "wayfarer"),
+    ("3025|3026|3689|3625", "aviator"),
+    ("3016|5154|4246", "browline"),
+    ("3447|3647", "round"),
+    ("3548", "hexagon"),
+    ("1971", "square"),
+]]
+# Nella descrizione la forma conta solo se è detta della montatura: "forma rotonda" sì,
+# "ideale per visi tondi" no.
+SHAPE_PHRASE = re.compile(r"\b(?:forma|montatura|frame|shape)\s+((?:\w+\s+){0,2}\w+)|\b(\w+(?:\s+\w+)?)\s+(?:shape|frame)\b")
 FRAME_SPECIAL = [
     (re.compile(r"\b(tartarug\w*|havana|avana|tortoise|demi|turtle)\b"), "tortoise", "Tartaruga", "#6B4423"),
     (re.compile(r"\b(cristallo|trasparent\w*|clear|crystal|transparent)\b"), "crystal", "Cristallo", "#E8ECEF"),
@@ -509,7 +525,29 @@ def shape_of(*texts):
     return None
 
 
-def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, stats, eyewear):
+def model_shape(*texts):
+    """Forma dal codice di un modello famoso (per esempio RB2140 è un wayfarer)."""
+    for text in texts:
+        for pattern, shape in FRAME_MODELS:
+            if pattern.search(text):
+                return shape
+    return None
+
+
+def described_shape(description):
+    """Forma detta nella descrizione, solo accanto a "forma", "montatura" o "shape"."""
+    for match in SHAPE_PHRASE.finditer(simplify(description)[:3000]):
+        shape = shape_of(match.group(1) or match.group(2) or "")
+        if shape:
+            return shape
+    return None
+
+
+# Esempi di occhiali senza forma riconosciuta, per aggiungere le parole che mancano.
+UNKNOWN_SHAPES = []
+
+
+def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, stats, eyewear, photos):
     """Un paio di occhiali: forma, finitura, prezzo e link, per occhiali.json."""
     stats_key = "occhiali: "
     if EYEWEAR_SKIP.search(clean):
@@ -517,9 +555,14 @@ def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, st
         return
     extra = " ".join(simplify(v) for k, v in row.items()
                      if isinstance(k, str) and isinstance(v, str) and re.search(r"shape|forma|style|stile", k.lower()))
-    shape = shape_of(clean, extra, category, simplify(pick(row, "mpn")))
+    model = simplify(pick(row, "model"))
+    codes = f"{clean} {model} {simplify(pick(row, 'mpn'))}"
+    shape = (shape_of(clean, model, extra, category, simplify(pick(row, "mpn")))
+             or model_shape(codes) or described_shape(pick(row, "description")))
     if not shape:
         stats[stats_key + "forma della montatura non riconosciuta"] += 1
+        if len(UNKNOWN_SHAPES) < 15:
+            UNKNOWN_SHAPES.append(name[:60] + (f" [{model[:30]}]" if model else ""))
         return
     color_text = simplify(pick(row, "color"))
     finish, color_name, hexcode, metal = "color", None, None, None
@@ -566,7 +609,8 @@ def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, st
         item["metal"] = metal
     if affiliate:
         item["affiliateUrl"] = affiliate
-    key = (simplify(item["brand"]), simplify(name), color_name)
+    # Le misure dello stesso modello (50, 54...) hanno la stessa foto: è un paio solo.
+    key = photos.setdefault(("occhiali", image), (simplify(item["brand"]), simplify(name), color_name))
     if key in eyewear:
         stats[stats_key + "doppioni"] += 1
         if item["priceValue"] >= eyewear[key]["priceValue"]:
@@ -597,7 +641,7 @@ def handle(row, archetypes, known, brand_sections, stats, best, photos, eyewear=
         stats["bambini"] += 1
         return
     if eyewear is not None and (EYEWEAR.search(clean) or (not family_of(clean) and EYEWEAR.search(category))):
-        handle_eyewear(row, name, clean, category, brand, image, link, affiliate, stats, eyewear)
+        handle_eyewear(row, name, clean, category, brand, image, link, affiliate, stats, eyewear, photos)
         return
     if (SKIP.search(clean) and not SKIP_EXCEPTIONS.search(clean)) or (not family_of(clean) and SKIP.search(category)):
         stats["non abbigliamento"] += 1
@@ -748,12 +792,40 @@ def main():
     for reason, count in stats.most_common():
         print(f"  {reason}: {count}")
 
-    glasses = sorted(eyewear.values(), key=lambda i: (i["shape"], i["id"]))[:MAX_TOTAL]
+    glasses = pick_eyewear(eyewear.values(), stats)
     print(f"{len(glasses)} occhiali pronti. Per forma: {dict(collections.Counter(i['shape'] for i in glasses))}")
+    print(f"  per brand: {dict(collections.Counter(i['brand'] for i in glasses).most_common(12))}")
+    if UNKNOWN_SHAPES:
+        print("  esempi senza forma riconosciuta: " + " | ".join(UNKNOWN_SHAPES))
 
     write_if_changed(out_path, items, stats, force)
     # Gli occhiali in un file a parte: le versioni dell'app senza la vetrina degli occhiali non li leggono.
     write_if_changed(out_path.with_name("occhiali.json"), glasses, stats, force)
+
+
+def pick_eyewear(all_glasses, stats):
+    """Al massimo MAX_EYEWEAR_PER_GROUP per forma, tipo, sezione e colore, poi a turno tra forme,
+    tipi e sezioni fino a MAX_EYEWEAR: nessuna forma resta fuori perché viene dopo in ordine alfabetico."""
+    per_group = collections.Counter()
+    buckets = collections.defaultdict(list)
+    for item in sorted(all_glasses, key=lambda i: i["id"]):
+        group = (item["shape"], item["kind"], item["section"], item["colorName"])
+        if per_group[group] >= MAX_EYEWEAR_PER_GROUP:
+            stats["occhiali: oltre il limite per forma e colore"] += 1
+            continue
+        per_group[group] += 1
+        buckets[(item["shape"], item["kind"], item["section"])].append(item)
+    chosen = []
+    queues = [collections.deque(b) for _, b in sorted(buckets.items())]
+    while queues and len(chosen) < MAX_EYEWEAR:
+        for queue in list(queues):
+            if len(chosen) >= MAX_EYEWEAR:
+                break
+            chosen.append(queue.popleft())
+            if not queue:
+                queues.remove(queue)
+    stats["occhiali: oltre il limite totale"] += sum(len(q) for q in queues)
+    return sorted(chosen, key=lambda i: (i["shape"], i["id"]))
 
 
 def write_if_changed(path, items, stats, force):

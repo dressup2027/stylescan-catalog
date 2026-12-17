@@ -638,6 +638,11 @@ def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, st
         item["metal"] = metal
     if affiliate:
         item["affiliateUrl"] = affiliate
+    # Il codice a barre del paio: serve per trovare il suo modello 3D vero in archivi come quello di
+    # Fittingbox, che riconoscono le montature dei brand dall'EAN.
+    ean = re.sub(r"\D", "", pick(row, "ean"))
+    if len(ean) in (8, 12, 13, 14):
+        item["ean"] = ean
     # Le misure dello stesso modello (50, 54...) hanno la stessa foto: è un paio solo.
     key = photos.setdefault(("occhiali", image), (simplify(item["brand"]), simplify(name), color_name))
     if key in eyewear:

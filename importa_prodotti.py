@@ -83,22 +83,28 @@ KIDS = re.compile(r"\b(bambin[oaie]|kids?|junior|neonat\w*|boys?|girls?|ragazz[o
 # Occhiali: vanno in occhiali.json. Custodie, catenelle e lenti a contatto no.
 EYEWEAR = re.compile(r"\b(occhial\w*|sunglass\w*|eyeglass\w*|eyewear|spectacles?|montatur\w*|"
                      r"optical frames?|glasses)\b")
-EYEWEAR_SKIP = re.compile(r"\b(custodi\w*|astucc\w*|cases?|catenell\w*|cordin\w*|chains?|straps?|panno|panni|"
+EYEWEAR_SKIP = re.compile(r"\b(smart glasses|custodi\w*|astucc\w*|cases?|catenell\w*|cordin\w*|chains?|straps?|panno|panni|"
                           r"cloth|lenti a contatto|contact lens\w*|clip on|clip-on|spray|kit|ricambi\w*)\b")
-EYEWEAR_OPTICAL = re.compile(r"\b(da vista|vista|optical|eyeglass\w*|montatur\w*|frames?|graduat\w*)\b")
+EYEWEAR_OPTICAL = re.compile(r"\b(da vista|vista|optical|eyeglass\w*|montatur\w*|frames?|graduat\w*|"
+                             r"da lettura|reading)\b")
+# Nei nomi di Vista Expert dopo il modello vengono tipo, materiale, colori e forma:
+# "Ray - Ban Unisex Ray - Ban RX5154 CLUBMASTER 8294 Montature da vista Acetato Marrone ...".
+EYEWEAR_NAME_CUT = re.compile(r"\b(occhiali da sole|montature da vista|montatura da vista|occhiali da vista|"
+                              r"occhiali da lettura)\b", re.I)
+GENDER_WORDS = re.compile(r"\b(uomo|donna|unisex|men|women|man|woman)\b", re.I)
 # Forma della montatura, dalle parole più precise alle più generiche. "Wayfarer" e "Clubmaster" sono
 # marchi di Luxottica: servono solo a riconoscere la forma, nell'app la forma ha un nome generico.
 FRAME_SHAPES = [(re.compile(r"\b(" + p + r")\b"), shape) for p, shape in [
     ("aviator\\w*|aviatore|pilot\\w*|goccia|teardrop|navigator", "aviator"),
     ("cat ?eye|occhi di gatto|gatto|cateye", "catEye"),
     ("browline|clubmaster|club master|clubround|club round", "browline"),
+    ("wayfarer|trapezio|trapez\\w*|d frame", "wayfarer"),
     ("esagonal\\w*|hexagon\\w*|ottagonal\\w*|octagon\\w*|geometric\\w*", "hexagon"),
     ("rotond\\w*|round|tond\\w*|panto\\w*|circolar\\w*|circle", "round"),
     ("oval\\w*", "oval"),
     ("oversize\\w*|maxi|mask|maschera|shield|butterfly|farfalla", "oversize"),
     ("rettangol\\w*|rectang\\w*|narrow|slim", "slimRectangle"),
     ("quadrat\\w*|squadrat\\w*|square\\w*", "square"),
-    ("wayfarer|trapezio|trapez\\w*|d frame", "wayfarer"),
 ]]
 # Modelli famosi che nel nome non dicono la forma: il codice Ray-Ban (RB da sole, RX da vista) basta.
 FRAME_MODELS = [(re.compile(r"\b0?r[bx] ?0?(" + codes + r")\b"), shape) for codes, shape in [
@@ -545,6 +551,25 @@ def described_shape(description):
 
 # Esempi di occhiali senza forma riconosciuta, per aggiungere le parole che mancano.
 UNKNOWN_SHAPES = []
+UNKNOWN_ENDINGS = collections.Counter()
+
+
+def eyewear_brand(brand):
+    """"Ray - Ban" diventa "Ray-Ban"."""
+    return re.sub(r"\s+-\s+", "-", brand or "").strip()
+
+
+def eyewear_name(name, brands):
+    """Il nome da mostrare: il modello, senza brand, sesso, tipo, materiale e colori ripetuti altrove.
+    "Ray - Ban Unisex Ray - Ban RX5154 CLUBMASTER 8294 Montature da vista Acetato..." diventa
+    "RX5154 Clubmaster 8294"."""
+    text = EYEWEAR_NAME_CUT.split(name, maxsplit=1)[0]
+    for brand in sorted({b for b in brands if b}, key=len, reverse=True):
+        text = re.sub(r"(?<![\w])" + re.escape(brand) + r"(?![\w])", " ", text, flags=re.I)
+    text = GENDER_WORDS.sub(" ", text)
+    words = [w.capitalize() if w.isalpha() and w.isupper() and len(w) > 2 else w for w in text.split()]
+    short = " ".join(words).strip(" -·|,")
+    return short if len(short) >= 2 else name
 
 
 def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, stats, eyewear, photos):
@@ -557,12 +582,15 @@ def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, st
                      if isinstance(k, str) and isinstance(v, str) and re.search(r"shape|forma|style|stile", k.lower()))
     model = simplify(pick(row, "model"))
     codes = f"{clean} {model} {simplify(pick(row, 'mpn'))}"
-    shape = (shape_of(clean, model, extra, category, simplify(pick(row, "mpn")))
-             or model_shape(codes) or described_shape(pick(row, "description")))
+    # Il codice di un modello famoso vale più della forma generica scritta dal negozio.
+    shape = (model_shape(codes) or shape_of(clean, model, extra, category, simplify(pick(row, "mpn")))
+             or described_shape(pick(row, "description")))
     if not shape:
         stats[stats_key + "forma della montatura non riconosciuta"] += 1
         if len(UNKNOWN_SHAPES) < 15:
             UNKNOWN_SHAPES.append(name[:60] + (f" [{model[:30]}]" if model else ""))
+        # Le ultime parole del nome: lì i negozi scrivono la forma, così si vede quale parola manca.
+        UNKNOWN_ENDINGS[" ".join(clean.split()[-2:])] += 1
         return
     color_text = simplify(pick(row, "color"))
     finish, color_name, hexcode, metal = "color", None, None, None
@@ -594,8 +622,8 @@ def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, st
         "shape": shape,
         "kind": "vista" if EYEWEAR_OPTICAL.search(f"{clean} {category}") and not re.search(r"\bsole|sun", f"{clean} {category}") else "sole",
         "section": section,
-        "name": name[:90],
-        "brand": brand or store,
+        "name": eyewear_name(name, {brand, pick(row, "brand"), eyewear_brand(pick(row, "brand"))})[:90],
+        "brand": eyewear_brand(brand) or store,
         "store": store,
         "finish": finish,
         "colorName": color_name,
@@ -797,6 +825,7 @@ def main():
     print(f"  per brand: {dict(collections.Counter(i['brand'] for i in glasses).most_common(12))}")
     if UNKNOWN_SHAPES:
         print("  esempi senza forma riconosciuta: " + " | ".join(UNKNOWN_SHAPES))
+        print(f"  finali dei nomi senza forma: {dict(UNKNOWN_ENDINGS.most_common(25))}")
 
     write_if_changed(out_path, items, stats, force)
     # Gli occhiali in un file a parte: le versioni dell'app senza la vetrina degli occhiali non li leggono.

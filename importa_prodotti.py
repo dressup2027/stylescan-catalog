@@ -130,7 +130,8 @@ FRAME_SPECIAL = [
 FAMILIES = {
     "jewelry": r"orecchin\w*|collan\w*|braccial\w*|anell\w*|earrings?|necklaces?|bracelets?|bangles?|rings?|"
                r"pendants?|hoops?|ciondol\w*|cavigliera",
-    "shoes": r"scarp\w*|sneakers?|trainers?|stival\w*|boots?|mocassin\w*|loafers?|ballerin\w*|d[eé]collet[eé]|"
+    "shoes": r"scarp\w*|sneakers?|trainers?|stival\w*|tronchett\w*|polacchin\w*|stringat\w*|boots?|mocassin\w*|"
+             r"loafers?|ballerin\w*|d[eé]collet[eé]|"
              r"pumps?|derby|slingbacks?|mary jane|zepp\w*|wedges?|calzatur\w*|shoes?|anfibi|sabot|mules?",
     "jacket": r"giacc\w*|giubbott\w*|giubbin\w*|cappott\w*|piumin\w*|blazers?|trench|parka|bomber|jackets?|"
               r"coats?|overcoat|overshirt|anorak|impermeabil\w*|windbreaker|montgomery|peacoat|shacket|loden|"
@@ -165,11 +166,13 @@ RULES = {
         (r"ginocch|knee|cuissard|tall boot", "s_knee_boots"),
         (r"anfibi|combat", "s_combat"),
         (r"lavoro|work boot|worker|scarponcin", "s_work_boots"),
-        (r"(stival|boot)\w*.*(scamosciat|suede)|(scamosciat|suede)\w*.*(stival|boot)", "s_suede_boots"),
+        (r"(stival|boot|tronchett|polacchin)\w*.*(scamosciat|suede)|(scamosciat|suede)\w*.*(stival|boot|tronchett|polacchin)",
+         "s_suede_boots"),
         # "Stivali" (non "stivaletti") da donna sono alti: per l'uomo restano stivaletti.
         (r"\bstival[ei]\b(?!.*\buomo\b)", "s_knee_boots"),
         (r"carrarmato|\blug\b|lug sole|track sole", "s_lug_boots"),
-        (r"chelsea|stival|boot", "s_chelsea"),
+        # Tronchetti e polacchini sono stivaletti alla caviglia.
+        (r"chelsea|stival|boot|tronchett|polacchin", "s_chelsea"),
         (r"mocassin|loafer", "s_loafers"),
         (r"mary jane", "s_mary_jane"),
         (r"ballerin|ballet", "s_ballet"),

@@ -24,15 +24,15 @@ STYLES = [
     ("casual", "Casual", "Basici comodi: jeans, t-shirt, felpe e sneakers.", None),
     ("streetwear", "Streetwear", "Felpe oversize, cargo, sneakers e brand che escono a drop.", "Spinto dai brand giovani come Corteiz e Nude Project"),
     ("old_money", "Old money", "Lusso discreto: cashmere, polo in maglia, camicie oxford, mocassini, niente loghi.", "Maglioni con zip, trecce e quadri: il classico torna con più carattere"),
-    ("minimal", "Minimal", "Linee pulite, colori neutri, pochi capi essenziali ben fatti.", None),
+    ("minimal", "Minimal", "Linee pulite, colori neutri, pochi capi essenziali ben fatti.", "Il minimal scandinavo è la ricerca di stile più cresciuta del 2026 su Lyst (+66%)"),
     ("athleisure", "Sportivo", "Tute, felpe tecniche e sneakers da running anche fuori dalla palestra.", None),
     ("gorpcore", "Gorpcore", "Capi da montagna in città: pile tecnici, giacche impermeabili, scarpe da trail.", "Ormai diffuso, soprattutto nella moda uomo"),
-    ("preppy", "Preppy", "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.", "Il look collegiale torna anche nello streetwear"),
-    ("indie", "Indie e Y2K", "Anni 2000 e 2010: vita bassa, giacche in pelle, strati, occhiali vistosi.", "Su TikTok spopola la nostalgia del 2016"),
+    ("preppy", "Preppy", "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.", "Pinterest prevede per il 2027 il preppy da trekking: maglie rugby e gilet Fair Isle con capi da montagna"),
+    ("indie", "Indie e Y2K", "Anni 2000 e 2010: vita bassa, giacche in pelle, strati, occhiali vistosi.", "Su TikTok spopola la nostalgia del 2016 e su Lyst le ricerche Y2K sono salite del 41% nel 2026"),
     ("boho", "Boho", "Frange, suede, ruches, gonne lunghe e toni caldi.", "Suede, frange e marrone al posto del nero: i trend dell'inverno 2026-27"),
     ("elegante", "Elegante", "Blazer strutturati, cappotti lunghi, gonne longuette, décolleté.", "Cappotti redingote, trench oversize e slingback a punta"),
     ("workwear", "Workwear", "Giacche da lavoro, pantaloni in tela, stivali robusti.", None),
-    ("maximal", "Maximal", "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.", "Lo street style di Milano (settembre 2026) lascia il quiet luxury per il massimalismo: broccati, animalier, rosso"),
+    ("maximal", "Maximal", "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.", "Dallo street style di Milano a Pinterest ('Extradressed' per il 2027): broccati, animalier, paillettes e anelli vistosi"),
     ("coquette", "Romantico", "Fiocchi, pizzo, raso, ballerine e Mary Jane: femminile e delicato.", "Su TikTok è l'estetica con più visualizzazioni del 2026"),
     ("avantgarde", "Designer", "Volumi scultorei e forme sperimentali, da passerella.", None),
 ]
@@ -443,9 +443,9 @@ ITEMS = [
     ("t_cardigan", "top", "unisex", "Cardigan in maglia", "preppy boho old_money coquette", BAL_WH, None, False),
     ("t_fleece", "top", "unisex", "Pile tecnico con zip", "gorpcore athleisure", ALL, None, False),
     ("t_track", "top", "unisex", "Track top con zip", "athleisure streetwear indie", BAL_WH, None, False),
-    ("t_rugby", "top", "unisex", "Polo rugby a maniche lunghe", "preppy streetwear", BAL_WH, None, False),
+    ("t_rugby", "top", "unisex", "Polo rugby a maniche lunghe", "preppy streetwear", BAL_WH, None, True),
     ("t_football", "top", "unisex", "Maglia da calcio vintage", "streetwear indie", ALL, None, False),
-    ("t_flannel", "top", "unisex", "Camicia in flanella a quadri", "workwear indie casual", ALL, None, False),
+    ("t_flannel", "top", "unisex", "Camicia in flanella a quadri", "workwear indie casual", ALL, None, True),
     ("t_work_shirt", "top", "unisex", "Camicia in tela da lavoro", "workwear casual", ALL, None, False),
     ("t_avant_knit", "top", "unisex", "Maglione oversize destrutturato", "avantgarde minimal", BAL_WH, None, False),
     ("t_layered", "top", "women", "Top a strati in jersey", "indie casual", BAL_WH, None, True),
@@ -456,7 +456,7 @@ ITEMS = [
     # Giacche
     ("j_maxi_coat", "jacket", "unisex", "Cappotto lungo in lana", "elegante old_money minimal", ALL, None, True),
     ("j_trench", "jacket", "unisex", "Trench oversize con cintura", "old_money minimal elegante", ALL, None, True),
-    ("j_blazer", "jacket", "unisex", "Blazer strutturato", "elegante old_money minimal", BAL_WH, None, True),
+    ("j_blazer", "jacket", "unisex", "Blazer strutturato", "elegante old_money minimal", BAL_WH, None, False),
     ("j_check_blazer", "jacket", "unisex", "Blazer oversize a quadri", "preppy old_money maximal", BAL_WH, None, True),
     ("j_puffer", "jacket", "unisex", "Piumino", "gorpcore casual streetwear", ALL, None, False),
     ("j_shell", "jacket", "unisex", "Giacca impermeabile tecnica", "gorpcore athleisure", ALL, None, False),
@@ -499,11 +499,11 @@ ITEMS = [
     ("s_skate", "shoes", "unisex", "Sneakers da skate in tela", "streetwear casual indie", [], None, True),
     ("s_chunky", "shoes", "unisex", "Sneakers chunky", "streetwear indie avantgarde", [], NEUTRI_SCARPE, False),
     ("s_trail", "shoes", "unisex", "Scarpe da trail running", "gorpcore athleisure", [], None, False),
-    ("s_loafers", "shoes", "unisex", "Mocassini in pelle", "old_money preppy elegante", [], PELLE, False),
+    ("s_loafers", "shoes", "unisex", "Mocassini in pelle", "old_money preppy elegante", [], PELLE, True),
     ("s_chelsea", "shoes", "unisex", "Stivaletti chelsea", "minimal old_money casual indie workwear", [], STIVALI, False),
     ("s_combat", "shoes", "unisex", "Anfibi", "indie workwear avantgarde", [], [("nero", "#1C1C1C")], False),
     ("s_work_boots", "shoes", "unisex", "Stivali da lavoro", "workwear streetwear", [], [("grano", "#C68E3F"), ("marrone", "#6B4226")], False),
-    ("s_derby", "shoes", "unisex", "Scarpe derby", "elegante old_money", [], PELLE, False),
+    ("s_derby", "shoes", "unisex", "Scarpe derby", "elegante old_money", [], PELLE, True),
     ("s_suede_boots", "shoes", "unisex", "Stivaletti in suede", "boho", [], [("caramello", "#B5713A"), ("cioccolato", "#4A2C21")], True),
     ("s_avant", "shoes", "unisex", "Scarpe dal design sperimentale", "avantgarde", [], [("nero", "#1C1C1C"), ("panna", "#EFE8DA")], False),
     ("s_suede_shoes", "shoes", "unisex", "Mocassini in camoscio", "boho casual preppy old_money", [], None, True),
@@ -1531,6 +1531,20 @@ ART.update({
     "s_slim_sneaker": "sneaker", "s_slingback": "pump", "s_mary_jane": "flat", "s_western": "boot",
     "s_lug_boots": "boot", "g_bow": "hoops", "g_charm": "pendant",
 })
+
+# Aggiornamento del 21 dicembre 2026 (Lyst Year in Fashion 2026, Pinterest Predicts 2027, Highsnobiety).
+BRANDS += [
+    ("Kallmeyer", 4, "elegante minimal", "tjb", "w", None, True),
+    ("Conner Ives", 4, "maximal indie", "tb", "w", None, True),
+    ("mfpen", 3, "minimal workwear", "tjb", "wm", None, True),
+    ("Phoebe Philo", 4, "minimal elegante", "tjbs", "w", None, False),
+]
+ITEMS += [
+    ("b_elastic", "bottom", "unisex", "Pantaloni sartoriali con elastico in vita", "minimal elegante casual", ALL, None, True),
+    ("b_sequin", "bottom", "women", "Gonna con paillettes", "maximal indie elegante", BAL_BS, None, True),
+    ("j_m65", "jacket", "unisex", "Giacca militare M-65", "workwear indie streetwear casual", ALL, None, True),
+]
+ART.update({"b_elastic": "trousers", "b_sequin": "skirt", "j_m65": "jacket"})
 
 # Brand che vestono lo stile Romantico (coquette).
 COQUETTE = {"Miu Miu", "Ganni", "Rouje", "Self-Portrait", "Reformation", "& Other Stories", "Chloé", "Repetto",

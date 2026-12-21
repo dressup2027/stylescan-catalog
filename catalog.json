@@ -41,7 +41,9 @@
     {
       "id": "minimal",
       "name": "Minimal",
-      "description": "Linee pulite, colori neutri, pochi capi essenziali ben fatti."
+      "description": "Linee pulite, colori neutri, pochi capi essenziali ben fatti.",
+      "trend": "Il minimal scandinavo è la ricerca di stile più cresciuta del 2026 su Lyst (+66%)",
+      "hot": true
     },
     {
       "id": "athleisure",
@@ -59,14 +61,14 @@
       "id": "preppy",
       "name": "Preppy",
       "description": "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.",
-      "trend": "Il look collegiale torna anche nello streetwear",
+      "trend": "Pinterest prevede per il 2027 il preppy da trekking: maglie rugby e gilet Fair Isle con capi da montagna",
       "hot": true
     },
     {
       "id": "indie",
       "name": "Indie e Y2K",
       "description": "Anni 2000 e 2010: vita bassa, giacche in pelle, strati, occhiali vistosi.",
-      "trend": "Su TikTok spopola la nostalgia del 2016",
+      "trend": "Su TikTok spopola la nostalgia del 2016 e su Lyst le ricerche Y2K sono salite del 41% nel 2026",
       "hot": true
     },
     {
@@ -92,7 +94,7 @@
       "id": "maximal",
       "name": "Maximal",
       "description": "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.",
-      "trend": "Lo street style di Milano (settembre 2026) lascia il quiet luxury per il massimalismo: broccati, animalier, rosso",
+      "trend": "Dallo street style di Milano a Pinterest ('Extradressed' per il 2027): broccati, animalier, paillettes e anelli vistosi",
       "hot": true
     },
     {
@@ -1290,7 +1292,11 @@
     {"name": "Morellato", "tier": 1, "styles": ["casual"], "categories": ["jewelry"], "sections": ["women", "men"]},
     {"name": "Ottaviani", "tier": 1, "styles": ["boho"], "categories": ["jewelry"], "sections": ["women"]},
     {"name": "Marlù", "tier": 1, "styles": ["boho"], "categories": ["jewelry"], "sections": ["women"]},
-    {"name": "Kidult", "tier": 1, "styles": ["casual"], "categories": ["jewelry"], "sections": ["women", "men"]}
+    {"name": "Kidult", "tier": 1, "styles": ["casual"], "categories": ["jewelry"], "sections": ["women", "men"]},
+    {"name": "Kallmeyer", "tier": 4, "styles": ["elegante", "minimal"], "categories": ["top", "jacket", "bottom"], "sections": ["women"], "niche": true},
+    {"name": "Conner Ives", "tier": 4, "styles": ["maximal", "indie"], "categories": ["top", "bottom"], "sections": ["women"], "niche": true},
+    {"name": "mfpen", "tier": 3, "styles": ["minimal", "workwear"], "categories": ["top", "jacket", "bottom"], "sections": ["women", "men"], "niche": true},
+    {"name": "Phoebe Philo", "tier": 4, "styles": ["minimal", "elegante"], "categories": ["top", "jacket", "bottom", "shoes"], "sections": ["women"]}
   ],
   "items": [
     {"id": "t_tee", "target": "top", "section": "unisex", "name": "T-shirt in cotone", "styles": ["casual", "minimal", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "tshirt"},
@@ -1306,9 +1312,9 @@
     {"id": "t_cardigan", "target": "top", "section": "unisex", "name": "Cardigan in maglia", "styles": ["preppy", "boho", "old_money", "coquette"], "fits": ["balanced", "wide_hips"], "art": "cardigan"},
     {"id": "t_fleece", "target": "top", "section": "unisex", "name": "Pile tecnico con zip", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "zip"},
     {"id": "t_track", "target": "top", "section": "unisex", "name": "Track top con zip", "styles": ["athleisure", "streetwear", "indie"], "fits": ["balanced", "wide_hips"], "art": "zip"},
-    {"id": "t_rugby", "target": "top", "section": "unisex", "name": "Polo rugby a maniche lunghe", "styles": ["preppy", "streetwear"], "fits": ["balanced", "wide_hips"], "art": "polo"},
+    {"id": "t_rugby", "target": "top", "section": "unisex", "name": "Polo rugby a maniche lunghe", "styles": ["preppy", "streetwear"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "polo"},
     {"id": "t_football", "target": "top", "section": "unisex", "name": "Maglia da calcio vintage", "styles": ["streetwear", "indie"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "tshirt"},
-    {"id": "t_flannel", "target": "top", "section": "unisex", "name": "Camicia in flanella a quadri", "styles": ["workwear", "indie", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "shirt"},
+    {"id": "t_flannel", "target": "top", "section": "unisex", "name": "Camicia in flanella a quadri", "styles": ["workwear", "indie", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "shirt"},
     {"id": "t_work_shirt", "target": "top", "section": "unisex", "name": "Camicia in tela da lavoro", "styles": ["workwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "shirt"},
     {"id": "t_avant_knit", "target": "top", "section": "unisex", "name": "Maglione oversize destrutturato", "styles": ["avantgarde", "minimal"], "fits": ["balanced", "wide_hips"], "art": "sweater"},
     {"id": "t_layered", "target": "top", "section": "women", "name": "Top a strati in jersey", "styles": ["indie", "casual"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "tshirt"},
@@ -1318,7 +1324,7 @@
     {"id": "t_animal", "target": "top", "section": "unisex", "name": "Maglia con stampa animalier", "styles": ["maximal", "indie"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "maculato", "hex": "#8B5A2B"}, {"name": "stampa cerbiatto", "hex": "#9C6B43"}], "trend": true, "art": "tshirt"},
     {"id": "j_maxi_coat", "target": "jacket", "section": "unisex", "name": "Cappotto lungo in lana", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "coat"},
     {"id": "j_trench", "target": "jacket", "section": "unisex", "name": "Trench oversize con cintura", "styles": ["old_money", "minimal", "elegante"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "coat"},
-    {"id": "j_blazer", "target": "jacket", "section": "unisex", "name": "Blazer strutturato", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blazer"},
+    {"id": "j_blazer", "target": "jacket", "section": "unisex", "name": "Blazer strutturato", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "wide_hips"], "art": "blazer"},
     {"id": "j_check_blazer", "target": "jacket", "section": "unisex", "name": "Blazer oversize a quadri", "styles": ["preppy", "old_money", "maximal"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blazer"},
     {"id": "j_puffer", "target": "jacket", "section": "unisex", "name": "Piumino", "styles": ["gorpcore", "casual", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "puffer"},
     {"id": "j_shell", "target": "jacket", "section": "unisex", "name": "Giacca impermeabile tecnica", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "jacket"},
@@ -1359,11 +1365,11 @@
     {"id": "s_skate", "target": "shoes", "section": "unisex", "name": "Sneakers da skate in tela", "styles": ["streetwear", "casual", "indie"], "trend": true, "art": "sneaker"},
     {"id": "s_chunky", "target": "shoes", "section": "unisex", "name": "Sneakers chunky", "styles": ["streetwear", "indie", "avantgarde"], "colors": [{"name": "bianco", "hex": "#F4F4F0"}, {"name": "panna", "hex": "#EFE8DA"}, {"name": "nero", "hex": "#1C1C1C"}], "art": "sneaker"},
     {"id": "s_trail", "target": "shoes", "section": "unisex", "name": "Scarpe da trail running", "styles": ["gorpcore", "athleisure"], "art": "sneaker"},
-    {"id": "s_loafers", "target": "shoes", "section": "unisex", "name": "Mocassini in pelle", "styles": ["old_money", "preppy", "elegante"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "art": "loafer"},
+    {"id": "s_loafers", "target": "shoes", "section": "unisex", "name": "Mocassini in pelle", "styles": ["old_money", "preppy", "elegante"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true, "art": "loafer"},
     {"id": "s_chelsea", "target": "shoes", "section": "unisex", "name": "Stivaletti chelsea", "styles": ["minimal", "old_money", "casual", "indie", "workwear"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "camoscio", "hex": "#A67B5B"}], "art": "boot"},
     {"id": "s_combat", "target": "shoes", "section": "unisex", "name": "Anfibi", "styles": ["indie", "workwear", "avantgarde"], "colors": [{"name": "nero", "hex": "#1C1C1C"}], "art": "boot"},
     {"id": "s_work_boots", "target": "shoes", "section": "unisex", "name": "Stivali da lavoro", "styles": ["workwear", "streetwear"], "colors": [{"name": "grano", "hex": "#C68E3F"}, {"name": "marrone", "hex": "#6B4226"}], "art": "boot"},
-    {"id": "s_derby", "target": "shoes", "section": "unisex", "name": "Scarpe derby", "styles": ["elegante", "old_money"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "art": "loafer"},
+    {"id": "s_derby", "target": "shoes", "section": "unisex", "name": "Scarpe derby", "styles": ["elegante", "old_money"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true, "art": "loafer"},
     {"id": "s_suede_boots", "target": "shoes", "section": "unisex", "name": "Stivaletti in suede", "styles": ["boho"], "colors": [{"name": "caramello", "hex": "#B5713A"}, {"name": "cioccolato", "hex": "#4A2C21"}], "trend": true, "art": "boot"},
     {"id": "s_avant", "target": "shoes", "section": "unisex", "name": "Scarpe dal design sperimentale", "styles": ["avantgarde"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "panna", "hex": "#EFE8DA"}], "art": "boot"},
     {"id": "s_suede_shoes", "target": "shoes", "section": "unisex", "name": "Mocassini in camoscio", "styles": ["boho", "casual", "preppy", "old_money"], "trend": true, "art": "loafer"},
@@ -1412,6 +1418,9 @@
     {"id": "s_western", "target": "shoes", "section": "unisex", "name": "Stivali western", "styles": ["boho", "indie", "maximal"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "camoscio", "hex": "#A67B5B"}], "trend": true, "art": "boot"},
     {"id": "s_lug_boots", "target": "shoes", "section": "unisex", "name": "Stivali con suola carrarmato", "styles": ["streetwear", "workwear", "minimal", "indie"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}], "trend": true, "art": "boot"},
     {"id": "g_bow", "target": "jewelry", "section": "women", "name": "Orecchini con fiocco", "styles": ["coquette", "elegante"], "trend": true, "art": "hoops"},
-    {"id": "g_charm", "target": "jewelry", "section": "unisex", "name": "Collana con charm", "styles": ["indie", "boho", "maximal"], "trend": true, "art": "pendant"}
+    {"id": "g_charm", "target": "jewelry", "section": "unisex", "name": "Collana con charm", "styles": ["indie", "boho", "maximal"], "trend": true, "art": "pendant"},
+    {"id": "b_elastic", "target": "bottom", "section": "unisex", "name": "Pantaloni sartoriali con elastico in vita", "styles": ["minimal", "elegante", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "trousers"},
+    {"id": "b_sequin", "target": "bottom", "section": "women", "name": "Gonna con paillettes", "styles": ["maximal", "indie", "elegante"], "fits": ["balanced", "broad_shoulders"], "trend": true, "art": "skirt"},
+    {"id": "j_m65", "target": "jacket", "section": "unisex", "name": "Giacca militare M-65", "styles": ["workwear", "indie", "streetwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "jacket"}
   ]
 }

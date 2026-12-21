@@ -4,7 +4,9 @@ Simula i consigli dell'app per ogni combinazione di stagione, donna/uomo, stile,
 con la stessa logica di StyleStore.swift, e verifica che:
 - il file sia valido e completo (stili, brand, capi, stagioni, negozi);
 - ogni stile e ogni brand usati esistano;
-- in ogni categoria escano almeno 2 capi.
+- in ogni categoria escano almeno 2 capi;
+- ogni capo tipo abbia la formalità [min, max] da 1 a 5;
+- escano outfit completi e coerenti (formalità, stile) anche per ogni occasione.
 
 Uso:  python3 verifica_catalogo.py [catalog.json]
 Esce con codice 1 se qualcosa non va.
@@ -44,6 +46,90 @@ def serves(brand, item, user):
 
 PREFERRED_QUOTA = 8
 
+# --- Occasioni (come Occasion e OccasionFit in Model/DailyOutfit.swift) ---
+OCC_RANGE = {"work": (3, 4), "evening": (3, 5), "ceremony": (4, 5), "sport": (1, 2), "relax": (1, 3)}
+OCC_IDEAL = {
+    "work": {"t_cashmere", "t_vneck", "t_knit_polo", "t_knit_polo_zip", "t_oxford", "t_poplin", "t_turtleneck",
+             "t_cardigan", "t_zip_knit", "t_stripe_shirt", "t_ruffle", "t_cable",
+             "b_tailored", "b_slim_trousers", "b_wide", "b_chino", "b_midi", "b_pleated", "b_culottes", "b_check",
+             "b_straight", "b_corduroy",
+             "s_loafers", "s_derby", "s_chelsea", "s_ballet", "s_pumps", "s_slingback", "s_mary_jane",
+             "s_suede_shoes", "s_leather_sneakers", "s_knee_boots",
+             "j_blazer", "j_check_blazer", "j_maxi_coat", "j_trench", "j_quilted", "j_knit_coat", "j_tweed",
+             "j_redingote", "j_bonton", "j_funnel", "j_barn",
+             "g_pearl_studs", "g_pendant", "g_hoops", "g_cuff", "g_signet"},
+    "evening": {"t_lace", "t_ruffle", "t_brocade", "t_bow_top", "t_sheer_layer", "t_poplin", "t_cashmere",
+                "t_turtleneck", "t_animal", "t_layered", "t_stripe_shirt",
+                "b_leather", "b_satin_skirt", "b_mini", "b_midi", "b_wide", "b_tailored", "b_slim_trousers",
+                "b_palazzo_jeans", "b_straight", "b_barrel", "b_culottes", "b_maxi_ruffle",
+                "s_pumps", "s_slingback", "s_knee_boots", "s_mary_jane", "s_chelsea", "s_western", "s_wedge",
+                "s_loafers", "s_ballet", "s_derby",
+                "j_leather", "j_blazer", "j_leather_trench", "j_faux_fur", "j_leopard", "j_brocade_coat",
+                "j_redingote", "j_tweed", "j_trench", "j_maxi_coat", "j_bonton",
+                "g_hoops", "g_chain", "g_pendant", "g_cuff", "g_signet", "g_pearl_studs", "g_pearl_necklace",
+                "g_tennis", "g_stack", "g_chunky", "g_bow", "g_charm"},
+    "ceremony": {"t_poplin", "t_turtleneck", "t_lace", "t_brocade", "t_ruffle", "t_bow_top",
+                 "b_tailored", "b_slim_trousers", "b_midi", "b_satin_skirt", "b_wide", "b_culottes",
+                 "s_derby", "s_pumps", "s_slingback", "s_loafers",
+                 "j_blazer", "j_redingote", "j_bonton", "j_tweed", "j_maxi_coat", "j_brocade_coat",
+                 "g_pearl_studs", "g_pearl_necklace", "g_tennis", "g_bow", "g_pendant", "g_cuff"},
+    "sport": {"t_hoodie", "t_sweat", "t_fleece", "t_track", "t_tee", "t_heavy_tee", "t_football",
+              "b_sweatpants", "b_trek",
+              "s_retro_runner", "s_trail", "s_chunky", "s_slim_sneaker", "s_leather_sneakers", "s_skate",
+              "j_shell", "j_puffer", "j_bomber"},
+    "relax": {"t_tee", "t_tee_boxy", "t_heavy_tee", "t_hoodie", "t_sweat", "t_cardigan", "t_fleece", "t_layered",
+              "t_flannel", "t_cable", "t_rugby", "t_football", "t_track",
+              "b_sweatpants", "b_straight", "b_baggy", "b_barrel", "b_cargo", "b_carpenter", "b_chino",
+              "b_corduroy", "b_utility",
+              "s_leather_sneakers", "s_retro_runner", "s_skate", "s_chunky", "s_slim_sneaker", "s_trail",
+              "s_ballet", "s_suede_shoes",
+              "j_denim", "j_bomber", "j_puffer", "j_quilted", "j_corduroy", "j_knit_coat", "j_work", "j_varsity",
+              "j_shell", "j_suede_trucker", "j_barn"},
+}
+OCC_AVOID = {
+    "work": {"t_hoodie", "t_track", "t_football", "t_tee_boxy", "t_animal", "t_sheer_layer", "t_fleece",
+             "b_sweatpants", "b_trek", "b_cargo", "b_lowrise", "b_mini", "b_baggy", "b_utility",
+             "s_trail", "s_chunky", "s_skate", "s_retro_runner", "s_combat",
+             "j_varsity", "j_faux_fur", "g_chunky", "b_sequin"},
+    "evening": {"t_hoodie", "t_sweat", "t_track", "t_fleece", "t_football", "t_work_shirt",
+                "b_sweatpants", "b_trek", "b_cargo", "b_carpenter",
+                "s_trail", "s_retro_runner", "s_work_boots",
+                "j_shell", "j_work"},
+    "ceremony": {"t_animal", "t_sheer_layer", "b_leather", "b_mini", "j_leopard", "j_military", "j_faux_fur",
+                 "g_chunky", "g_chain", "g_charm"},
+    "sport": {"t_poplin", "t_lace", "t_ruffle", "t_brocade", "t_bow_top", "t_sheer_layer", "t_cashmere",
+              "t_turtleneck", "t_knit_polo", "t_knit_polo_zip", "t_oxford", "t_stripe_shirt", "t_bow_cardigan",
+              "b_tailored", "b_slim_trousers", "b_midi", "b_satin_skirt", "b_mini", "b_pleated", "b_maxi_ruffle",
+              "b_leather", "b_wide", "b_culottes", "b_palazzo_jeans", "b_wrap_skirt", "b_check", "b_corduroy",
+              "s_loafers", "s_derby", "s_pumps", "s_slingback", "s_knee_boots", "s_mary_jane", "s_ballet",
+              "s_suede_shoes", "s_wedge", "s_western", "s_suede_boots", "s_chelsea",
+              "j_blazer", "j_check_blazer", "j_maxi_coat", "j_trench", "j_redingote", "j_bonton", "j_tweed",
+              "j_brocade_coat", "j_leather_trench", "j_faux_fur", "j_leopard"},
+    "relax": {"t_lace", "t_brocade", "t_bow_top", "t_sheer_layer",
+              "b_satin_skirt", "b_leather", "b_slim_trousers",
+              "s_pumps", "s_slingback", "s_knee_boots",
+              "j_blazer", "j_redingote", "j_brocade_coat", "j_bonton",
+              "g_tennis", "g_pearl_necklace", "b_sequin"},
+}
+# Contrasto naturale di ogni stagione (0 = tutto sfumato, 1 = bianco e nero), come OutfitMaker.contrast.
+SEASON_CONTRAST = {"light_spring": 0.35, "warm_spring": 0.5, "bright_spring": 0.75, "light_summer": 0.25,
+                   "cool_summer": 0.4, "soft_summer": 0.25, "soft_autumn": 0.3, "warm_autumn": 0.5,
+                   "deep_autumn": 0.65, "deep_winter": 0.8, "cool_winter": 0.75, "bright_winter": 0.85,
+                   "spring": 0.5, "summer": 0.3, "autumn": 0.5, "winter": 0.8}
+
+
+def occ_level(item, occ):
+    """2 perfetto, 1 va bene, 0 da evitare: come OccasionFit.level, più la formalità del capo."""
+    if occ == "sport" and item["target"] == "jewelry":
+        return 0
+    kind = item.get("kind") or item["id"]
+    level = 2 if kind in OCC_IDEAL[occ] else (0 if kind in OCC_AVOID[occ] else 1)
+    form = item.get("formality")
+    lo, hi = OCC_RANGE[occ]
+    if level and form and (form[1] < lo or form[0] > hi):
+        level = 0
+    return level
+
 
 def key(text):
     import unicodedata
@@ -51,8 +137,9 @@ def key(text):
     return "".join(ch for ch in t if ch.isalnum())
 
 
-def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
-    """Come StyleStore.recommendations: prima i brand preferiti (fino a 8 capi), poi brand simili."""
+def recommend(cat, season, shape, user, styles, budget, preferred, per=3, occasion=None):
+    """Come StyleStore.recommendations: prima i brand preferiti (fino a 8 capi), poi brand simili.
+    Con un'occasione, solo i capi adatti (e prima quelli perfetti)."""
     info = cat["seasons"][season]
     pal = [(s["name"], lab(s["hex"])) for s in info["best"]]
     avoid = [lab(s["hex"]) for s in info["avoid"]]
@@ -75,7 +162,8 @@ def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
         return pts
 
     for tgt in TARGETS:
-        allt = [i for i in cat["items"] if i["target"] == tgt and includes(user, i["section"])]
+        allt = [i for i in cat["items"] if i["target"] == tgt and includes(user, i["section"])
+                and (occasion is None or occ_level(i, occasion) >= 1)]
 
         def scored(items):
             res = []
@@ -88,6 +176,8 @@ def recommend(cat, season, shape, user, styles, budget, preferred, per=3):
                     adj -= 8
                 adj -= 3 * len(us & set(i.get("styles", [])))
                 adj -= 2 * len(bs & set(i.get("styles", [])))
+                if occasion and occ_level(i, occasion) == 2:
+                    adj -= 6
                 if tgt == "jewelry":
                     opts = [(0, METAL[m]) for m in info["metals"]]
                 elif "colors" in i or "hex" in i:
@@ -194,13 +284,22 @@ METAL_HEX = {"Oro giallo": "#C9A24B", "Argento": "#C0C4CC", "Oro rosa": "#D79B8A
 METAL_OF = {"Oro": "gold", "Oro giallo": "gold", "Argento": "silver", "Oro rosa": "rose"}
 
 
-def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
-    """Outfit completi dai capi consigliati: maglia + pantaloni o gonna + scarpe, poi giacca e gioiello."""
+JEANS = {"b_straight", "b_baggy", "b_lowrise", "b_palazzo_jeans", "b_barrel"}
+LOOSE_STYLES = {"streetwear", "avantgarde"}
+
+
+def looks(cat, season, shape, styles, res, count=6, penalty=1.2, occasion=None):
+    """Outfit completi dai capi consigliati: maglia + pantaloni o gonna + scarpe, poi giacca e gioiello.
+    Come OutfitMaker: capi dello stesso livello di eleganza e con uno stile in comune (se no l'outfit
+    si propone solo se non c'è altro), contrasto tra sopra e sotto vicino a quello della stagione,
+    niente capo oversize con pantaloni ampi (tranne streetwear e designer), scarpe che riprendono un colore."""
     info = cat["seasons"][season]
     pal = [lab(s["hex"]) for s in info["best"]]
     avoid = [lab(s["hex"]) for s in info["avoid"]]
     hexes = {s["name"]: s["hex"] for s in info["best"]}
     arche = {i["id"]: i for i in cat["items"] if not i.get("brand")}
+    contrast = SEASON_CONTRAST.get(season)
+    occ = OCC_RANGE.get(occasion)
     us = set(styles)
     pieces = []
     for tgt, prods in res.items():
@@ -208,17 +307,30 @@ def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
             fixed = {c["name"]: c["hex"] for c in item.get("colors") or []}
             hx = fixed.get(col) or hexes.get(col) or METAL_HEX.get(col) or item.get("hex") or "#888888"
             L = lab(hx)
-            base = arche.get(item["id"], {})
-            pieces.append(dict(id=f"{item['id']}|{col}|{brand}", target=tgt, color=col or "", lab=L,
-                               neutral=(col in NEUTRAL) or math.hypot(L[1], L[2]) < 14,
+            base = arche.get(item.get("kind") or item["id"], {})
+            form = base.get("formality")
+            pieces.append(dict(id=f"{item['id']}|{col}|{brand}", kind=base.get("id"), target=tgt, color=col or "",
+                               lab=L, neutral=(col in NEUTRAL) or math.hypot(L[1], L[2]) < 14,
                                dist=min(math.dist(p, L) for p in pal) if pal else None,
                                avoided=any(math.dist(a, L) < 12 for a in avoid),
                                styles=set(base.get("styles", [])), fits=base.get("fits") or [],
-                               section=item.get("section")))
+                               section=item.get("section"), volume=base.get("volume"),
+                               lo=form[0] if form else 0, hi=form[1] if form else 9,
+                               ideal=bool(occasion and base and occ_level(base, occasion) == 2)))
 
     def compatible(ps):
         secs = {p["section"] for p in ps if p["section"]}
         return not ("women" in secs and "men" in secs)
+
+    def span(ps):
+        lo, hi = max(p["lo"] for p in ps), min(p["hi"] for p in ps)
+        if occ:
+            lo, hi = max(lo, occ[0]), min(hi, occ[1])
+        return lo, hi
+
+    def same_level(ps):
+        lo, hi = span(ps)
+        return lo <= hi
 
     def ccost(p, w):
         if p["avoided"]:
@@ -234,6 +346,10 @@ def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
     def hue(L):
         return math.degrees(math.atan2(L[2], L[1]))
 
+    def hue_gap(a, b):
+        d = abs(hue(a["lab"]) - hue(b["lab"])) % 360
+        return min(d, 360 - d)
+
     def harmony(ps):
         bright = [p for p in ps if not p["neutral"]]
         if len(bright) == 0:
@@ -241,8 +357,7 @@ def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
         if len(bright) == 1:
             return -0.2
         if len(bright) == 2:
-            d = abs(hue(bright[0]["lab"]) - hue(bright[1]["lab"])) % 360
-            d = min(d, 360 - d)
+            d = hue_gap(bright[0], bright[1])
             if d < 35:
                 return -0.1
             if abs(d - 180) < 35:
@@ -256,22 +371,52 @@ def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
             sh &= s["styles"]
         return sh
 
+    def same_style(t, b, s):
+        if t["styles"] and b["styles"] and not (t["styles"] & b["styles"]):
+            return False
+        clothes = t["styles"] | b["styles"]
+        return not (s["styles"] and clothes and not (s["styles"] & clothes))
+
     def scost(t, b, s):
         c = 0.0
-        if t["styles"] and b["styles"] and not (t["styles"] & b["styles"]):
-            c += 0.8
-        clothes = t["styles"] | b["styles"]
-        if s["styles"] and clothes and not (s["styles"] & clothes):
-            c += 0.5
         if shared(t, b, s):
             c -= 0.3
+            if shared(t, b, s) & us:
+                c -= 0.15
         c -= 0.15 * sum(1 for p in (t, b, s) if us & p["styles"])
         return c
+
+    def contrast_cost(t, b):
+        if contrast is None:
+            return 0
+        c = min(abs(t["lab"][0] - b["lab"][0]) / 70, 1)
+        return 0.5 * abs(c - contrast)
+
+    def shape_cost(t, b, s):
+        if t["volume"] == "oversize" and b["volume"] == "wide" and not (shared(t, b, s) & LOOSE_STYLES):
+            return 0.4
+        if t["volume"] == "oversize" and b["volume"] == "slim":
+            return -0.1
+        return 0
+
+    def face(t, b):
+        """Il colore acceso va vicino al viso: maglia neutra e pantaloni accesi costano un po' di più."""
+        return 0.2 if t["neutral"] and not b["neutral"] else 0
+
+    def echo(t, b, s):
+        if s["neutral"]:
+            return 0
+        bright = [p for p in (t, b) if not p["neutral"]]
+        return -0.15 if any(hue_gap(s, p) < 25 for p in bright) else 0
 
     def fcost(ps):
         if shape == "unknown":
             return 0
         return sum(0.4 for p in ps if p["fits"] and shape not in p["fits"])
+
+    def ideal(ps):
+        """I capi perfetti per l'occasione (scarpe da ufficio al lavoro) vengono prima."""
+        return -0.2 * sum(1 for p in ps if p["ideal"])
 
     def best(ps):
         return ps if len(ps) <= 30 else sorted(ps, key=lambda p: ccost(p, 1))[:30]
@@ -281,16 +426,21 @@ def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
     shoes = best([p for p in pieces if p["target"] == "shoes"])
     jackets = [p for p in pieces if p["target"] == "jacket"]
     jewels = [p for p in pieces if p["target"] == "jewelry"]
-    cands, loud = [], []
+    cands, loud, weak = [], [], []
     for t in tops:
         for b in bottoms:
             for s in shoes:
                 if not compatible((t, b, s)):
                     continue
-                cost = ccost(t, 1.2) + ccost(b, 0.7) + ccost(s, 0.4) + harmony((t, b, s)) + scost(t, b, s) + fcost((t, b))
+                cost = (ccost(t, 1.2) + ccost(b, 0.7) + ccost(s, 0.4) + harmony((t, b, s)) + scost(t, b, s)
+                        + fcost((t, b)) + contrast_cost(t, b) + shape_cost(t, b, s) + echo(t, b, s)
+                        + ideal((t, b, s)) + face(t, b))
                 bright = sum(1 for p in (t, b, s) if not p["neutral"])
-                (cands if bright <= 2 else loud).append((cost, t, b, s))
-    cands = cands or loud
+                if not (same_level((t, b, s)) and same_style(t, b, s)):
+                    weak.append((cost, t, b, s))
+                else:
+                    (cands if bright <= 2 else loud).append((cost, t, b, s))
+    cands = cands or loud or weak
     uses, chosen = collections.Counter(), []
     while len(chosen) < count and cands:
         k = min(range(len(cands)), key=lambda n: cands[n][0] + penalty * sum(uses[p["id"]] for p in cands[n][1:]))
@@ -303,9 +453,8 @@ def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
     for cost, t, b, s in chosen:
         def jcost(j):
             c = ccost(j, 1.0) + harmony((j, t, b, s))
-            clothes = t["styles"] | b["styles"]
-            if j["styles"] and clothes and not (j["styles"] & clothes):
-                c += 0.5
+            if j["kind"] == "j_denim" and b["kind"] in JEANS:
+                c += 0.8
             return c + fcost((j,)) + penalty * extra[j["id"]]
 
         def rank(j):
@@ -313,16 +462,20 @@ def looks(cat, season, shape, styles, res, count=6, penalty=1.2):
             r = len(metals) + 1 if m is None else (metals.index(m) if m in metals else len(metals) + 2)
             return r + penalty * extra[j["id"]]
 
-        calm = [j for j in jackets if compatible((t, b, s, j))
+        clothes = t["styles"] | b["styles"]
+        calm = [j for j in jackets if compatible((t, b, s, j)) and same_level((t, b, s, j))
+                and not (j["styles"] and clothes and not (j["styles"] & clothes))
                 and sum(1 for p in (t, b, s, j) if not p["neutral"]) <= 2]
         jk = min(calm, key=jcost, default=None)
-        jw = min((j for j in jewels if compatible((t, b, s, j))), key=rank, default=None)
+        fine = [] if occasion == "sport" else [j for j in jewels if compatible((t, b, s, j)) and same_level((t, b, s, j))]
+        jw = min(fine, key=rank, default=None)
         for x in (jk, jw):
             if x:
                 extra[x["id"]] += 1
         out.append(dict(top=t, bottom=b, shoes=s, jacket=jk, jewel=jw, cost=cost,
                         accents=sum(1 for p in (t, b, s, jk) if p and not p["neutral"]),
-                        avoided=any(p["avoided"] for p in (t, b, s, jk) if p)))
+                        avoided=any(p["avoided"] for p in (t, b, s, jk) if p),
+                        coherent=same_level((t, b, s)) and same_style(t, b, s)))
     return out
 
 
@@ -364,6 +517,13 @@ def main():
             errors.append(f"capo {i['id']}: categoria non valida")
         if set(i.get("styles", [])) - style_ids:
             errors.append(f"capo {i['id']}: stili inesistenti")
+        if not i.get("brand"):
+            form = i.get("formality")
+            if not (isinstance(form, list) and len(form) == 2 and all(isinstance(n, int) for n in form)
+                    and 1 <= form[0] <= form[1] <= 5):
+                errors.append(f"capo {i['id']}: formalità mancante o non valida (serve [min, max] da 1 a 5)")
+            if i.get("volume") not in (None, "oversize", "wide", "slim"):
+                errors.append(f"capo {i['id']}: volume non valido")
     for season in ("light_spring", "warm_spring", "bright_spring", "light_summer", "cool_summer", "soft_summer",
                    "soft_autumn", "warm_autumn", "deep_autumn", "deep_winter", "cool_winter", "bright_winter",
                    "spring", "summer", "autumn", "winter"):
@@ -373,7 +533,8 @@ def main():
         errors.append("manca il negozio 'web' per la ricerca online")
 
     thin, runs, many = [], 0, collections.defaultdict(list)
-    look_runs, no_looks, look_counts, loud, mixed = 0, [], [], 0, 0
+    look_runs, no_looks, look_counts, loud, mixed, weak = 0, [], [], 0, 0, 0
+    occ_runs, occ_empty, occ_weak, occ_counts = 0, [], 0, collections.defaultdict(list)
     if not errors:
         for season in cat["seasons"]:
             for user in ("women", "men", "all"):
@@ -399,8 +560,27 @@ def main():
                                     secs = {p["section"] for p in (lk["top"], lk["bottom"], lk["shoes"], lk["jacket"], lk["jewel"]) if p}
                                     if "women" in secs and "men" in secs:
                                         mixed += 1
+                                    if not lk["coherent"]:
+                                        weak += 1
+        # Outfit per occasione: su quattro stagioni diverse, donna e uomo, ogni stile.
+        for season in ("bright_winter", "soft_summer", "warm_autumn", "light_spring"):
+            for user in ("women", "men"):
+                for styles in [[]] + [[s] for s in sorted(style_ids)]:
+                    for occasion in OCC_RANGE:
+                        occ_runs += 1
+                        res = recommend(cat, season, "wide_hips", user, styles, 4, [], per=MAX_PER, occasion=occasion)
+                        found = looks(cat, season, "wide_hips", styles, res, occasion=occasion)
+                        occ_counts[occasion].append(len(found))
+                        if not found:
+                            occ_empty.append(f"{season}/{user}/{styles or 'tutti'}/{occasion}: nessun outfit")
+                        occ_weak += sum(1 for lk in found if not lk["coherent"])
+                        for lk in found:
+                            secs = {p["section"] for p in (lk["top"], lk["bottom"], lk["shoes"], lk["jacket"], lk["jewel"]) if p}
+                            if "women" in secs and "men" in secs:
+                                mixed += 1
         errors += thin[:20]
         errors += no_looks[:20]
+        errors += occ_empty[:20]
         if mixed:
             errors.append(f"{mixed} outfit mescolano capi da donna e da uomo")
         if loud:
@@ -412,7 +592,12 @@ def main():
               + ", ".join(f"{t} {min(v)}/{sum(v)/len(v):.1f}" for t, v in many.items()))
     if look_counts:
         print(f"Outfit completi: {look_runs} combinazioni provate, outfit per combinazione minimo {min(look_counts)}, "
-              f"media {sum(look_counts)/len(look_counts):.1f}; con più di 2 colori accesi: {loud} su {sum(look_counts)}")
+              f"media {sum(look_counts)/len(look_counts):.1f}; con più di 2 colori accesi: {loud} su {sum(look_counts)}; "
+              f"non coerenti (formalità o stile, proposti solo in mancanza d'altro): {weak}")
+    if occ_counts:
+        print(f"Outfit per occasione: {occ_runs} combinazioni, outfit per combinazione (minimo/media): "
+              + ", ".join(f"{o} {min(v)}/{sum(v)/len(v):.1f}" for o, v in occ_counts.items())
+              + f"; non coerenti: {occ_weak}")
     if errors:
         print(f"PROBLEMI ({len(errors)}):")
         for e in errors:

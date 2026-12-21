@@ -78,7 +78,7 @@ SKIP = re.compile(
     r"gilet|smanicat\w*|abito|abiti|vestit\w*|dress(es)?|jumpsuit|tuta intera|salopette|playsuit|tutina|"
     r"leggings|collant|set|completo|completi|tailleur|coordinato)\b")
 SKIP_EXCEPTIONS = re.compile(r"dress shirt|dress shoes?")
-KIDS = re.compile(r"\b(bambin[oaie]|kids?|junior|neonat\w*|boys?|girls?|ragazz[oaie]|infant|toddler|bebe)\b")
+KIDS = re.compile(r"\b(bambin[oaie]|bimb[oaie]|baby|kids?|junior|neonat\w*|boys?|girls?|ragazz[oaie]|infant|toddler|bebe)\b")
 
 # Occhiali: vanno in occhiali.json. Custodie, catenelle e lenti a contatto no.
 EYEWEAR = re.compile(r"\b(occhial\w*|sunglass\w*|eyeglass\w*|eyewear|spectacles?|montatur\w*|"
@@ -166,6 +166,8 @@ RULES = {
         (r"anfibi|combat", "s_combat"),
         (r"lavoro|work boot|worker|scarponcin", "s_work_boots"),
         (r"(stival|boot)\w*.*(scamosciat|suede)|(scamosciat|suede)\w*.*(stival|boot)", "s_suede_boots"),
+        # "Stivali" (non "stivaletti") da donna sono alti: per l'uomo restano stivaletti.
+        (r"\bstival[ei]\b(?!.*\buomo\b)", "s_knee_boots"),
         (r"carrarmato|\blug\b|lug sole|track sole", "s_lug_boots"),
         (r"chelsea|stival|boot", "s_chelsea"),
         (r"mocassin|loafer", "s_loafers"),
@@ -175,6 +177,8 @@ RULES = {
         (r"slingback", "s_slingback"),
         (r"d[eé]collet|pump|tacco|heel", "s_pumps"),
         (r"derby|stringat|brogue|oxford", "s_derby"),
+        # Sneakers in suede sono sneakers, non mocassini in camoscio.
+        (r"(sneaker|trainer)\w*.*(scamosciat|suede)|(scamosciat|suede)\w*.*(sneaker|trainer)", "s_leather_sneakers"),
         (r"scamosciat|suede", "s_suede_shoes"),
         (r"trail|trekking|hiking|outdoor", "s_trail"),
         (r"skate", "s_skate"),
@@ -652,6 +656,21 @@ def handle_eyewear(row, name, clean, category, brand, image, link, affiliate, st
     eyewear[key] = item
 
 
+# Tipi di capo non riconosciuti, per aggiungere le parole che mancano.
+UNKNOWN_KINDS = collections.Counter()
+
+
+def tidy_name(name, brands, colour):
+    """Il nome da mostrare, senza il brand davanti e il colore in fondo (già mostrati a parte):
+    "NeroGiardini Outlet - Stivali Donna in Pelle - Cuoio" diventa "Stivali Donna in Pelle"."""
+    text = name.strip()
+    for brand in sorted({b for b in brands if b}, key=len, reverse=True):
+        text = re.sub(r"^" + re.escape(brand) + r"(\s+outlet)?\s*[-–|:]\s*", "", text, flags=re.I)
+    if colour:
+        text = re.sub(r"\s*[-–]\s*" + re.escape(colour.strip()) + r"\s*$", "", text, flags=re.I)
+    return text.strip(" -–|") or name
+
+
 def handle(row, archetypes, known, brand_sections, stats, best, photos, eyewear=None):
     name = without_size(re.sub(r"\s+", " ", pick(row, "name")))
     image = https(pick(row, "image"))
@@ -683,6 +702,8 @@ def handle(row, archetypes, known, brand_sections, stats, best, photos, eyewear=
     kind = archetype_of(clean, category)
     if kind not in archetypes:
         stats["tipo di capo non riconosciuto"] += 1
+        # Le prime parole del nome: lì c'è il tipo di capo, così si vede quale parola manca.
+        UNKNOWN_KINDS[" ".join(clean.split()[:2])] += 1
         return
     base = archetypes[kind]
 
@@ -727,7 +748,7 @@ def handle(row, archetypes, known, brand_sections, stats, best, photos, eyewear=
         "kind": kind,
         "target": base["target"],
         "section": section,
-        "name": name[:90],
+        "name": tidy_name(name, {raw_brand, brand}, pick(row, "color"))[:90],
         "styles": base.get("styles", []),
         "art": base.get("art"),
         "brand": brand or store,
@@ -825,6 +846,8 @@ def main():
     print(f"\n{len(items)} prodotti pronti. Per categoria: {dict(collections.Counter(i['target'] for i in items))}")
     for reason, count in stats.most_common():
         print(f"  {reason}: {count}")
+    if UNKNOWN_KINDS:
+        print(f"  inizi dei nomi con tipo di capo non riconosciuto: {dict(UNKNOWN_KINDS.most_common(30))}")
 
     glasses = pick_eyewear(eyewear.values(), stats)
     print(f"{len(glasses)} occhiali pronti. Per forma: {dict(collections.Counter(i['shape'] for i in glasses))}")

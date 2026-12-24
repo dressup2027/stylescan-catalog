@@ -13,12 +13,13 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   header { border-bottom: 1px solid var(--hairline); }
   header .wrap { display: flex; align-items: center; height: 60px; }
   .logo { display: flex; align-items: center; gap: 10px; font: 600 22px/1 var(--serif); color: var(--ink); text-decoration: none; }
   .logo img { width: 30px; height: 30px; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  main { padding: 48px 0 64px; }
+  main.wrap { padding: 48px 20px 64px; }
   h1 { font: 600 clamp(32px, 5vw, 44px)/1.1 var(--serif); letter-spacing: -.015em; margin: 0 0 8px; }
   .date { color: var(--ink-soft); margin: 0 0 32px; }
   .summary { background: var(--surface); border-radius: 20px; padding: 22px 24px; margin-bottom: 36px; }
@@ -34,7 +35,7 @@
 <header><div class="wrap"><a class="logo" href="./"><img src="icon.svg" alt="">DressUp</a></div></header>
 <main class="wrap">
   <h1>Informativa sulla privacy</h1>
-  <p class="date">Ultimo aggiornamento: 15 dicembre 2026 (dati anonimi delle scansioni, facoltativi)</p>
+  <p class="date">Ultimo aggiornamento: 24 dicembre 2026 (basi giuridiche, forma del viso, tempi di conservazione)</p>
 
   <div class="summary">
     <p><strong>In breve:</strong> la foto che scatti per l'analisi viene elaborata solo sul tuo iPhone e non viene mai caricata né salvata. I tuoi dati restano sul telefono e, se lasci acceso il backup, nel tuo iCloud, dove li vedi solo tu. Solo se lo attivi tu, la foto di un capo viene inviata a un servizio di intelligenza artificiale per riconoscerlo; solo se lo permetti tu, la posizione approssimativa serve per il meteo; solo se tocchi tu "Invia", ci arrivano in forma anonima i numeri misurati in una scansione, senza foto. L'app non ha account, non usa strumenti di analisi o pubblicità e non conserva dati personali sui nostri server.</p>
@@ -54,12 +55,13 @@
   <ul>
     <li>Per provare gli occhiali in 3D l'app usa la fotocamera frontale e le funzioni di Apple per seguire il viso (ARKit, sugli iPhone con Face ID). Così sa dove sono gli occhi e la forma del viso, e mette gli occhiali al posto giusto.</li>
     <li>Dalla forma del viso l'app stima solo alcune proporzioni (lunghezza e larghezza del viso, di fronte, zigomi e mascella) per suggerirti le montature più adatte.</li>
-    <li>Questi dati del viso vengono usati solo in tempo reale sul tuo iPhone, mentre la prova è aperta. Non vengono salvati, non vengono inviati a noi né a terzi, non vengono usati per riconoscerti, per pubblicità o per profilarti, e non sono collegati a nessun account.</li>
+    <li><strong>Cosa resta salvato.</strong> L'app ricorda sul tuo telefono solo il nome della forma del viso stimata o scelta da te (per esempio "ovale"), per consigliarti gli occhiali la volta dopo. Non è una misura e non serve a riconoscerti. Si cancella con Impostazioni &gt; Cancella tutti i miei dati.</li>
+    <li>Le immagini e le misure del viso vengono usate solo in tempo reale sul tuo iPhone, mentre la prova è aperta. Non vengono salvate, non vengono inviate a noi né a terzi, non vengono usate per riconoscerti, per pubblicità o per profilarti, e non sono collegate a nessun account.</li>
     <li>Se scatti una foto durante la prova, resta sul telefono: la salvi o la condividi solo tu, se lo scegli.</li>
   </ul>
 
   <h2>Dati salvati sul tuo iPhone</h2>
-  <p>Sul tuo dispositivo l'app conserva: il risultato dell'analisi (stagione e forma del corpo), le preferenze (stili, budget, brand preferiti), i capi salvati tra i preferiti, l'armadietto, il diario degli outfit e gli outfit che ti piacciono o che hai scartato. Non li riceviamo e non li condividiamo. Puoi cancellarli in qualsiasi momento da Impostazioni &gt; Cancella tutti i miei dati, oppure eliminando l'app.</p>
+  <p>Sul tuo dispositivo l'app conserva: il risultato dell'analisi (stagione e forma del corpo), la forma del viso per gli occhiali, le preferenze (stili, budget, brand preferiti), i capi salvati tra i preferiti, l'armadietto, il diario degli outfit e gli outfit che ti piacciono o che hai scartato. Non li riceviamo e non li condividiamo. Puoi cancellarli in qualsiasi momento da Impostazioni &gt; Cancella tutti i miei dati, oppure eliminando l'app.</p>
 
   <h2>Backup su iCloud</h2>
   <ul>
@@ -92,7 +94,23 @@
     <li><strong>Foto dei prodotti.</strong> Le immagini dei capi si caricano dai server dei negozi o della rete di affiliazione, che ricevono l'indirizzo IP come avviene visitando un sito.</li>
     <li><strong>Riconoscimento dei capi (solo se lo attivi).</strong> Cloudflare (il nostro server) e Anthropic (Claude) ricevono la foto del capo che aggiungi e l'indirizzo IP del dispositivo, come descritto in "Il tuo armadietto". Possono trattare i dati anche fuori dall'Unione europea, con le garanzie previste dal GDPR.</li>
     <li><strong>Meteo (solo se lo permetti).</strong> Se tocchi "Usa il meteo della tua zona" e permetti l'accesso alla posizione, l'app usa la posizione approssimativa (a qualche chilometro) per chiedere le previsioni dei prossimi giorni ad Apple (servizio WeatherKit), secondo l'informativa di Apple. Noi non riceviamo e non salviamo la posizione: sul telefono restano solo le previsioni. Puoi togliere il permesso in Impostazioni dell'iPhone &gt; Privacy e sicurezza &gt; Localizzazione.</li>
-    <li><strong>Link ai negozi.</strong> Toccando "Acquista" o "Trova" si apre il sito del negozio, a volte passando per la rete di affiliazione Awin. Awin e il negozio possono usare cookie o identificativi per registrare l'eventuale acquisto e riconoscerci una commissione, secondo le loro informative sulla privacy. Da quel momento sei sul loro sito e valgono le loro regole.</li>
+    <li><strong>Link ai negozi.</strong> Toccando "Acquista" o "Trova" si apre il sito del negozio, di solito passando per una rete di affiliazione (oggi Awin; su questo sito anche Sovrn). La rete e il negozio possono usare cookie o identificativi per registrare l'eventuale acquisto e riconoscerci una commissione, secondo le loro informative sulla privacy. Da quel momento sei sul loro sito e valgono le loro regole.</li>
+  </ul>
+
+  <h2>Perché possiamo trattare questi dati</h2>
+  <p>Per ogni trattamento il GDPR chiede una base giuridica. Le nostre sono:</p>
+  <ul>
+    <li><strong>Darti il servizio che chiedi</strong> (art. 6.1.b): analisi sul telefono, armadietto, outfit, prova degli occhiali, backup nel tuo iCloud, catalogo e foto dei prodotti.</li>
+    <li><strong>Il tuo consenso</strong> (art. 6.1.a), che chiediamo a parte e solo quando serve: riconoscimento online dei capi, invio dei numeri della scansione, posizione per il meteo, notifiche. Senza consenso l'app funziona lo stesso. Puoi toglierlo quando vuoi da Impostazioni dell'app o dell'iPhone: vale da quel momento in poi.</li>
+    <li><strong>Il nostro legittimo interesse</strong> (art. 6.1.f): tenere sicuro il server e rispondere a chi ci scrive.</li>
+  </ul>
+
+  <h2>Per quanto tempo</h2>
+  <ul>
+    <li>Dati sul telefono e nel tuo iCloud: finché non li cancelli tu.</li>
+    <li>Foto dei capi inviate per il riconoscimento: il nostro server non le salva; Anthropic le cancella entro 30 giorni, salvo i casi indicati sopra.</li>
+    <li>Numeri anonimi delle scansioni: finché servono a migliorare l'analisi.</li>
+    <li>Email che ci scrivi: il tempo necessario a risponderti, e più a lungo solo se la legge lo richiede.</li>
   </ul>
 
   <h2>Cosa non facciamo</h2>
@@ -100,20 +118,22 @@
     <li>Non chiediamo registrazioni, nome, email o numero di telefono dentro l'app.</li>
     <li>Non usiamo strumenti di analisi, pubblicità o tracciamento tra app e siti di terzi.</li>
     <li>Non vendiamo né cediamo dati personali.</li>
+    <li>Non mandiamo newsletter o email promozionali.</li>
+    <li>Non prendiamo decisioni automatiche con effetti legali su di te: palette, outfit e capi sono solo consigli.</li>
   </ul>
 
   <h2>Età minima</h2>
-  <p>L'app è pensata per persone dai 16 anni in su.</p>
+  <p>L'app è pensata per persone dai 16 anni in su e lo chiede al primo avvio. Se scopri che una persona più giovane ci ha inviato dei dati, scrivici.</p>
 
   <h2>I tuoi diritti</h2>
-  <p>In base al Regolamento europeo sulla protezione dei dati (GDPR) puoi chiedere accesso, rettifica, cancellazione, limitazione od opposizione al trattamento dei tuoi dati, e puoi rivolgerti al Garante per la protezione dei dati personali. Poiché i dati dell'app restano sul tuo dispositivo e nel tuo iCloud, nella maggior parte dei casi puoi esercitare questi diritti direttamente dall'app; per qualsiasi richiesta scrivici all'indirizzo sopra.</p>
+  <p>In base al Regolamento europeo sulla protezione dei dati (GDPR) puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità od opposizione al trattamento dei tuoi dati, puoi togliere un consenso già dato e puoi fare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>. Poiché i dati dell'app restano sul tuo dispositivo e nel tuo iCloud, nella maggior parte dei casi puoi esercitare questi diritti direttamente dall'app; per qualsiasi richiesta scrivici all'indirizzo sopra.</p>
 
-  <h2>Questo sito</h2>
-  <p>Questo sito è ospitato da GitHub Pages, che può registrare l'indirizzo IP dei visitatori per motivi tecnici e di sicurezza. Il sito non usa cookie, strumenti di analisi o caratteri e contenuti caricati da altri servizi.</p>
+  <h2 id="cookie">Cookie e questo sito</h2>
+  <p>L'app non usa cookie. Questo sito è ospitato da GitHub Pages, che può registrare l'indirizzo IP dei visitatori per motivi tecnici e di sicurezza. Il sito non usa cookie, strumenti di analisi o caratteri e contenuti caricati da altri servizi: per questo non vedi un banner dei cookie. Se tocchi un link a un negozio, da quel momento valgono i cookie e le regole di quel sito.</p>
 
   <h2>Modifiche</h2>
   <p>Se l'informativa cambia, aggiorneremo questa pagina e la data in alto.</p>
 </main>
-<footer><div class="wrap">© 2026 DressUp · <a href="./">Home</a> · <a href="mailto:giovyskalia@gmail.com">giovyskalia@gmail.com</a></div></footer>
+<footer><div class="wrap">© 2026 DressUp · <a href="./">Home</a> · <a href="termini.html">Termini d'uso</a> · <a href="mailto:giovyskalia@gmail.com">giovyskalia@gmail.com</a></div></footer>
 </body>
 </html>

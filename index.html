@@ -9,7 +9,7 @@
 <style>
   :root {
     --bg: #F8F2EF; --surface: #FFFFFF; --surface-alt: #F1E7E2; --ink: #2A1A1F; --ink-soft: #6E5A60;
-    --accent: #74213A; --highlight: #C0475F; --hairline: rgba(42, 26, 31, .12);
+    --accent: #74213A; --highlight: #AE3D55; --hairline: rgba(42, 26, 31, .12);
     --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
@@ -17,6 +17,9 @@
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .salta { position: absolute; left: -9999px; }
+  .salta:focus { left: 16px; top: 10px; z-index: 20; background: #fff; padding: 10px 16px; border-radius: 999px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
   header { position: sticky; top: 0; z-index: 10; background: rgba(248, 242, 239, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--hairline); }
@@ -93,6 +96,7 @@
 </style>
 </head>
 <body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 <header>
   <div class="wrap">
     <a class="logo" href="./"><img src="icon.svg" alt="">DressUp</a>
@@ -105,7 +109,7 @@
   </div>
 </header>
 
-<main>
+<main id="contenuto">
   <div class="wrap hero">
     <div>
       <span class="eyebrow">App per iPhone · Beta aperta</span>
@@ -129,11 +133,11 @@
   <section id="come-funziona">
     <div class="wrap">
       <h2>Come funziona</h2>
-      <p class="intro">Tre passaggi, meno di un minuto. L'analisi avviene sul tuo iPhone: le foto non vengono caricate da nessuna parte.</p>
+      <p class="intro">Tre passaggi. L'analisi avviene sul tuo iPhone: le foto del viso e del corpo non vengono caricate né salvate.</p>
       <div class="steps">
         <div class="step"><div class="n">1</div><h4>Scansiona viso e corpo</h4><p>La fotocamera ti guida: davanti a una finestra, viso acqua e sapone, e controlla dal vivo luce, posizione e distanza. Poi una foto dalla testa ai fianchi per le proporzioni.</p></div>
         <div class="step"><div class="n">2</div><h4>Scopri la tua stagione</h4><p>Tra le 12 dell'armocromia, con i colori da indossare ed evitare e il metallo per i gioielli. Se due stagioni sono vicine, le confronti sul tuo viso.</p></div>
-        <div class="step"><div class="n">3</div><h4>Ricevi capi e outfit</h4><p>Nel tuo stile, nel tuo budget e con i tuoi brand preferiti: prodotti veri dei negozi online, con foto, prezzo e link, e outfit completi.</p></div>
+        <div class="step"><div class="n">3</div><h4>Ricevi capi e outfit</h4><p>Nel tuo stile, nel tuo budget e con i tuoi brand preferiti: prodotti dei negozi collegati, con foto, prezzo e link, e outfit completi. Dove un negozio non è ancora collegato, l'app mostra il tipo di capo da cercare.</p></div>
       </div>
     </div>
   </section>
@@ -179,9 +183,9 @@
       <h2>Per brand e negozi</h2>
       <p class="intro">DressUp mostra un prodotto solo alle persone a cui sta davvero bene: per colore, stile e budget. Per un negozio significa clic da persone che quel capo lo stavano cercando.</p>
       <div class="steps">
-        <div class="step"><h4>Consigli pertinenti</h4><p>Un prodotto compare solo se rispetta la palette, la sezione donna o uomo, gli stili e il budget scelti dall'utente. Nessun posizionamento a pagamento e nessun vantaggio per i negozi affiliati: nessun negozio occupa da solo una categoria.</p></div>
+        <div class="step"><h4>Consigli pertinenti</h4><p>Un prodotto compare solo se rispetta la palette, la sezione donna o uomo, gli stili e il budget scelti dall'utente. Nessun posizionamento a pagamento: tra i negozi collegati la commissione non cambia l'ordine, e nessun negozio occupa da solo una categoria.</p></div>
         <div class="step"><h4>Il prodotto, non solo il brand</h4><p>Foto, prezzo e link portano alla scheda del prodotto sul vostro sito. I dati arrivano ogni giorno dal feed prodotti della rete di affiliazione e restano solo i capi disponibili.</p></div>
-        <div class="step"><h4>Un ambiente pulito</h4><p>Nell'app non ci sono pubblicità, coupon di terzi o recensioni a pagamento. Le foto degli utenti restano sul loro iPhone e i dati personali non vengono venduti.</p></div>
+        <div class="step"><h4>Un ambiente pulito</h4><p>Nell'app non ci sono pubblicità, coupon di terzi o recensioni a pagamento. Le foto del viso degli utenti restano sul loro iPhone e i dati personali non vengono venduti.</p></div>
       </div>
       <p class="intro" style="margin:32px 0 20px">DressUp è in beta su TestFlight con un primo gruppo di tester; l'uscita sull'App Store è in preparazione. Per collaborazioni, feed prodotti o una prova dell'app, scriveteci.</p>
       <div class="cta">
@@ -195,8 +199,9 @@
     <div class="wrap two">
       <div class="panel">
         <h3>Link ai negozi</h3>
-        <p>Ogni capo consigliato ha la foto, il prezzo e il link alla sua pagina nel negozio, dove puoi acquistarlo. Foto, prezzi e disponibilità arrivano dai negozi e si aggiornano ogni giorno.</p>
-        <p>Alcuni link sono affiliati: se acquisti, DressUp può ricevere una commissione dal negozio, senza alcun costo per te. I consigli dipendono dai tuoi colori, dal tuo stile e dal tuo budget, non dalle commissioni.</p>
+        <p>Per i negozi collegati, ogni capo ha la foto, il prezzo e il link alla sua pagina, dove puoi acquistarlo. Foto, prezzi e disponibilità arrivano dai negozi e si aggiornano ogni giorno.</p>
+        <p>I prodotti con foto e prezzo arrivano dai negozi con cui siamo affiliati: se acquisti, DressUp può ricevere una commissione dal negozio, senza alcun costo per te. Tra questi prodotti contano i tuoi colori, il tuo stile e il tuo budget, non la commissione.</p>
+        <p>L'acquisto si fa sul sito del negozio: spedizione, resi e rimborsi seguono le sue condizioni. <a href="termini.html#acquisti">Come funzionano acquisti e resi</a></p>
       </div>
       <div class="panel">
         <h3>La tua foto resta tua</h3>
@@ -209,8 +214,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 DressUp</span>
-    <span><a href="privacy.html">Privacy</a> · Contatti: <a href="mailto:giovyskalia@gmail.com">giovyskalia@gmail.com</a></span>
+    <span>© 2026 DressUp, di Giovanni Scalia</span>
+    <span><a href="termini.html">Termini d'uso</a> · <a href="privacy.html">Privacy e cookie</a> · Contatti: <a href="mailto:giovyskalia@gmail.com">giovyskalia@gmail.com</a></span>
   </div>
 </footer>
 <script>

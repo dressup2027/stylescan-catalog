@@ -1,5 +1,5 @@
 {
-  "updated": "Dicembre 2026",
+  "updated": "Gennaio 2027",
   "stores": {
     "Zara": {
       "home": "https://www.zara.com/it/it/",
@@ -42,7 +42,7 @@
       "id": "minimal",
       "name": "Minimal",
       "description": "Linee pulite, colori neutri, pochi capi essenziali ben fatti.",
-      "trend": "Il minimal scandinavo è la ricerca di stile più cresciuta del 2026 su Lyst (+66%)",
+      "trend": "Su TikTok l'effetto Carolyn Bessette Kennedy: anni '90 puliti, jeans dritti e pochi capi ben fatti",
       "hot": true
     },
     {
@@ -54,14 +54,14 @@
       "id": "gorpcore",
       "name": "Gorpcore",
       "description": "Capi da montagna in città: pile tecnici, giacche impermeabili, scarpe da trail.",
-      "trend": "Ormai diffuso, soprattutto nella moda uomo",
+      "trend": "Il trekking vecchia scuola: su Pinterest le giacche gorpcore crescono del 175%",
       "hot": true
     },
     {
       "id": "preppy",
       "name": "Preppy",
       "description": "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.",
-      "trend": "Pinterest prevede per il 2027 il preppy da trekking: maglie rugby e gilet Fair Isle con capi da montagna",
+      "trend": "Preppy da trekking per il 2027: polo rugby a righe +185% e gilet Fair Isle +225% su Pinterest",
       "hot": true
     },
     {
@@ -82,7 +82,7 @@
       "id": "elegante",
       "name": "Elegante",
       "description": "Blazer strutturati, cappotti lunghi, gonne longuette, décolleté.",
-      "trend": "Cappotti redingote, trench oversize e slingback a punta",
+      "trend": "Torna il punto vita: blazer sagomati, gonne a tubino e décolleté in vernice",
       "hot": true
     },
     {
@@ -94,14 +94,14 @@
       "id": "maximal",
       "name": "Maximal",
       "description": "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.",
-      "trend": "Dallo street style di Milano a Pinterest ('Extradressed' per il 2027): broccati, animalier, paillettes e anelli vistosi",
+      "trend": "Il 'più è meglio' degli anni 2010: stampe mescolate, animalier su animalier, collane vistose (+130% su Pinterest)",
       "hot": true
     },
     {
       "id": "coquette",
       "name": "Romantico",
       "description": "Fiocchi, pizzo, raso, ballerine e Mary Jane: femminile e delicato.",
-      "trend": "Su TikTok è l'estetica con più visualizzazioni del 2026",
+      "trend": "Pizzo, trasparenze e gonne slip lunghe (+130% su Pinterest): il romantico entra nel 2027",
       "hot": true
     },
     {
@@ -1296,7 +1296,9 @@
     {"name": "Kallmeyer", "tier": 4, "styles": ["elegante", "minimal"], "categories": ["top", "jacket", "bottom"], "sections": ["women"], "niche": true},
     {"name": "Conner Ives", "tier": 4, "styles": ["maximal", "indie"], "categories": ["top", "bottom"], "sections": ["women"], "niche": true},
     {"name": "mfpen", "tier": 3, "styles": ["minimal", "workwear"], "categories": ["top", "jacket", "bottom"], "sections": ["women", "men"], "niche": true},
-    {"name": "Phoebe Philo", "tier": 4, "styles": ["minimal", "elegante"], "categories": ["top", "jacket", "bottom", "shoes"], "sections": ["women"]}
+    {"name": "Phoebe Philo", "tier": 4, "styles": ["minimal", "elegante"], "categories": ["top", "jacket", "bottom", "shoes"], "sections": ["women"]},
+    {"name": "Auralee", "tier": 4, "styles": ["minimal", "old_money"], "categories": ["top", "jacket", "bottom"], "sections": ["women", "men"], "niche": true},
+    {"name": "LII", "tier": 3, "styles": ["minimal", "avantgarde", "streetwear"], "categories": ["top", "jacket", "bottom"], "sections": ["men"], "niche": true}
   ],
   "items": [
     {"id": "t_tee", "target": "top", "section": "unisex", "name": "T-shirt in cotone", "styles": ["casual", "minimal", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "tshirt", "formality": [1, 2]},
@@ -1327,7 +1329,7 @@
     {"id": "j_blazer", "target": "jacket", "section": "unisex", "name": "Blazer strutturato", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "wide_hips"], "art": "blazer", "formality": [3, 5]},
     {"id": "j_check_blazer", "target": "jacket", "section": "unisex", "name": "Blazer oversize a quadri", "styles": ["preppy", "old_money", "maximal"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blazer", "formality": [3, 4]},
     {"id": "j_puffer", "target": "jacket", "section": "unisex", "name": "Piumino", "styles": ["gorpcore", "casual", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "puffer", "formality": [1, 2]},
-    {"id": "j_shell", "target": "jacket", "section": "unisex", "name": "Giacca impermeabile tecnica", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "jacket", "formality": [1, 2]},
+    {"id": "j_shell", "target": "jacket", "section": "unisex", "name": "Giacca impermeabile tecnica", "styles": ["gorpcore", "athleisure"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "jacket", "formality": [1, 2]},
     {"id": "j_leather", "target": "jacket", "section": "unisex", "name": "Chiodo in pelle spazzolata", "styles": ["indie", "casual", "avantgarde"], "fits": ["balanced", "wide_hips"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true, "art": "jacket", "formality": [2, 3]},
     {"id": "j_suede", "target": "jacket", "section": "unisex", "name": "Giacca in suede con frange", "styles": ["boho"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "colors": [{"name": "caramello", "hex": "#B5713A"}, {"name": "cioccolato", "hex": "#4A2C21"}], "trend": true, "art": "jacket", "formality": [2, 3]},
     {"id": "j_work", "target": "jacket", "section": "unisex", "name": "Giacca da lavoro in tela", "styles": ["workwear", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "jacket", "formality": [2, 2]},
@@ -1340,7 +1342,7 @@
     {"id": "j_corduroy", "target": "jacket", "section": "unisex", "name": "Giacca in velluto a coste", "styles": ["boho", "preppy", "workwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "jacket", "formality": [2, 3]},
     {"id": "j_knit_coat", "target": "jacket", "section": "unisex", "name": "Cappotto in maglia", "styles": ["boho", "minimal", "coquette"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "coat", "formality": [2, 3]},
     {"id": "j_sculpt", "target": "jacket", "section": "unisex", "name": "Cappotto dalle forme scultoree", "styles": ["avantgarde"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "coat", "formality": [3, 5]},
-    {"id": "b_straight", "target": "bottom", "section": "unisex", "name": "Jeans dritti", "styles": ["casual", "minimal", "old_money"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "art": "trousers", "formality": [2, 3]},
+    {"id": "b_straight", "target": "bottom", "section": "unisex", "name": "Jeans dritti", "styles": ["casual", "minimal", "old_money"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "trend": true, "art": "trousers", "formality": [2, 3]},
     {"id": "b_baggy", "target": "bottom", "section": "unisex", "name": "Jeans baggy", "styles": ["streetwear", "indie"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "art": "wide", "formality": [1, 2], "volume": "wide"},
     {"id": "b_lowrise", "target": "bottom", "section": "women", "name": "Jeans a vita bassa", "styles": ["indie"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "trend": true, "art": "trousers", "formality": [2, 2]},
     {"id": "b_tailored", "target": "bottom", "section": "unisex", "name": "Pantaloni sartoriali", "styles": ["elegante", "old_money", "minimal"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "art": "trousers", "formality": [3, 5]},
@@ -1375,7 +1377,7 @@
     {"id": "s_suede_shoes", "target": "shoes", "section": "unisex", "name": "Mocassini in camoscio", "styles": ["boho", "casual", "preppy", "old_money"], "trend": true, "art": "loafer", "formality": [2, 3]},
     {"id": "s_knee_boots", "target": "shoes", "section": "women", "name": "Stivali al ginocchio", "styles": ["elegante", "boho", "maximal"], "colors": [{"name": "nero", "hex": "#1C1C1C"}, {"name": "marrone", "hex": "#6B4226"}, {"name": "bordeaux", "hex": "#5E1F2D"}], "trend": true, "art": "tallboot", "formality": [3, 4]},
     {"id": "s_ballet", "target": "shoes", "section": "women", "name": "Ballerine", "styles": ["old_money", "preppy", "minimal", "coquette"], "trend": true, "art": "flat", "formality": [2, 4]},
-    {"id": "s_pumps", "target": "shoes", "section": "women", "name": "Décolleté", "styles": ["elegante"], "art": "pump", "formality": [4, 5]},
+    {"id": "s_pumps", "target": "shoes", "section": "women", "name": "Décolleté", "styles": ["elegante"], "trend": true, "art": "pump", "formality": [4, 5]},
     {"id": "s_wedge", "target": "shoes", "section": "women", "name": "Scarpe con zeppa", "styles": ["indie", "maximal"], "trend": true, "art": "pump", "formality": [2, 3]},
     {"id": "g_hoops", "target": "jewelry", "section": "women", "name": "Orecchini a cerchio", "styles": ["casual", "boho", "minimal", "elegante", "indie", "maximal"], "art": "hoops", "formality": [2, 5]},
     {"id": "g_chain", "target": "jewelry", "section": "unisex", "name": "Collana a catena", "styles": ["streetwear", "minimal", "indie", "casual"], "art": "necklace", "formality": [1, 3]},
@@ -1386,7 +1388,7 @@
     {"id": "g_pearl_necklace", "target": "jewelry", "section": "unisex", "name": "Collana di perle", "styles": ["preppy", "indie", "elegante", "coquette"], "trend": true, "art": "pearls", "formality": [3, 5]},
     {"id": "g_tennis", "target": "jewelry", "section": "women", "name": "Bracciale tennis", "styles": ["elegante", "maximal", "old_money"], "art": "bracelet", "formality": [4, 5]},
     {"id": "g_stack", "target": "jewelry", "section": "unisex", "name": "Anelli da sovrapporre", "styles": ["boho", "minimal", "maximal", "casual"], "art": "ring", "formality": [2, 4]},
-    {"id": "g_chunky", "target": "jewelry", "section": "unisex", "name": "Collana a catena grossa", "styles": ["streetwear", "maximal", "avantgarde"], "art": "necklace", "formality": [2, 4]},
+    {"id": "g_chunky", "target": "jewelry", "section": "unisex", "name": "Collana a catena grossa", "styles": ["streetwear", "maximal", "avantgarde"], "trend": true, "art": "necklace", "formality": [2, 4]},
     {"id": "t_zip_knit", "target": "top", "section": "unisex", "name": "Maglione con zip in lana", "styles": ["old_money", "preppy", "minimal", "streetwear"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "zip", "formality": [2, 3]},
     {"id": "t_cable", "target": "top", "section": "unisex", "name": "Maglione da pescatore a trecce", "styles": ["old_money", "preppy", "casual", "workwear", "boho"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "sweater", "formality": [2, 3]},
     {"id": "t_fair_isle", "target": "top", "section": "unisex", "name": "Maglione jacquard Fair Isle", "styles": ["preppy", "indie", "old_money"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "sweater", "formality": [2, 3]},
@@ -1421,6 +1423,11 @@
     {"id": "g_charm", "target": "jewelry", "section": "unisex", "name": "Collana con charm", "styles": ["indie", "boho", "maximal"], "trend": true, "art": "pendant", "formality": [2, 3]},
     {"id": "b_elastic", "target": "bottom", "section": "unisex", "name": "Pantaloni sartoriali con elastico in vita", "styles": ["minimal", "elegante", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "trousers", "formality": [2, 4]},
     {"id": "b_sequin", "target": "bottom", "section": "women", "name": "Gonna con paillettes", "styles": ["maximal", "indie", "elegante"], "fits": ["balanced", "broad_shoulders"], "trend": true, "art": "skirt", "formality": [4, 5]},
-    {"id": "j_m65", "target": "jacket", "section": "unisex", "name": "Giacca militare M-65", "styles": ["workwear", "indie", "streetwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "jacket", "formality": [2, 2]}
+    {"id": "j_m65", "target": "jacket", "section": "unisex", "name": "Giacca militare M-65", "styles": ["workwear", "indie", "streetwear", "casual"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "jacket", "formality": [2, 2]},
+    {"id": "j_waist_blazer", "target": "jacket", "section": "women", "name": "Blazer sagomato in vita", "styles": ["elegante", "old_money", "minimal", "coquette"], "fits": ["balanced", "wide_hips"], "trend": true, "art": "blazer", "formality": [3, 5]},
+    {"id": "b_pencil", "target": "bottom", "section": "women", "name": "Gonna a tubino", "styles": ["elegante", "minimal", "old_money"], "fits": ["balanced", "broad_shoulders"], "trend": true, "art": "skirt", "formality": [3, 5], "volume": "slim"},
+    {"id": "b_deco_jeans", "target": "bottom", "section": "women", "name": "Jeans decorati con ricami o cristalli", "styles": ["maximal", "indie"], "fits": ["balanced", "broad_shoulders"], "colors": [{"name": "denim scuro", "hex": "#1F2A44"}, {"name": "denim medio", "hex": "#4A6FA5"}], "trend": true, "art": "trousers", "formality": [2, 4]},
+    {"id": "b_slip_maxi", "target": "bottom", "section": "women", "name": "Gonna slip lunga", "styles": ["coquette", "boho", "maximal", "indie", "elegante"], "fits": ["balanced", "broad_shoulders", "wide_hips"], "trend": true, "art": "skirt", "formality": [2, 4]},
+    {"id": "s_kitten", "target": "shoes", "section": "women", "name": "Kitten heels", "styles": ["elegante", "coquette", "preppy", "indie"], "trend": true, "art": "pump", "formality": [3, 5]}
   ]
 }

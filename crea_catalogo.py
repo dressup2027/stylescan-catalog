@@ -16,7 +16,7 @@ elif APP_CATALOG.parent.exists():
 else:
     OUT = HERE / "catalog.json"  # nel repository del catalogo
 
-UPDATED = "Dicembre 2026"
+UPDATED = "Gennaio 2027"
 
 # ---------------------------------------------------------------- Stili
 # hot = in tendenza ora (fonti: riviste di moda, Lyst Index, articoli sui trend di TikTok e Instagram)
@@ -24,16 +24,16 @@ STYLES = [
     ("casual", "Casual", "Basici comodi: jeans, t-shirt, felpe e sneakers.", None),
     ("streetwear", "Streetwear", "Felpe oversize, cargo, sneakers e brand che escono a drop.", "Spinto dai brand giovani come Corteiz e Nude Project"),
     ("old_money", "Old money", "Lusso discreto: cashmere, polo in maglia, camicie oxford, mocassini, niente loghi.", "Maglioni con zip, trecce e quadri: il classico torna con più carattere"),
-    ("minimal", "Minimal", "Linee pulite, colori neutri, pochi capi essenziali ben fatti.", "Il minimal scandinavo è la ricerca di stile più cresciuta del 2026 su Lyst (+66%)"),
+    ("minimal", "Minimal", "Linee pulite, colori neutri, pochi capi essenziali ben fatti.", "Su TikTok l'effetto Carolyn Bessette Kennedy: anni '90 puliti, jeans dritti e pochi capi ben fatti"),
     ("athleisure", "Sportivo", "Tute, felpe tecniche e sneakers da running anche fuori dalla palestra.", None),
-    ("gorpcore", "Gorpcore", "Capi da montagna in città: pile tecnici, giacche impermeabili, scarpe da trail.", "Ormai diffuso, soprattutto nella moda uomo"),
-    ("preppy", "Preppy", "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.", "Pinterest prevede per il 2027 il preppy da trekking: maglie rugby e gilet Fair Isle con capi da montagna"),
+    ("gorpcore", "Gorpcore", "Capi da montagna in città: pile tecnici, giacche impermeabili, scarpe da trail.", "Il trekking vecchia scuola: su Pinterest le giacche gorpcore crescono del 175%"),
+    ("preppy", "Preppy", "Stile college: cardigan, camicie oxford, giacche varsity, gonne a pieghe.", "Preppy da trekking per il 2027: polo rugby a righe +185% e gilet Fair Isle +225% su Pinterest"),
     ("indie", "Indie e Y2K", "Anni 2000 e 2010: vita bassa, giacche in pelle, strati, occhiali vistosi.", "Su TikTok spopola la nostalgia del 2016 e su Lyst le ricerche Y2K sono salite del 41% nel 2026"),
     ("boho", "Boho", "Frange, suede, ruches, gonne lunghe e toni caldi.", "Suede, frange e marrone al posto del nero: i trend dell'inverno 2026-27"),
-    ("elegante", "Elegante", "Blazer strutturati, cappotti lunghi, gonne longuette, décolleté.", "Cappotti redingote, trench oversize e slingback a punta"),
+    ("elegante", "Elegante", "Blazer strutturati, cappotti lunghi, gonne longuette, décolleté.", "Torna il punto vita: blazer sagomati, gonne a tubino e décolleté in vernice"),
     ("workwear", "Workwear", "Giacche da lavoro, pantaloni in tela, stivali robusti.", None),
-    ("maximal", "Maximal", "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.", "Dallo street style di Milano a Pinterest ('Extradressed' per il 2027): broccati, animalier, paillettes e anelli vistosi"),
-    ("coquette", "Romantico", "Fiocchi, pizzo, raso, ballerine e Mary Jane: femminile e delicato.", "Su TikTok è l'estetica con più visualizzazioni del 2026"),
+    ("maximal", "Maximal", "Colori intensi, animalier, broccati, eco-pelliccia: più è meglio.", "Il 'più è meglio' degli anni 2010: stampe mescolate, animalier su animalier, collane vistose (+130% su Pinterest)"),
+    ("coquette", "Romantico", "Fiocchi, pizzo, raso, ballerine e Mary Jane: femminile e delicato.", "Pizzo, trasparenze e gonne slip lunghe (+130% su Pinterest): il romantico entra nel 2027"),
     ("avantgarde", "Designer", "Volumi scultorei e forme sperimentali, da passerella.", None),
 ]
 
@@ -459,7 +459,7 @@ ITEMS = [
     ("j_blazer", "jacket", "unisex", "Blazer strutturato", "elegante old_money minimal", BAL_WH, None, False),
     ("j_check_blazer", "jacket", "unisex", "Blazer oversize a quadri", "preppy old_money maximal", BAL_WH, None, True),
     ("j_puffer", "jacket", "unisex", "Piumino", "gorpcore casual streetwear", ALL, None, False),
-    ("j_shell", "jacket", "unisex", "Giacca impermeabile tecnica", "gorpcore athleisure", ALL, None, False),
+    ("j_shell", "jacket", "unisex", "Giacca impermeabile tecnica", "gorpcore athleisure", ALL, None, True),
     ("j_leather", "jacket", "unisex", "Chiodo in pelle spazzolata", "indie casual avantgarde", BAL_WH, PELLE, True),
     ("j_suede", "jacket", "unisex", "Giacca in suede con frange", "boho", ALL, [("caramello", "#B5713A"), ("cioccolato", "#4A2C21")], True),
     ("j_work", "jacket", "unisex", "Giacca da lavoro in tela", "workwear streetwear", ALL, None, False),
@@ -473,7 +473,7 @@ ITEMS = [
     ("j_knit_coat", "jacket", "unisex", "Cappotto in maglia", "boho minimal coquette", ALL, None, False),
     ("j_sculpt", "jacket", "unisex", "Cappotto dalle forme scultoree", "avantgarde", ALL, None, False),
     # Pantaloni e gonne
-    ("b_straight", "bottom", "unisex", "Jeans dritti", "casual minimal old_money", ALL, DENIM, False),
+    ("b_straight", "bottom", "unisex", "Jeans dritti", "casual minimal old_money", ALL, DENIM, True),
     ("b_baggy", "bottom", "unisex", "Jeans baggy", "streetwear indie", BAL_BS, DENIM, False),
     ("b_lowrise", "bottom", "women", "Jeans a vita bassa", "indie", BAL_BS, DENIM, True),
     ("b_tailored", "bottom", "unisex", "Pantaloni sartoriali", "elegante old_money minimal", ALL, None, False),
@@ -509,7 +509,7 @@ ITEMS = [
     ("s_suede_shoes", "shoes", "unisex", "Mocassini in camoscio", "boho casual preppy old_money", [], None, True),
     ("s_knee_boots", "shoes", "women", "Stivali al ginocchio", "elegante boho maximal", [], PELLE, True),
     ("s_ballet", "shoes", "women", "Ballerine", "old_money preppy minimal coquette", [], None, True),
-    ("s_pumps", "shoes", "women", "Décolleté", "elegante", [], None, False),
+    ("s_pumps", "shoes", "women", "Décolleté", "elegante", [], None, True),
     ("s_wedge", "shoes", "women", "Scarpe con zeppa", "indie maximal", [], None, True),
     # Gioielli (colore = metallo adatto al sottotono)
     ("g_hoops", "jewelry", "women", "Orecchini a cerchio", "casual boho minimal elegante indie maximal", [], None, False),
@@ -521,7 +521,7 @@ ITEMS = [
     ("g_pearl_necklace", "jewelry", "unisex", "Collana di perle", "preppy indie elegante coquette", [], None, True),
     ("g_tennis", "jewelry", "women", "Bracciale tennis", "elegante maximal old_money", [], None, False),
     ("g_stack", "jewelry", "unisex", "Anelli da sovrapporre", "boho minimal maximal casual", [], None, False),
-    ("g_chunky", "jewelry", "unisex", "Collana a catena grossa", "streetwear maximal avantgarde", [], None, False),
+    ("g_chunky", "jewelry", "unisex", "Collana a catena grossa", "streetwear maximal avantgarde", [], None, True),
 ]
 
 # ---------------------------------------------------------------- Stagioni (palette)
@@ -1546,10 +1546,58 @@ ITEMS += [
 ]
 ART.update({"b_elastic": "trousers", "b_sequin": "skirt", "j_m65": "jacket"})
 
+# Aggiornamento di gennaio 2027 (Pinterest Predicts 2027, nss magazine, Donna Moderna, Balarm, Who What Wear, Highsnobiety).
+BRANDS += [
+    ("Auralee", 4, "minimal old_money", "tjb", "wm", None, True),
+    ("LII", 3, "minimal avantgarde streetwear", "tjb", "m", None, True),
+]
+ITEMS += [
+    ("j_waist_blazer", "jacket", "women", "Blazer sagomato in vita", "elegante old_money minimal coquette", BAL_WH, None, True),
+    ("b_pencil", "bottom", "women", "Gonna a tubino", "elegante minimal old_money", BAL_BS, None, True),
+    ("b_deco_jeans", "bottom", "women", "Jeans decorati con ricami o cristalli", "maximal indie", BAL_BS, DENIM, True),
+    ("b_slip_maxi", "bottom", "women", "Gonna slip lunga", "coquette boho maximal indie elegante", ALL, None, True),
+    ("s_kitten", "shoes", "women", "Kitten heels", "elegante coquette preppy indie", [], None, True),
+]
+ART.update({"j_waist_blazer": "blazer", "b_pencil": "skirt", "b_deco_jeans": "trousers",
+            "b_slip_maxi": "skirt", "s_kitten": "pump"})
+
 # Brand che vestono lo stile Romantico (coquette).
 COQUETTE = {"Miu Miu", "Ganni", "Rouje", "Self-Portrait", "Reformation", "& Other Stories", "Chloé", "Repetto",
             "Sézane", "Twinset", "Zara", "Mango", "H&M", "Stradivarius", "Pinko", "Valentino", "Bershka",
             "Free People", "Maje", "Sandro"}
+
+
+# Formalità di ogni capo tipo, da 1 (sportivo) a 5 (cerimonia): [min, max]. Serve agli outfit e alle occasioni.
+FORMALITY = {
+    "t_tee": [1, 2], "t_tee_boxy": [1, 2], "t_hoodie": [1, 2], "t_sweat": [1, 2], "t_cashmere": [2, 4], "t_vneck": [2, 4],
+    "t_knit_polo": [2, 4], "t_oxford": [2, 4], "t_poplin": [3, 5], "t_turtleneck": [3, 5], "t_cardigan": [2, 3], "t_fleece": [1, 1],
+    "t_track": [1, 2], "t_rugby": [2, 2], "t_football": [1, 2], "t_flannel": [2, 2], "t_work_shirt": [2, 2], "t_avant_knit": [2, 4],
+    "t_layered": [2, 3], "t_ruffle": [3, 4], "t_lace": [3, 5], "t_brocade": [4, 5], "t_animal": [2, 4], "j_maxi_coat": [3, 5],
+    "j_trench": [2, 4], "j_blazer": [3, 5], "j_check_blazer": [3, 4], "j_puffer": [1, 2], "j_shell": [1, 2], "j_leather": [2, 3],
+    "j_suede": [2, 3], "j_work": [2, 2], "j_denim": [2, 2], "j_varsity": [1, 2], "j_bomber": [2, 3], "j_quilted": [2, 3],
+    "j_faux_fur": [3, 5], "j_military": [3, 4], "j_corduroy": [2, 3], "j_knit_coat": [2, 3], "j_sculpt": [3, 5], "b_straight": [2, 3],
+    "b_baggy": [1, 2], "b_lowrise": [2, 2], "b_tailored": [3, 5], "b_wide": [3, 4], "b_chino": [2, 4], "b_cargo": [1, 2],
+    "b_carpenter": [2, 2], "b_sweatpants": [1, 1], "b_trek": [1, 1], "b_leather": [3, 4], "b_avant": [3, 4], "b_corduroy": [2, 3],
+    "b_check": [3, 4], "b_midi": [3, 5], "b_pleated": [2, 4], "b_maxi_ruffle": [2, 4], "b_mini": [2, 4], "b_culottes": [3, 4],
+    "b_bloomers": [2, 2], "s_leather_sneakers": [2, 3], "s_retro_runner": [1, 2], "s_skate": [1, 2], "s_chunky": [1, 2], "s_trail": [1, 1],
+    "s_loafers": [3, 4], "s_chelsea": [2, 4], "s_combat": [2, 3], "s_work_boots": [2, 2], "s_derby": [3, 5], "s_suede_boots": [2, 3],
+    "s_avant": [3, 4], "s_suede_shoes": [2, 3], "s_knee_boots": [3, 4], "s_ballet": [2, 4], "s_pumps": [4, 5], "s_wedge": [2, 3],
+    "g_hoops": [2, 5], "g_chain": [1, 3], "g_pendant": [2, 4], "g_cuff": [2, 5], "g_signet": [2, 5], "g_pearl_studs": [3, 5],
+    "g_pearl_necklace": [3, 5], "g_tennis": [4, 5], "g_stack": [2, 4], "g_chunky": [2, 4], "t_zip_knit": [2, 3], "t_cable": [2, 3],
+    "t_fair_isle": [2, 3], "t_stripe_shirt": [2, 4], "t_knit_polo_zip": [3, 4], "t_heavy_tee": [1, 2], "t_bow_top": [3, 4], "t_bow_cardigan": [2, 3],
+    "t_sheer_layer": [3, 4], "j_aviator": [2, 3], "j_leather_trench": [3, 4], "j_redingote": [4, 5], "j_leopard": [3, 4], "j_suede_trucker": [2, 3],
+    "j_funnel": [2, 4], "j_barn": [2, 3], "j_brocade_coat": [4, 5], "j_tweed": [3, 5], "j_bonton": [3, 5], "b_utility": [2, 2],
+    "b_palazzo_jeans": [2, 3], "b_barrel": [2, 3], "b_slim_trousers": [3, 5], "b_satin_skirt": [3, 5], "b_wrap_skirt": [2, 4], "s_slim_sneaker": [2, 3],
+    "s_slingback": [3, 5], "s_mary_jane": [2, 4], "s_western": [2, 3], "s_lug_boots": [2, 3], "g_bow": [3, 5], "g_charm": [2, 3],
+    "b_elastic": [2, 4], "b_sequin": [4, 5], "j_m65": [2, 2], "j_waist_blazer": [3, 5], "b_pencil": [3, 5], "b_deco_jeans": [2, 4],
+    "b_slip_maxi": [2, 4], "s_kitten": [3, 5],
+}
+# Volume del capo, per abbinare pezzi ampi e aderenti (solo per i capi che non sono di linea normale).
+VOLUME = {
+    "t_tee_boxy": "oversize", "t_hoodie": "oversize", "t_avant_knit": "oversize", "b_baggy": "wide", "b_wide": "wide", "b_cargo": "wide",
+    "b_carpenter": "wide", "b_leather": "slim", "b_avant": "wide", "b_maxi_ruffle": "wide", "b_culottes": "wide", "b_bloomers": "wide",
+    "t_stripe_shirt": "oversize", "t_heavy_tee": "oversize", "b_palazzo_jeans": "wide", "b_barrel": "wide", "b_slim_trousers": "slim", "b_pencil": "slim",
+}
 
 
 def build():
@@ -1578,6 +1626,10 @@ def build():
         if colors: it["colors"] = [{"name": n, "hex": h} for n, h in colors]
         if trend: it["trend"] = True
         it["art"] = ART[iid]
+        f = FORMALITY[iid]
+        assert len(f) == 2 and 1 <= f[0] <= f[1] <= 5, (iid, f)
+        it["formality"] = f
+        if iid in VOLUME: it["volume"] = VOLUME[iid]
         items.append(it)
     ids = [i["id"] for i in items]
     assert len(ids) == len(set(ids)), "id duplicati"
